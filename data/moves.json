@@ -1,6 +1,286 @@
 {
- "asOf": "2026-11-27",
+ "asOf": "2026-11-28",
  "moves": [
+  {
+   "iso": "2026-11-27",
+   "date": "Nov 27",
+   "kind": "Game",
+   "teams": [
+    "PIT",
+    "DEN"
+   ],
+   "players": [
+    "Mason Rudolph",
+    "T.J. Watt",
+    "Jalen Ramsey"
+   ],
+   "head": "Steelers beat Broncos 27-5 on Black Friday, the first 27-5 final in NFL history",
+   "plain": "Pittsburgh's defense did the scoring early: T.J. Watt returned a fumble for a touchdown and Jalen Ramsey returned an interception for another, and the Steelers led 24-5 at halftime. Mason Rudolph went 9 of 15 for 142 yards and a touchdown in his first start since Aaron Rodgers was benched and waived. The Steelers move to 7-4.",
+   "source": "CBS Sports",
+   "url": "https://www.cbssports.com/nfl/news/black-friday-scorigami-steelers-broncos-final-score-nfl-history/",
+   "gids": [
+    "00-0034771",
+    "00-0033886",
+    "00-0033055"
+   ]
+  },
+  {
+   "iso": "2026-11-27",
+   "date": "Nov 27",
+   "kind": "Extension",
+   "teams": [
+    "CLE"
+   ],
+   "players": [
+    "Rex Sunahara"
+   ],
+   "head": "Browns give long snapper Rex Sunahara a four-year extension through 2030",
+   "plain": "Cleveland locked up its long snapper, who was set to be a restricted free agent after this season. He has snapped in every game since taking over in Week 6 of 2024. The contract's value, guarantees and bonus were not reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/browns-sign-ls-rex-sunahara-to-4-year-extension",
+   "gids": [
+    "00-0036443"
+   ]
+  },
+  {
+   "iso": "2026-11-27",
+   "date": "Nov 27",
+   "kind": "League",
+   "teams": [
+    "PIT"
+   ],
+   "players": [
+    "Aaron Rodgers"
+   ],
+   "head": "Aaron Rodgers says the Steelers barred him from the facility after benching him",
+   "plain": "In a text that Al Michaels read on air during Friday's Steelers-Broncos game, Rodgers said the team \"barred me from the facility\" and that was why he went on The Pat McAfee Show. Pro Football Rumors notes earlier reports said only that he was excused from a team meeting. Rodgers, a free agent since clearing waivers, keeps the dispute with Pittsburgh in public.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/aaron-rodgers-steelers-barred-me-from-the-facility-after-demotion",
+   "gids": [
+    "00-0023459"
+   ]
+  },
+  {
+   "iso": "2026-11-27",
+   "date": "Nov 27",
+   "kind": "Coaching",
+   "teams": [
+    "DAL"
+   ],
+   "players": [
+    "Brian Schottenheimer"
+   ],
+   "head": "Jerry Jones does not expect a coaching change before the Cowboys play at Seattle",
+   "plain": "After blowing a 21-point lead in the 39-38 Thanksgiving loss to the Eagles, Jones said Dallas must \"question everything.\" He does not expect to change coaches before Week 13 at Seattle, but did not say whether Brian Schottenheimer is safe beyond that. The Cowboys are 5-7.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/jerry-jones-to-question-everything-after-cowboys-damning-thanksgiving-loss",
+   "gids": [
+    ""
+   ]
+  },
+  {
+   "iso": "2026-11-27",
+   "date": "Nov 27",
+   "kind": "Injury",
+   "teams": [
+    "CHI"
+   ],
+   "players": [
+    "Colston Loveland"
+   ],
+   "head": "Bears TE Colston Loveland has a knee sprain and is expected to go on IR",
+   "plain": "The Bears call Loveland week to week, and Adam Schefter and Ian Rapoport report he is expected to land on injured reserve, which would mean at least four games out. He plans to get a second opinion. Rookie Sam Roush gets more of the tight end work in the meantime.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/bears-te-colston-loveland-expected-to-land-on-ir",
+   "gids": [
+    "00-0040126"
+   ]
+  },
+  {
+   "iso": "2026-11-27",
+   "date": "Nov 27",
+   "kind": "Injury",
+   "teams": [
+    "SF"
+   ],
+   "players": [
+    "Brock Purdy",
+    "Mac Jones"
+   ],
+   "head": "Brock Purdy is out for Week 12 against Seattle; Mac Jones starts",
+   "plain": "Purdy sprained his ankle in the Week 11 win over Minnesota, though not a high ankle sprain. Mac Jones makes the start against the Seahawks, and Kyle Shanahan is optimistic Purdy returns for Week 13 against the Giants.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/49ers-qb-brock-purdy-out-for-week-12-mac-jones-to-start",
+   "gids": [
+    "00-0037834",
+    "00-0036972"
+   ]
+  },
+  {
+   "iso": "2026-11-27",
+   "date": "Nov 27",
+   "kind": "Injury",
+   "teams": [
+    "JAX"
+   ],
+   "players": [
+    "Parker Washington",
+    "Bhayshul Tuten"
+   ],
+   "head": "Jaguars rule out WR Parker Washington and RB Bhayshul Tuten against the Titans",
+   "plain": "Washington aggravated a shoulder (AC joint) injury in practice and is week to week, per Liam Coen. Tuten (ankle/foot) missed every practice this week. Chris Rodriguez takes over as the lead back on Sunday.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/jaguars-rule-out-wr-parker-washington-rb-bhayshul-tuten",
+   "gids": [
+    "00-0038606",
+    "00-0040719"
+   ]
+  },
+  {
+   "iso": "2026-11-27",
+   "date": "Nov 27",
+   "kind": "Injury",
+   "teams": [
+    "LAR"
+   ],
+   "players": [
+    "Bill Murray",
+    "Tyler Higbee",
+    "Davis Allen"
+   ],
+   "head": "Rams OL Bill Murray tears his Achilles; TEs Tyler Higbee and Davis Allen are hurt too",
+   "plain": "Murray tore his Achilles in Wednesday's win over Green Bay, per ESPN's Jeremy Fowler. Higbee is week to week with a chest contusion (Adam Schefter) and Allen has a high ankle sprain (Ian Rapoport). That leaves the Rams thin at tight end.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-friday-nov-27",
+   "gids": [
+    "00-0036093",
+    "00-0033110",
+    "00-0039074"
+   ]
+  },
+  {
+   "iso": "2026-11-27",
+   "date": "Nov 27",
+   "kind": "Signing",
+   "teams": [
+    "LAR",
+    "SF"
+   ],
+   "players": [
+    "Jack Stoll"
+   ],
+   "head": "Rams sign TE Jack Stoll off the 49ers' practice squad",
+   "plain": "With Higbee and Allen hurt, the Rams add Stoll, a blocking tight end with 28 catches in six seasons. He joins Colby Parkinson and Max Klare as the healthy tight ends.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/minor-nfl-transactions-11-27-26",
+   "gids": [
+    "00-0036741"
+   ]
+  },
+  {
+   "iso": "2026-11-27",
+   "date": "Nov 27",
+   "kind": "League",
+   "teams": [
+    "BAL"
+   ],
+   "players": [
+    "Marlon Humphrey"
+   ],
+   "head": "Marlon Humphrey will play Sunday after the Ravens sent him home in Week 11",
+   "plain": "Coach Jesse Minter says Humphrey plays this week. He missed Week 11 after being sent home over comments about Baltimore on his podcast, so the Ravens get a veteran corner back.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-friday-nov-27",
+   "gids": [
+    "00-0033281"
+   ]
+  },
+  {
+   "iso": "2026-11-27",
+   "date": "Nov 27",
+   "kind": "Injury",
+   "teams": [
+    "NE"
+   ],
+   "players": [
+    "Romeo Doubs",
+    "A.J. Brown",
+    "Tommy DeVito",
+    "Drake Maye"
+   ],
+   "head": "Patriots won't activate WR Romeo Doubs for Week 12; A.J. Brown is out too",
+   "plain": "Doubs is in his return window from injured reserve, but New England must activate him by Dec. 16 or he stays on IR for the season. A.J. Brown (hamstring) also misses Sunday's game against the Chargers, and Tommy DeVito keeps starting with Drake Maye out with a fractured fibula.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/patriots-will-not-activate-wr-romeo-doubs-in-week-12",
+   "gids": [
+    "00-0037816",
+    "00-0035676",
+    "00-0038476",
+    "00-0039851"
+   ]
+  },
+  {
+   "iso": "2026-11-27",
+   "date": "Nov 27",
+   "kind": "Injury",
+   "teams": [
+    "MIN"
+   ],
+   "players": [
+    "Jordan Addison",
+    "Christian Darrisaw",
+    "Isaiah Rodgers",
+    "Harrison Smith"
+   ],
+   "head": "Vikings rule out Jordan Addison, Christian Darrisaw and Isaiah Rodgers against Atlanta",
+   "plain": "Addison (thumb), left tackle Darrisaw (shoulder) and corner Rodgers (thigh) are out Sunday against the Falcons, and safety Harrison Smith (thigh) is questionable. Minnesota is missing starters on both sides of the ball.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-friday-nov-27",
+   "gids": [
+    "00-0038994",
+    "00-0036616",
+    "00-0036222",
+    "00-0029606"
+   ]
+  },
+  {
+   "iso": "2026-11-26",
+   "date": "Nov 26",
+   "kind": "Coaching",
+   "teams": [
+    "PIT"
+   ],
+   "players": [
+    "Mike McCarthy",
+    "Aaron Rodgers"
+   ],
+   "head": "Art Rooney II backs Mike McCarthy and calls Aaron Rodgers' ultimatum insubordination",
+   "plain": "The Steelers owner said he has \"100% confidence\" in McCarthy and expects him to coach the team this season, next season and beyond. He said \"insubordination can't be tolerated\" after Rodgers gave an ultimatum over play-calling. Rooney is optimistic about Mason Rudolph leading the offense.",
+   "source": "CBS Sports",
+   "url": "https://www.cbssports.com/nfl/news/steelers-president-mike-mccarthy-after-aaron-rodgers-insubordination/",
+   "gids": [
+    "",
+    "00-0023459"
+   ]
+  },
+  {
+   "iso": "2026-11-26",
+   "date": "Nov 26",
+   "kind": "Injury",
+   "teams": [
+    "LAC"
+   ],
+   "players": [
+    "Deane Leonard"
+   ],
+   "head": "Chargers place DB Deane Leonard on injured reserve",
+   "plain": "Leonard goes on IR and misses at least four games. The report does not give the injury or a timeline.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/minor-nfl-transactions-11-26-26",
+   "gids": [
+    "00-0037320"
+   ]
+  },
   {
    "iso": "2026-11-26",
    "date": "Nov 26",
