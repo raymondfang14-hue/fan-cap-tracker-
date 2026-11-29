@@ -1,6 +1,298 @@
 {
- "asOf": "2026-11-28",
+ "asOf": "2026-11-29",
  "moves": [
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "League",
+   "teams": [
+    "PIT"
+   ],
+   "players": [
+    "Aaron Rodgers"
+   ],
+   "head": "No team has shown interest in free-agent QB Aaron Rodgers since he cleared waivers",
+   "plain": "Tom Pelissero reports no team has reached out since the Steelers waived Rodgers, and league sources don't expect that to change unless an injury forces a team's hand. ESPN's Ian Rapoport and Adam Schefter add that Rodgers may not want to keep playing anyway. He is still due the rest of his 2026 salary.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/no-teams-have-expressed-interest-in-qb-aaron-rodgers-latest-on-steelers-hc-mike-mccarthy",
+   "gids": [
+    "00-0023459"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "League",
+   "teams": [
+    "WAS"
+   ],
+   "players": [
+    "Brandon Aiyuk"
+   ],
+   "head": "Commanders target Week 14 against Houston for WR Brandon Aiyuk's debut",
+   "plain": "ESPN's Adam Schefter reports Washington expects Aiyuk to make his first appearance in Week 14 against the Texans, though Week 13 against the Titans is not ruled out. Once he is ready, the Commanders plan to sign him to a one-year deal for the rest of 2026. The contract's value was not reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/unclear-when-wr-brandon-aiyuk-will-make-commanders-debut",
+   "gids": [
+    "00-0036261"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "Release",
+   "teams": [
+    "ATL"
+   ],
+   "players": [
+    "Tua Tagovailoa",
+    "Andy Dalton",
+    "Jack Strand"
+   ],
+   "head": "Falcons and QB Tua Tagovailoa agree to part ways; he goes on waivers",
+   "plain": "The Athletic's Jonathan Jones reported the release, and the Falcons confirmed it. Tagovailoa won the Week 1 job in the summer but hurt his oblique and played only three snaps for Atlanta. Andy Dalton or undrafted rookie Jack Strand is now the backup QB.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/falcons-release-qb-tua-tagovailoa",
+   "gids": [
+    "00-0036212",
+    "00-0027973",
+    "00-0041194"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "Injury",
+   "teams": [
+    "NE"
+   ],
+   "players": [
+    "A.J. Brown",
+    "Alijah Vera-Tucker"
+   ],
+   "head": "Patriots put WR A.J. Brown on IR and activate LG Alijah Vera-Tucker",
+   "plain": "Brown hurt his hamstring in Week 10 and is expected to miss at least four more weeks. It is his second stint on injured reserve this year, after a high ankle sprain in the opener. Starting left guard Vera-Tucker is back from IR for Sunday's game against the Chargers.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/patriots-place-wr-a-j-brown-on-ir-activate-g-alijah-vera-tucker",
+   "gids": [
+    "00-0035676",
+    "00-0036979"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "Injury",
+   "teams": [
+    "LV"
+   ],
+   "players": [
+    "Jackson Powers-Johnson",
+    "Tim Keenan III",
+    "Patrick Johnson",
+    "Carter Runyon",
+    "Chris Williams",
+    "Cody White"
+   ],
+   "head": "Raiders put G Jackson Powers-Johnson and DT Tim Keenan III on IR",
+   "plain": "CBS Sports lists Powers-Johnson with an Achilles injury and Keenan with a knee injury. Las Vegas activated DE Patrick Johnson from IR, signed TE Carter Runyon and DT Chris Williams from the practice squad, and waived WR Cody White.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/minor-nfl-transactions-11-28-26",
+   "gids": [
+    "00-0039735",
+    "00-0041534",
+    "00-0036922",
+    "00-0040488",
+    "00-0035857",
+    "00-0035891"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "Injury",
+   "teams": [
+    "TB"
+   ],
+   "players": [
+    "Benjamin Morrison",
+    "Antoine Winfield Jr.",
+    "Josh Hayes"
+   ],
+   "head": "Buccaneers put CB Benjamin Morrison on IR; Antoine Winfield Jr. and Josh Hayes are out Monday",
+   "plain": "Morrison has hamstring and back injuries. Safety Winfield (ankle) and cornerback Hayes (knee) are ruled out of Monday night's game, so Tampa Bay is thin in the secondary.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-saturday-nov-28",
+   "gids": [
+    "00-0040747",
+    "00-0036411",
+    "00-0039051"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "League",
+   "teams": [
+    "DEN"
+   ],
+   "players": [
+    "J.K. Dobbins",
+    "Cody Schrader"
+   ],
+   "head": "Broncos bring RB J.K. Dobbins back from his one-game suspension and waive Cody Schrader",
+   "plain": "Dobbins sat out Week 12 on a team suspension. Denver waived Schrader, signed from the practice squad two days earlier, to make room for him on the roster.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/minor-nfl-transactions-11-28-26",
+   "gids": [
+    "00-0036158",
+    "00-0039703"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "Injury",
+   "teams": [
+    "CHI"
+   ],
+   "players": [
+    "Colston Loveland"
+   ],
+   "head": "Bears TE Colston Loveland is now expected to avoid injured reserve",
+   "plain": "After a second opinion on his sprained MCL, Loveland is expected to stay off IR, ESPN's Adam Schefter reports. The Bears still call him week to week, but he could be back sooner than the four games IR would have cost.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-saturday-nov-28",
+   "gids": [
+    "00-0040126"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "League",
+   "teams": [
+    "HOU"
+   ],
+   "players": [
+    "Blake Fisher"
+   ],
+   "head": "Texans T Blake Fisher will be inactive for Week 12 after an alleged altercation",
+   "plain": "KPRC2's Aaron Wilson reports Fisher will sit out Sunday's game against Baltimore after an alleged altercation with an influencer. No arrest had been made, and the NFL has not announced any discipline. The Texans say they are gathering more information.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/texans-t-blake-fisher-inactive-for-week-12",
+   "gids": [
+    "00-0039857"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "Release",
+   "teams": [
+    "CIN"
+   ],
+   "players": [
+    "Russ Yeast",
+    "Andrei Iosivas"
+   ],
+   "head": "Bengals waive S Russ Yeast and activate WR Andrei Iosivas from IR",
+   "plain": "Cincinnati got receiver Iosivas back from injured reserve and cut safety Yeast to open the roster spot.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/minor-nfl-transactions-11-28-26",
+   "gids": [
+    "00-0037844",
+    "00-0038619"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "Release",
+   "teams": [
+    "CLE"
+   ],
+   "players": [
+    "Jaleel McLaughlin",
+    "Raheim Sanders"
+   ],
+   "head": "Browns waive RB Jaleel McLaughlin and activate RB Raheim Sanders from IR",
+   "plain": "Cleveland swapped running backs: Sanders is back from injured reserve and McLaughlin was let go to make room.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/minor-nfl-transactions-11-28-26",
+   "gids": [
+    "00-0038794",
+    "00-0040466"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "Injury",
+   "teams": [
+    "SF"
+   ],
+   "players": [
+    "Austen Pleasants",
+    "Colton McKivitz",
+    "Tatum Bethune"
+   ],
+   "head": "49ers activate T Austen Pleasants from IR and waive LB Tatum Bethune",
+   "plain": "Pleasants will be San Francisco's swing tackle from here on. The 49ers lost right tackle Colton McKivitz for the rest of the season, and Vederian Lowe is starting in his place.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/minor-nfl-transactions-11-28-26",
+   "gids": [
+    "00-0035829",
+    "00-0036256",
+    "00-0039435"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "Injury",
+   "teams": [
+    "LAR"
+   ],
+   "players": [
+    "Steve Avila",
+    "Coleman Shelton",
+    "Davante Adams",
+    "Brennan Presley"
+   ],
+   "head": "Rams G Steve Avila and C Coleman Shelton have hamstring strains; Davante Adams' return waits",
+   "plain": "Avila will practice this week and hopes to play Thursday against the Chiefs; if not, Justin Dedich is next at left guard. Shelton also strained a hamstring. Sean McVay said Adams' practice window will not open this week, and the Rams signed WR Brennan Presley to the active roster from the practice squad.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/rams-ol-bill-murray-suffers-torn-achilles-te-davis-allen-to-hit-ir",
+   "gids": [
+    "00-0039058",
+    "00-0034114",
+    "00-0031381",
+    "00-0040597"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "Signing",
+   "teams": [
+    "BAL"
+   ],
+   "players": [
+    "Gage Larvadain",
+    "Nick Vannett",
+    "LaJohntay Wester"
+   ],
+   "head": "Ravens sign WR Gage Larvadain and TE Nick Vannett from the practice squad",
+   "plain": "Larvadain is likely replacing returner LaJohntay Wester, whom Baltimore cut this week after two muffed punts against Carolina. Vannett adds depth at tight end. No contract figures were reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/minor-nfl-transactions-11-28-26",
+   "gids": [
+    "00-0040259",
+    "00-0032394",
+    "00-0040075"
+   ]
+  },
   {
    "iso": "2026-11-27",
    "date": "Nov 27",
@@ -241,6 +533,48 @@
     "00-0036616",
     "00-0036222",
     "00-0029606"
+   ]
+  },
+  {
+   "iso": "2026-11-26",
+   "date": "Nov 26",
+   "kind": "Injury",
+   "teams": [
+    "LV"
+   ],
+   "players": [
+    "Matt Gay",
+    "Younghoe Koo",
+    "John Parker Romo",
+    "Lucas Havrisik"
+   ],
+   "head": "Raiders K Matt Gay has a hip injury; Las Vegas works out three kickers",
+   "plain": "Gay has been playing through a hip injury. ESPN's Ryan McFadden reported the Raiders worked out free agents Younghoe Koo, John Parker Romo and Lucas Havrisik, but none was signed. Undrafted rookie Kansei Matsuzawa is on the practice squad as another option.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/raiders-work-out-younghoe-koo-2-other-kickers",
+   "gids": [
+    "00-0035269",
+    "00-0033702",
+    "00-0037542",
+    "00-0038152"
+   ]
+  },
+  {
+   "iso": "2026-11-26",
+   "date": "Nov 26",
+   "kind": "League",
+   "teams": [
+    "LAR"
+   ],
+   "players": [
+    "Puka Nacua"
+   ],
+   "head": "Sean McVay says the Rams want to keep WR Puka Nacua, a pending free agent",
+   "plain": "McVay said Nacua is \"at the forefront of our mind\" as the Rams sort through a long list of players whose deals end after the season. Nacua is out for the rest of 2026 after MCL surgery and is on track to reach free agency if no deal is made.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/rams-want-to-retain-wr-puka-nacua",
+   "gids": [
+    "00-0039075"
    ]
   },
   {
