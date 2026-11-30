@@ -1,6 +1,378 @@
 {
- "asOf": "2026-11-29",
+ "asOf": "2026-11-30",
  "moves": [
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Injury",
+   "teams": [
+    "CLE"
+   ],
+   "players": [
+    "Deshaun Watson",
+    "Shedeur Sanders"
+   ],
+   "head": "Browns QB Deshaun Watson is carted off with a left leg injury late in the loss to the Raiders",
+   "plain": "Watson's left leg buckled on a late scramble and he left on a cart wearing a knee brace. Coach Todd Monken called it significant, and NFL Network's Ian Rapoport says Watson could miss the rest of the season. Shedeur Sanders is likely to start for the 6-5 Browns, and Watson is set to be a free agent after the season.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/browns-qb-deshaun-watson-carted-off-field-with-leg-injury",
+   "gids": [
+    "00-0033537",
+    "00-0040668"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Game",
+   "teams": [
+    "LV",
+    "CLE"
+   ],
+   "players": [
+    "Fernando Mendoza",
+    "Michael Mayer",
+    "Matt Gay",
+    "Ashton Jeanty"
+   ],
+   "head": "Fernando Mendoza gets his first NFL win as the Raiders edge the Browns 16-13",
+   "plain": "The No. 1 pick threw for 174 yards and a touchdown to TE Michael Mayer. Matt Gay kicked three field goals, the last a 38-yarder with 6:38 left, after a long Ashton Jeanty catch set it up. The win ends a three-game skid and moves Las Vegas to 5-7.",
+   "source": "ESPN (AP)",
+   "url": "https://www.espn.com/nfl/recap?gameId=401873086",
+   "gids": [
+    "00-0041562",
+    "00-0039066",
+    "00-0035269",
+    "00-0040122"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Game",
+   "teams": [
+    "NE",
+    "LAC"
+   ],
+   "players": [
+    "Rhamondre Stevenson",
+    "Tommy DeVito",
+    "DJ Uiagalelei"
+   ],
+   "head": "Rhamondre Stevenson scores four touchdowns as the Patriots rout the Chargers 35-10",
+   "plain": "Stevenson ran for three scores and caught a fourth from backup QB Tommy DeVito, who threw two touchdowns. Chargers QB DJ Uiagalelei, starting for the injured Justin Herbert, turned the ball over twice deep in his own end. New England is 6-5 and stays in the playoff race.",
+   "source": "ESPN (AP)",
+   "url": "https://www.espn.com/nfl/recap?gameId=401873093",
+   "gids": [
+    "00-0036875",
+    "00-0038476",
+    "00-0040464"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Game",
+   "teams": [
+    "NYJ",
+    "MIA"
+   ],
+   "players": [
+    "Geno Smith"
+   ],
+   "head": "Jets beat the Dolphins 23-12 for their first win in Miami since 2014",
+   "plain": "Geno Smith threw for 243 yards and a touchdown as the Jets won back-to-back games for the first time this season. New York is 4-8 and Miami falls to 1-10.",
+   "source": "ESPN (AP)",
+   "url": "https://www.espn.com/nfl/recap?gameId=401873089",
+   "gids": [
+    "00-0030565"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Game",
+   "teams": [
+    "MIN",
+    "ATL"
+   ],
+   "players": [
+    "Kirk Cousins",
+    "Michael Penix Jr."
+   ],
+   "head": "Vikings force three late turnovers to beat the Falcons 28-14",
+   "plain": "Kirk Cousins beat his old team, going 19 of 29 for 186 yards with a touchdown and an interception. Michael Penix Jr. threw three interceptions and lost a fumble. Minnesota is 8-3 and Atlanta falls to 3-8.",
+   "source": "ESPN (AP)",
+   "url": "https://www.espn.com/nfl/recap?gameId=401873084",
+   "gids": [
+    "00-0029604",
+    "00-0039917"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Game",
+   "teams": [
+    "CIN",
+    "NO"
+   ],
+   "players": [
+    "Joe Burrow",
+    "Boye Mafe",
+    "Tyler Shough"
+   ],
+   "head": "Bengals beat the Saints 19-9 in the rain as the defense stops all four fourth-down tries",
+   "plain": "Joe Burrow ran for one touchdown and threw for another, and had some ankle soreness at the end. Boye Mafe had two sacks. Saints QB Tyler Shough briefly left with a right shoulder injury and will be checked Monday; Cincinnati is 8-3.",
+   "source": "CBS Sports (AP)",
+   "url": "https://www.cbssports.com/nfl/gametracker/recap/NFL_20261129_NO@CIN/",
+   "gids": [
+    "00-0036442",
+    "00-0038133",
+    "00-0040743"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Game",
+   "teams": [
+    "NYG",
+    "IND"
+   ],
+   "players": [
+    "Xavier Gipson"
+   ],
+   "head": "Xavier Gipson's 67-yard punt return sends the Giants past the Colts 34-30",
+   "plain": "Gipson scored twice, on a 49-yard run and the fourth-quarter punt return that put New York ahead for good after trailing by 10. The Giants are 7-3-1 and lead the NFC East.",
+   "source": "ESPN (AP)",
+   "url": "https://www.espn.com/nfl/recap?gameId=401873088",
+   "gids": [
+    "00-0038496"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Game",
+   "teams": [
+    "HOU",
+    "BAL"
+   ],
+   "players": [
+    "Dominique Robinson",
+    "Ka'imi Fairbairn"
+   ],
+   "head": "Texans beat the Ravens 26-23 in overtime after a blocked field goal",
+   "plain": "Dominique Robinson blocked Baltimore's 41-yard try at the end of regulation, and Ka'imi Fairbairn won it with a 57-yarder in overtime. Houston came back from 10 points down in the fourth quarter. The Ravens, without Lamar Jackson, have lost seven straight and are 4-8.",
+   "source": "ESPN (AP)",
+   "url": "https://www.espn.com/nfl/recap?gameId=401873085",
+   "gids": [
+    "00-0037082",
+    "00-0032726"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Game",
+   "teams": [
+    "SF",
+    "SEA"
+   ],
+   "players": [
+    "Sam Darnold"
+   ],
+   "head": "Seahawks blow a 17-3 lead and lose 20-17 at San Francisco; Mike Macdonald won't commit to Sam Darnold",
+   "plain": "Darnold was sacked nine times, a career high, and threw two interceptions as Seattle managed 62 yards after halftime. Asked about a QB change, Macdonald would not say whether it was on the table. Seattle is 6-5 and three games behind the 49ers in the NFC West.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/seahawks-hc-mike-macdonald-noncommittal-on-qb-situation",
+   "gids": [
+    "00-0034869"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Game",
+   "teams": [
+    "JAX",
+    "TEN"
+   ],
+   "players": [
+    "Chris Rodriguez",
+    "Trevor Lawrence"
+   ],
+   "head": "Jaguars beat the Titans 37-20 behind three Chris Rodriguez touchdowns",
+   "plain": "Jacksonville scored on its first five drives even without WR Parker Washington and RB Bhayshul Tuten, and Trevor Lawrence ran for a score. The Jaguars are 8-3 and Tennessee is 1-10.",
+   "source": "ESPN (AP)",
+   "url": "https://www.espn.com/nfl/recap?gameId=401873090",
+   "gids": [
+    "00-0038611",
+    "00-0036971"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Game",
+   "teams": [
+    "WAS",
+    "ARI"
+   ],
+   "players": [
+    "Jacory Croskey-Merritt"
+   ],
+   "head": "Commanders force six turnovers and beat the Cardinals 27-17",
+   "plain": "Jacory Croskey-Merritt ran for two touchdowns as Washington won a third straight game to get back to .500. Arizona (3-9) lost a franchise-record 12th straight home game.",
+   "source": "ESPN (AP)",
+   "url": "https://www.espn.com/nfl/recap?gameId=401873092",
+   "gids": [
+    "00-0040242"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "League",
+   "teams": [
+    "KC"
+   ],
+   "players": [
+    "Harrison Butker",
+    "Justin Tucker"
+   ],
+   "head": "Chiefs bench K Harrison Butker and will kick Justin Tucker in Week 13 against the Rams",
+   "plain": "Butker has made 15 of 23 field goals this season, missing six of eight from beyond 50 yards. Tucker, signed to the practice squad last month, gets the job for Thursday's game. Butker has two years left on a deal worth $6.4 million a year, with nothing guaranteed for 2027.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/chiefs-to-bench-k-harrison-butker",
+   "gids": [
+    "00-0033303",
+    "00-0029597"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "League",
+   "teams": [
+    "HOU"
+   ],
+   "players": [
+    "C.J. Stroud"
+   ],
+   "head": "Texans plan to finish a C.J. Stroud extension once their season ends",
+   "plain": "NFL on Prime's James Palmer reports Houston intends to get the deal done after the season. ESPN reported earlier that the Texans' last offer before talks paused was about $55 million a year. Nothing is signed, so his current contract is unchanged.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/texans-intend-to-finalize-c-j-stroud-extension-as-soon-as-season-is-over",
+   "gids": [
+    "00-0039163"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Injury",
+   "teams": [
+    "HOU"
+   ],
+   "players": [
+    "Will Anderson Jr.",
+    "Ed Ingram",
+    "Danielle Hunter"
+   ],
+   "head": "Texans DE Will Anderson Jr. leaves the Ravens game with an eye injury",
+   "plain": "Anderson, the NFL sack leader with 11.5, was poked in the eye in the first quarter, briefly went to a hospital and was back at the team facility after the game. RG Ed Ingram had a stinger and gets an MRI. Danielle Hunter missed the game with a hamstring injury.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/texans-de-will-anderson-jr-exits-week-12-with-eye-injury",
+   "gids": [
+    "00-0039108",
+    "00-0038131",
+    "00-0031565"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Injury",
+   "teams": [
+    "NYJ"
+   ],
+   "players": [
+    "David Bailey"
+   ],
+   "head": "Jets rookie DE David Bailey will have an MRI on his knee",
+   "plain": "Bailey, the No. 2 pick, had 9.5 sacks in his first 10 games and added two more before limping off against Miami. He walked off on his own and turned down a knee brace. The Jets have a bye next week.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/jets-de-david-bailey-to-undergo-mri-following-knee-injury",
+   "gids": [
+    "00-0041026"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Injury",
+   "teams": [
+    "JAX",
+    "SF",
+    "MIA",
+    "NE"
+   ],
+   "players": [
+    "Walker Little",
+    "Brenton Strange",
+    "Dominick Puni",
+    "Renardo Green",
+    "Malik Washington",
+    "Mack Hollins"
+   ],
+   "head": "Week 12 injuries: Jaguars, 49ers, Dolphins and Patriots lose players",
+   "plain": "Jacksonville played without LT Walker Little (knee) and TE Brenton Strange (concussion). San Francisco G Dominick Puni and CB Renardo Green left with knee injuries, Miami WR Malik Washington (knee) was out, and New England WR Mack Hollins left with an ankle injury.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/notable-injuries-news-sunday-week-12-games-2026",
+   "gids": [
+    "00-0036975",
+    "00-0038935",
+    "00-0039351",
+    "00-0039345",
+    "00-0039880",
+    "00-0033555"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "League",
+   "teams": [
+    "CLE",
+    "ATL",
+    "ARI",
+    "NYJ"
+   ],
+   "players": [
+    "Daniel Jones"
+   ],
+   "head": "Browns are not interested in free-agent QB Daniel Jones; Falcons, Cardinals and Jets are possible fits",
+   "plain": "Jones is a free agent after the Colts waived him and no team claimed him. Cleveland.com reports the Browns don't want him, while PFT's Mike Florio names Atlanta, Arizona and the Jets as possible landing spots for a backup role.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/browns-not-interested-in-qb-daniel-jones-did-not-receive-trade-calls-on-shedeur-sanders-dillon-gabriel",
+   "gids": [
+    "00-0035710"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "League",
+   "teams": [],
+   "players": [],
+   "head": "NFL plans more games in Mexico City in 2027 and 2028",
+   "plain": "League executive Peter O'Reilly says the NFL plans to play in Mexico for the long haul, with more games at Estadio Banorte in 2027 and 2028. The league will play 10 regular-season games outside the U.S. in 2027, a record.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/nfl-eyeing-lengthy-run-of-mexico-games",
+   "gids": []
+  },
   {
    "iso": "2026-11-29",
    "date": "Nov 29",
@@ -35,6 +407,60 @@
    "url": "https://www.profootballrumors.com/2026/11/unclear-when-wr-brandon-aiyuk-will-make-commanders-debut",
    "gids": [
     "00-0036261"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "Injury",
+   "teams": [
+    "LAR"
+   ],
+   "players": [
+    "Dylan McMahon"
+   ],
+   "head": "Rams OL Dylan McMahon has a partially torn patellar tendon",
+   "plain": "McMahon had stepped in at guard while Steve Avila and Coleman Shelton were out with hamstring strains. With Bill Murray also lost for the year, the Rams' line is down to its depth.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/rams-ol-bill-murray-suffers-torn-achilles-te-davis-allen-to-hit-ir",
+   "gids": [
+    "00-0039830"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "Signing",
+   "teams": [
+    "TEN"
+   ],
+   "players": [
+    "Matthew Wright"
+   ],
+   "head": "Titans sign K Matthew Wright to the practice squad",
+   "plain": "Tennessee added the kicker in its Saturday practice squad moves and released WR Jason Brownlee. Contract terms were not reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/nfl-practice-squad-updates-11-28-26",
+   "gids": [
+    "00-0035189"
+   ]
+  },
+  {
+   "iso": "2026-11-28",
+   "date": "Nov 28",
+   "kind": "Signing",
+   "teams": [
+    "ATL"
+   ],
+   "players": [
+    "Delarrin Turner-Yell"
+   ],
+   "head": "Falcons sign S Delarrin Turner-Yell from the practice squad",
+   "plain": "Atlanta moved the safety up to the 53-man roster before its game at Minnesota. Contract terms were not reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/minor-nfl-transactions-11-28-26",
+   "gids": [
+    "00-0037264"
    ]
   },
   {
