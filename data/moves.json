@@ -1,6 +1,380 @@
 {
- "asOf": "2026-11-30",
+ "asOf": "2026-12-01",
  "moves": [
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Game",
+   "teams": [
+    "CAR",
+    "TB"
+   ],
+   "players": [
+    "Chuba Hubbard",
+    "Bryce Young",
+    "Jalen Coker",
+    "Bucky Irving",
+    "Baker Mayfield"
+   ],
+   "head": "Chuba Hubbard runs for 198 yards and three touchdowns as the Panthers beat the Buccaneers 38-20 on Monday night",
+   "plain": "Hubbard had a career-high 198 rushing yards, Bryce Young went 22 of 29 for 304 yards and two touchdowns, and Jalen Coker caught six passes for a career-best 162 yards. For Tampa Bay, Bucky Irving ran for 144 yards and two scores, but Baker Mayfield threw two interceptions and was sacked six times. Carolina (6-5) is now three games clear of the Buccaneers, Falcons and Saints in the NFC South, and Tampa Bay falls to 3-8.",
+   "source": "CBS Sports (AP)",
+   "url": "https://www.cbssports.com/nfl/gametracker/recap/NFL_20261130_CAR@TB/",
+   "gids": [
+    "00-0036555",
+    "00-0039150",
+    "00-0039491",
+    "00-0039361",
+    "00-0034855"
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Injury",
+   "teams": [
+    "CLE"
+   ],
+   "players": [
+    "Deshaun Watson",
+    "Shedeur Sanders"
+   ],
+   "head": "Browns QB Deshaun Watson is out for the season, and Shedeur Sanders takes over as the starter",
+   "plain": "Watson has a fractured left tibial plateau and damage to the lateral ligaments in his left knee, and further testing found a torn left ACL, per Tom Pelissero. Surgery on Monday fixed the fracture and ligaments; the ACL repair waits for a second procedure in the coming months. Coach Todd Monken named Shedeur Sanders the starter and does not expect the Browns to go after an outside free-agent quarterback. Watson is not under contract for next season.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/deshaun-watson-out-for-season-browns-qb-to-undergo-multiple-surgeries",
+   "gids": [
+    "00-0033537",
+    "00-0040668"
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Release",
+   "teams": [
+    "MIN",
+    "LV"
+   ],
+   "players": [
+    "Jauan Jennings",
+    "Cody White"
+   ],
+   "head": "Vikings waive WR Jauan Jennings and claim WR Cody White off waivers from the Raiders",
+   "plain": "Jennings had turned down a trade back to San Francisco because he preferred to stay in Minnesota, per Tom Pelissero; now he is on the waiver wire. The Vikings filled his roster spot by claiming Cody White from Las Vegas (reported by KPRC2's Aaron Wilson).",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/vikings-waive-wr-jauan-jennings",
+   "gids": [
+    "00-0036259",
+    "00-0035891"
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Signing",
+   "teams": [
+    "ATL"
+   ],
+   "players": [
+    "Daniel Jones"
+   ],
+   "head": "QB Daniel Jones agrees to a practice squad deal with the Falcons",
+   "plain": "Ian Rapoport and Adam Schefter first reported the deal, and The Athletic's Josh Kendall says it is a practice squad agreement; no terms were reported. Jones was released by the Colts earlier this month after a league-worst 13 interceptions in 11 games. He gives Atlanta another quarterback after it let Tua Tagovailoa go, while coach Kevin Stefanski says Michael Penix Jr. stays the starter.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/falcons-qb-daniel-jones-agree-to-deal",
+   "gids": [
+    "00-0035710"
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Signing",
+   "teams": [
+    "LAC",
+    "CLE"
+   ],
+   "players": [
+    "Jaleel McLaughlin",
+    "Isas Waxter",
+    "Kimani Vidal"
+   ],
+   "head": "Chargers claim RB Jaleel McLaughlin off waivers from the Browns and suspend CB Isas Waxter",
+   "plain": "McLaughlin, waived by Cleveland on Saturday, joins a Chargers backfield that just lost Kimani Vidal to an MCL sprain; Adam Schefter says Vidal is expected to miss time. To open a roster spot, the Chargers put Isas Waxter on the reserve/suspended list. Coach Jim Harbaugh told NFL.com the suspension is for breaking team rules and that its length will stay internal.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/chargers-claim-rb-jaleel-mclaughlin",
+   "gids": [
+    "00-0038794",
+    "00-0040065",
+    "00-0039391"
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Injury",
+   "teams": [
+    "LAC"
+   ],
+   "players": [
+    "Justin Herbert"
+   ],
+   "head": "Chargers QB Justin Herbert remains in the concussion protocol",
+   "plain": "Coach Jim Harbaugh said Monday that Herbert is still in the concussion protocol, so his status for the next game is unclear. The Chargers backfield is also thin: RB Kimani Vidal sprained his MCL in Sunday's loss to the Patriots and is expected to miss several weeks, per Adam Schefter.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-nov-30",
+   "gids": [
+    "00-0036355"
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Signing",
+   "teams": [
+    "TEN",
+    "SF"
+   ],
+   "players": [
+    "Tatum Bethune",
+    "Mohamoud Diabate"
+   ],
+   "head": "Titans claim LB Tatum Bethune off waivers from the 49ers and waive LB Mohamoud Diabate",
+   "plain": "Tennessee added Bethune after San Francisco waived him and let Diabate go to make room. No contract terms were reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/minor-nfl-transactions-11-30-26",
+   "gids": [
+    "00-0039435",
+    "00-0038711"
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Release",
+   "teams": [
+    "CAR"
+   ],
+   "players": [
+    "A.J. Dillon",
+    "Thomas Incoom"
+   ],
+   "head": "Panthers waive RB AJ Dillon and activate EDGE Thomas Incoom from IR",
+   "plain": "Carolina cut Dillon to bring Incoom back from injured reserve, adding a pass rusher before Monday night's game at Tampa Bay. The Panthers also elevated EDGE Nick Hampton from the practice squad.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/minor-nfl-transactions-11-30-26",
+   "gids": [
+    "00-0036265",
+    "00-0038791"
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Injury",
+   "teams": [
+    "DET"
+   ],
+   "players": [
+    "Devin White"
+   ],
+   "head": "Lions activate LB Devin White from injured reserve",
+   "plain": "White is back on Detroit's active roster after his stay on injured reserve, giving the Lions another linebacker.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/minor-nfl-transactions-11-30-26",
+   "gids": [
+    "00-0035707"
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Coaching",
+   "teams": [
+    "DEN"
+   ],
+   "players": [
+    "Jamar Cain"
+   ],
+   "head": "Broncos defensive line coach Jamar Cain has died at 46",
+   "plain": "Cain joined Sean Payton's staff in 2023 as a pass rush specialist and became defensive line coach in 2024, after nearly 20 years coaching in college, including two FCS national titles at North Dakota State. He coached in Friday's game at Pittsburgh; no cause of death has been given. The Broncos called him a skilled coach and good teacher, and Nik Bonitto, whom he coached at Oklahoma and in Denver, called him a \"second father.\"",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/broncos-dl-coach-jamar-cain-passes-away-at-46",
+   "gids": [
+    ""
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "League",
+   "teams": [
+    "BAL"
+   ],
+   "players": [
+    "Haloti Ngata"
+   ],
+   "head": "Former Ravens DT Haloti Ngata has died at 42",
+   "plain": "Baltimore drafted Ngata 12th overall in 2006, and he spent nine seasons there, made five straight Pro Bowls (2009 to 2013) and won a Super Bowl with the 2012 team. He later played for the Lions and Eagles and retired after 13 seasons; he is a Pro Football Hall of Fame semifinalist. No cause of death was given. He is survived by his wife, Christina, and three sons.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/former-ravens-dt-haloti-ngata-dies-at-42",
+   "gids": [
+    ""
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Coaching",
+   "teams": [
+    "SEA"
+   ],
+   "players": [
+    "Sam Darnold"
+   ],
+   "head": "Mike Macdonald says Sam Darnold stays the Seahawks starter and OC Brian Fleury keeps his job",
+   "plain": "Macdonald confirmed Monday that Darnold remains the starting quarterback, per ESPN's Brady Henderson, and rejected the idea of changing offensive coordinators, calling the struggles a collective responsibility. Darnold, who has played through hip, rib and quad injuries, has a career-high 4.6% interception rate, and Seattle is 3-5 in his starts. Backup Drew Lock won all three games he started.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/sam-darnold-will-remain-seahawks-starting-qb",
+   "gids": [
+    "00-0034869"
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Coaching",
+   "teams": [
+    "ATL"
+   ],
+   "players": [
+    "Michael Penix Jr."
+   ],
+   "head": "Kevin Stefanski says the Falcons are not changing quarterbacks from Michael Penix Jr.",
+   "plain": "Asked whether Atlanta was considering a switch, Stefanski said \"No.\" Penix threw two interceptions and lost a fumble in the fourth quarter of the 28-14 loss to the Vikings, and the Falcons are 3-8 after four straight losses. A decision on his fifth-year option is due this spring.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/falcons-not-considering-qb-change",
+   "gids": [
+    "00-0039917"
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Injury",
+   "teams": [
+    "JAX"
+   ],
+   "players": [
+    "Jarrian Jones"
+   ],
+   "head": "Jaguars CB Jarrian Jones is out for the season with a knee injury",
+   "plain": "Coach Liam Coen said Jones was hurt in the Week 12 game against Tennessee, per ESPN's Michael DiRocco. He had played 62% of the defensive snaps, second among Jacksonville's corners to Travis Hunter. Jourdan Lewis, Montaric Brown and Jaylon Jones are the other corners left.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/jaguars-cb-jarrian-jones-out-for-season",
+   "gids": [
+    "00-0039353"
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Injury",
+   "teams": [
+    "WAS"
+   ],
+   "players": [
+    "Antonio Williams"
+   ],
+   "head": "Commanders rookie WR Antonio Williams will have meniscus surgery; his ACL is intact",
+   "plain": "Ian Rapoport reported the surgery and Jeremy Fowler that the ACL is fine. The Athletic's Nicki Jhabvala says Williams is expected to miss at least a few weeks, with a return before the end of the season possible. He has 41 catches for 480 yards and two touchdowns, and Washington is already without Terry McLaurin for the year.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/commanders-wr-antonio-williams-to-undergo-meniscus-surgery",
+   "gids": [
+    "00-0041040"
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Coaching",
+   "teams": [
+    "NO",
+    "BAL"
+   ],
+   "players": [
+    "Kellen Moore",
+    "Jesse Minter"
+   ],
+   "head": "Kellen Moore keeps calling the Saints offense, and Jesse Minter is not expected to give up Ravens defensive play-calling",
+   "plain": "After a 19-9 loss to the Bengals, Moore is not handing off play-calling, per ESPN's Katherine Terrell. Minter said last week that \"everything has crossed my mind,\" but The Athletic's Jeff Zrebiec reports a switch does not look imminent.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/nfl-coaching-updates-saints-ravens-panthers-gruden-rivera",
+   "gids": [
+    "",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-11-30",
+   "date": "Nov 30",
+   "kind": "Signing",
+   "teams": [
+    "NYG",
+    "BAL"
+   ],
+   "players": [
+    "LaJohntay Wester"
+   ],
+   "head": "Giants sign WR and punt returner LaJohntay Wester to the practice squad",
+   "plain": "Baltimore released Wester a week earlier after he muffed two punts in Week 11, and CBS Sports' Matt Zenitz reports he lands on the Giants practice squad. No terms were reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/giants-to-sign-wr-pr-lajohntay-wester",
+   "gids": [
+    "00-0040075"
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Coaching",
+   "teams": [
+    "DAL"
+   ],
+   "players": [
+    "Brian Schottenheimer",
+    "Christian Parker",
+    "Mike Pettine"
+   ],
+   "head": "Cowboys keep coach Brian Schottenheimer for the rest of 2026 and will consider a change after the season",
+   "plain": "Jerry Jones called the Thanksgiving loss to the Eagles, after a blown 21-point lead, \"damning,\" but NFL Network's Ian Rapoport reports Dallas plans to keep Schottenheimer through the season and weigh a change afterward. Defensive play-calling has already moved from coordinator Christian Parker to Mike Pettine without the hoped-for results. Dallas is 5-7.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/cowboys-to-consider-offseason-hc-change",
+   "gids": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-11-29",
+   "date": "Nov 29",
+   "kind": "Injury",
+   "teams": [
+    "SEA"
+   ],
+   "players": [
+    "Quenton Nelson"
+   ],
+   "head": "Seahawks LG Quenton Nelson had knee cartilage cleanup, avoids IR and is expected back in Week 13",
+   "plain": "Nelson has missed Seattle's last two games and will also sit out Week 12 against the 49ers, per ESPN's Adam Schefter. The Seahawks expect him back for the Week 13 game against the Cowboys. He has played one game since Seattle traded third- and fifth-round picks to the Colts for him in late October.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/seahawks-believe-lg-quenton-nelson-will-return-in-week-13",
+   "gids": [
+    "00-0034342"
+   ]
+  },
   {
    "iso": "2026-11-29",
    "date": "Nov 29",
