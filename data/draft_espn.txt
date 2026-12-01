@@ -66,8 +66,15 @@ jscott 5079678
 holmes 4702828
 ccole 5145410
 hardy 5197065
-perkins 4870967
 zbrown 5079344
 lubin 5082149
 siereveld 4917984
 pieper 5112633
+oyebadejo 5226569
+zwilliams 4701308
+jharris 5114311
+talich 5121819
+fjohnson 5147146
+jefferson 5294647
+rojas 4918098
+asimmons 5141684
