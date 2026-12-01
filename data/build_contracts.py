@@ -263,7 +263,8 @@ for p in D['players']:
                 if col == 'bonus': sb = v; ver += ch; continue  # total signing bonus is shown as reported, not as this year's share
                 row[i] = v; ver += ch
         if lg['pos']: row[2] = row[2] or lg['pos']
-    elif r and r['gsis_id'] in picks and picks[r['gsis_id']][0] >= SEASON - 3:
+    elif r and r['status'] != 'DEV' and r['gsis_id'] in picks and picks[r['gsis_id']][0] >= SEASON - 3:
+        # a drafted player cut and signed to a practice squad is on practice squad pay, not his rookie deal
         cls, pk, rnd = picks[r['gsis_id']]
         deal = rookie_deal(pk, cls)
         # a player whose old row pays far more than the scale has likely been extended: leave him for the ledger
