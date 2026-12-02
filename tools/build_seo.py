@@ -177,6 +177,11 @@ def ordn(n):
     return f"{n}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th') }"
 
 
+def stop(s):
+    """End a sentence once: 'Jr.' and 'D.C.' already end with a period."""
+    return s if s.endswith(('.', '!', '?')) else s + '.'
+
+
 def clip(s, n):
     s = ' '.join(s.split())
     if len(s) <= n:
@@ -983,7 +988,7 @@ def latest_html(p, skip=None):
         if m is skip:  # already the first line of the page
             continue
         src = f' <a href="{esc(m["url"])}" rel="nofollow noopener">{esc(m.get("source") or "Source")}</a>' if m.get('url') else ''
-        rows.append(('In the news, ' + esc(m.get('date') or m.get('iso')), f'<b>{esc(m["head"])}.</b> {esc(m.get("plain") or "")}{src}{esc(back_since(p, m))}'))
+        rows.append(('In the news, ' + esc(m.get('date') or m.get('iso')), f'<b>{esc(stop(m["head"]))}</b> {esc(m.get("plain") or "")}{src}{esc(back_since(p, m))}'))
     inj = injury_now(p)
     if inj:
         rows.append((f'Injury report, week {inj[0]}', esc(inj[1]) + '.'))
@@ -1622,7 +1627,7 @@ def build_hubs():
     order = sorted(PROS, key=lambda p: (p.get('a') or 999, p.get('b') or 999, p['name']))
     rows = ''.join(f'<tr><td><a href="/draft/{p["slug"]}">{esc(p["name"])}</a></td><td>{esc(p["grp"])}</td><td>{esc(SCHOOLS.get(p["sch"], [p["sch"]])[0])}</td><td class="r">{p.get("w") or "–"}</td><td class="r">{p.get("b") or "–"}</td></tr>' for p in order)
     faq = [('Who is the top prospect in the 2027 NFL Draft?', f"{order[0]['name']}, a {GRPNAME.get(order[0]['grp'], order[0]['grp'])} at {SCHOOLS.get(order[0]['sch'], [order[0]['sch']])[0]}, has the best average rank on the NFL Draft Buzz board as of {DRAFT.get('asOf')}."),
-           ('When is the 2027 NFL Draft?', f"The 2027 NFL Draft is {DRAFT['draft']['dates']} in {DRAFT['draft']['place']}.")]
+           ('When is the 2027 NFL Draft?', stop(f"The 2027 NFL Draft is {DRAFT['draft']['dates']} in {DRAFT['draft']['place']}"))]
     body = (f'<h1>2027 NFL Draft prospects</h1><p class="lede">Sorted by NFL Draft Buzz average rank. Board ranks from WalterFootball and NFL Draft Buzz; college stats from cfbstats.com.</p>'
             f'<div class="card scroll"><table><thead><tr><th>Prospect</th><th>Pos</th><th>School</th><th class="r">WF</th><th class="r">Buzz</th></tr></thead><tbody>{rows}</tbody></table></div>{faq_html(faq)}')
     graph = [{'@type': 'CollectionPage', 'name': title, 'url': SITE + path, 'description': desc, 'isPartOf': {'@type': 'WebSite', 'name': 'PlainStats', 'url': SITE + '/'}}, faq_ld(faq), crumbs_ld([('PlainStats', '/'), ('Draft', path)])]
@@ -2405,7 +2410,7 @@ def build_vs(a, b, slug, why, extra):
         if ua.get(k) is not None and ub.get(k) is not None:
             fant += f" {a.name} has had {ua[k] * 100:.0f}% of his team's {kw}, {b.name} {ub[k] * 100:.0f}%."
         if ua.get('snap') is not None and ub.get('snap') is not None:
-            fant += f" On the field: {ua['snap'] * 100:.0f}% of snaps for {la}, {ub['snap'] * 100:.0f}% for {lb}."
+            fant += ' ' + stop(f"On the field: {ua['snap'] * 100:.0f}% of snaps for {la}, {ub['snap'] * 100:.0f}% for {lb}")
     faq = [(f"Who is better, {a.name} or {b.name}?", better + ' This is a read of the season so far, not a forecast.'),
            (f"Who has more {mk[1]} in {SEASON_YEAR}?", more),
            (f"Who is the better fantasy option, {a.name} or {b.name}?", fant + ' Fantasy points use nflverse PPR scoring.')]
