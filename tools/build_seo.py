@@ -239,27 +239,56 @@ def substantive(p):
 
 
 # Just released (Growth Playbook, Nov 23 audit, finding 3): searches for a player spike in the days after a cut, and the
-# nflverse roster drops him within a day, which used to take his page away exactly then. For RELEASE_DAYS after a `Release`
-# item in moves.json names him as the one let go, his page leads with the move (title, first line, FAQ) and stays
+# nflverse roster drops him within a day, which used to take his page away exactly then. For RELEASE_DAYS after a news
+# item in moves.json (any kind) names him as the one let go, his page leads with the move (title, first line, FAQ) and stays
 # indexable. A player the roster no longer lists comes back from data/off_roster.json (the row build_contracts.py parked,
 # contract and all) as p.gone: he gets his page but stays off team pages, the players hub and comparisons. A player claimed
 # or signed by another team since, or back on the same team's game-day roster, gets his normal page.
 RELEASE_DAYS = 7
+# A player the roster no longer lists keeps his page (noindex after RELEASE_DAYS) for GONE_DAYS, so an address Google
+# already has does not turn into a 404 the day the week ends (Rodgers, Kpassagnon, Loudermilk, Wester; Dec 2, 2026).
+GONE_DAYS = 30
 _REL_VERB = re.compile(r'\b(release[sd]?|waive[sd]?|cut[s]?|part(?:s|ed)? ways with)\s+(.*?)(?=,|;| and [a-z]| as | after | at | to | following |$)')
+# "Falcons and QB Tua Tagovailoa agree to part ways": the team comes first, the player after "and".
+_REL_PART = re.compile(r"\b(\w+) and (?:[A-Z]{1,4} )?(.+?) (?:agree|agreed|agrees) to part ways")
 
 
 def released_names(head):
-    """The names a Release headline says were let go: the words after each release verb, up to the next clause.
+    """The names a headline says were let go: the words after each release verb, up to the next clause.
     "Colts waive QB Daniel Jones and turn to Anthony Richardson" -> Daniel Jones only."""
     return [(m.group(1), m.group(2)) for m in _REL_VERB.finditer(head or '')]
 
 
-def _rel_team(m, nick_head):
-    """The team in the item's `teams` whose nickname leads the headline (the team that let him go), else the first."""
+def _nk(s):
+    """Name key that ignores dots, apostrophes and spacing ("AJ Dillon" = "A.J. Dillon")."""
+    return re.sub(r"[^a-z0-9 ]", '', (s or '').lower().replace('.', '').replace("'", '').replace('’', ''))
+
+
+_NICK = {TEAMS[t]['name']: t for t in TEAMS}  # nickname -> team id ("Eagles" -> "PHI")
+
+
+def _rel_team(m, nick_head, start=None):
+    """The team that let him go: the nickname right before the verb ("..., Eagles waive RB Jaydon Blue"), else the team in
+    the item's `teams` whose nickname leads the headline, else the first."""
+    if start is not None:
+        w = nick_head[:start].split()
+        if w and w[-1] in _NICK:
+            return _NICK[w[-1]]
     for t in m.get('teams') or []:
         if t in TEAMS and nick_head.startswith(TEAMS[t]['name']):
             return t
     return (m.get('teams') or [None])[0]
+
+
+def release_hits(m):
+    """(verb, team, clause) for every player a news item says a team let go, whatever its kind (a waiver can sit in an
+    Injury or League item: Bethune, Schrader)."""
+    head = m.get('head') or ''
+    hits = [(x.group(1), _rel_team(m, head, x.start()), x.group(2)) for x in _REL_VERB.finditer(head)]
+    for x in _REL_PART.finditer(head):
+        if x.group(1) in _NICK:
+            hits.append(('released', _NICK[x.group(1)], x.group(2)))
+    return hits
 
 
 _parked = {}
@@ -268,20 +297,20 @@ for _r in _load('off_roster.json', {'rows': []}).get('rows', []):
         _parked.setdefault(_r[19], []).append(_r)
 _on = {p.gid: p for p in PLAYERS if p.gid}
 _cut = (dt.date.fromisoformat(ASOF) - dt.timedelta(days=RELEASE_DAYS - 1)).isoformat()
-RELEASED = {}  # gid -> dict(m=news item, team=team that let him go, verb='released' | 'waived')
+_cut_gone = (dt.date.fromisoformat(ASOF) - dt.timedelta(days=GONE_DAYS - 1)).isoformat()
+RELEASED = {}  # gid -> dict(m=news item, team=team that let him go, verb='released' | 'waived', fresh=within RELEASE_DAYS)
 for _m in sorted(MOVES.get('moves', []), key=lambda m: m.get('iso') or ''):  # oldest first, so the newest release wins
-    if _m.get('kind') != 'Release' or (_m.get('iso') or '') < _cut or (_m.get('iso') or '') > ASOF:
+    if (_m.get('iso') or '') < _cut_gone or (_m.get('iso') or '') > ASOF:
         continue
-    for _verb, _clause in released_names(_m.get('head')):
+    for _verb, _t, _clause in release_hits(_m):
         for _nm, _g in zip(_m.get('players') or [], _m.get('gids') or []):
-            if not _g or not re.search(r'(^|\s)' + re.escape(_nm) + r'(\s|$)', _clause):
+            if not _g or not _t or not re.search(r'(^|\s)' + re.escape(_nk(_nm)) + r'(\s|$)', _nk(_clause)):
                 continue
-            _t = _rel_team(_m, _m.get('head') or '')
-            RELEASED[_g] = dict(m=_m, team=_t, verb='waived' if _verb.startswith('waive') else 'released')
+            RELEASED[_g] = dict(m=_m, team=_t, verb='waived' if _verb.startswith('waive') else 'released', fresh=_m['iso'] >= _cut)
 for _g, _rel in list(RELEASED.items()):
     p = _on.get(_g)
     if p:
-        if p.team != _rel['team']:  # claimed or signed elsewhere since: his normal page tells that story
+        if p.team != _rel['team'] or not _rel['fresh']:  # claimed or signed elsewhere since, or an old release: his normal page
             del RELEASED[_g]
         continue
     row = next((r for r in _parked.get(_g, []) if r[1] == _rel['team']), None)
@@ -291,6 +320,8 @@ for _g, _rel in list(RELEASED.items()):
     p = Pl()
     (p.name, p.team, p.pos, p.age, p.total, p.apy, p.gtd, p.fg, p.end, p.voidy, p.cap, p.base, p.bonus,
      p.dpre, p.dpost, p.prov, p.srcI, p.ver, p.sb, p.gid) = row[:20]
+    # the parked source index points into an older build's list: use the name and URL parked with it (build_contracts.py)
+    p.srcI, p.src = -1, (tuple(row[20][:2]) if len(row) > 20 and row[20] else None)
     p.ver = p.ver or ''
     p.hist = HISTBY.get(p.gid)
     p.s26 = (p.hist or {}).get('s', {}).get(str(SEASON_YEAR))
@@ -300,7 +331,10 @@ GONE = [_on[g] for g in RELEASED if getattr(_on[g], 'gone', False)]
 for p in PLAYERS:
     p.gone = False
 
-PAGES = [p for p in PLAYERS if substantive(p) or p.gid in RELEASED] + GONE
+# A player whose reported deal was parked (he left that team for another one's practice squad: Brandon Aiyuk, Dec 2, 2026)
+# keeps a page, so an address Google has does not 404; the thin rule decides whether it is indexed.
+_PARKED_R = {g for g, rows in _parked.items() if any(r[15] == 'r' for r in rows)}
+PAGES = [p for p in PLAYERS if substantive(p) or p.gid in RELEASED or p.gid in _PARKED_R] + GONE
 # Player pages Google showed 20+ times in a week (Monday Search Console reports); they skip the thin rule in build_player().
 SEARCH_SEEN = set(_load('search_seen.json', {'slugs': []}).get('slugs', []))
 seen = {}
@@ -1139,8 +1173,9 @@ def build_player(p):
         title, desc, h1 = player_meta(p, f, ps, intent, summary)
 
     src_html = ''
-    if p.prov == 'r' and p.srcI >= 0 and p.srcI < len(SOURCES):
-        sname, surl = SOURCES[p.srcI]
+    _src = getattr(p, 'src', None) or (SOURCES[p.srcI] if 0 <= p.srcI < len(SOURCES) else None)
+    if p.prov == 'r' and _src:
+        sname, surl = _src
         src_html = f'<p class="note">Source: <a href="{esc(surl)}" rel="nofollow noopener">{esc(sname)}</a>, a named report. Figures PlainStats has not confirmed are left out.</p>'
     elif p.prov == 'f':
         src_html = '<p class="note">Calculated by PlainStats from the draft slot and the CBA rookie scale (not a reported figure).</p>'
@@ -1217,14 +1252,16 @@ def build_player(p):
     # Google showed 20+ times in a week (data/search_seen.json) stays indexable, if its contract figure is confirmed.
     reported = p.prov == 'r' and bool(f['total'] or f['apy'] or f['cap'])
     # A release this week (RELEASED, owner, Nov 23, 2026) is news other pages are slow to cover: indexable for RELEASE_DAYS.
-    thin = not rel and (not has_deal or not (ps or reported or p.slug in SEARCH_SEEN))
+    # After that a released player's page stays up as noindex until GONE_DAYS, so the address does not 404.
+    fresh = bool(rel and rel['fresh'])
+    thin = (p.gone and not fresh) or (not fresh and (not has_deal or not (ps or reported or p.slug in SEARCH_SEEN)))
     card_kw = player_card(p, f, T, has_deal)
     if rel:
         card_kw['e'] = f"{rel['verb'].capitalize()} {rel['m'].get('date') or ''}".strip()
     card = og_add('players', p.slug, **card_kw)
     write(f'players{"/" + p.slug}.html', shell(path, title, desc, body, graph, robots='noindex,follow' if thin else None, image=img, crumbs=crumbs, card=card))
     if not thin:
-        URLS.append((path, '0.7' if p.prov == 'r' or rel else '0.5', 'daily' if rel else 'weekly'))
+        URLS.append((path, '0.7' if p.prov == 'r' or fresh else '0.5', 'daily' if fresh else 'weekly'))
 
 
 # ---------------------------------------------------------------- team pages
@@ -2227,7 +2264,8 @@ USHARE = _usage_shares()
 
 
 def vs_ok(p):
-    return hasattr(p, 'slug') and not p.gone and p.pos in VS_GROUP and p.gid and p.s26 and (p.s26.get('g') or 0) >= 2
+    # a practice squad player is not splitting the work with anyone (Daniel Jones on ATL's, Dec 2, 2026)
+    return hasattr(p, 'slug') and not p.gone and p.prov != 'p' and p.pos in VS_GROUP and p.gid and p.s26 and (p.s26.get('g') or 0) >= 2
 
 
 def vs_pairs():

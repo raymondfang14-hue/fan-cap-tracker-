@@ -59,9 +59,46 @@ try:
         _wk_end[_g[1]] = max(_wk_end.get(_g[1], ''), _g[2])
 except (OSError, ValueError, KeyError):
     _wk_end = {}
-def off_roster(name, team, lg=None):
+# The roster file keeps one row per player, so once he signs elsewhere his old team's row is gone and the check above finds
+# nothing (Daniel Jones, waived by IND, then on ATL's practice squad, Dec 2, 2026). Two more ways off: his newest row is on
+# another team's practice squad (a new contract; a trade never lands there), or a news item in data/moves.json says this
+# team released or waived him (the words after the verb name him) after his ledger deal was signed.
+GID_ROW = {r['gsis_id']: r for r in ro.values()}
+ANY_NAME = {}
+for r in ro.values(): ANY_NAME.setdefault(nn(r['full_name']), []).append(r)
+NICK = {t['name']: t['id'] for t in D.get('teams', [])}
+_REL = re.compile(r"\b(?:release[sd]?|waive[sd]?|cut[s]?|part(?:s|ed)? ways with)\s+(.*?)(?=,|;| and [a-z]| as | after | at | to | following |$)")
+_PART = re.compile(r"\b(\w+) and (?:[A-Z]{1,4} )?(.+?) (?:agree|agreed|agrees) to part ways")
+def _nick_team(head, start):
+    """The team whose nickname comes right before the verb ("Eagles waive ..."), else the one that leads the headline."""
+    w = head[:start].split()
+    if w and w[-1] in NICK: return NICK[w[-1]]
+    return NICK.get((head.split() or [''])[0])
+RELEASED_BY = {}  # (nn(name), team) -> newest iso date a news item says that team let him go
+try:
+    for _m in json.load(open('data/moves.json')).get('moves', []):
+        _h = _m.get('head') or ''
+        _hits = [(x.group(1), _nick_team(_h, x.start())) for x in _REL.finditer(_h)]
+        _hits += [(x.group(2), NICK.get(x.group(1))) for x in _PART.finditer(_h)]
+        for _nm in _m.get('players') or []:
+            for _clause, _t in _hits:
+                if _t and nn(_nm) and nn(_nm) in nn(_clause):  # nn() drops dots, spaces and Jr.: "AJ Dillon" = "A.J. Dillon"
+                    _k = (nn(_nm), _t)
+                    RELEASED_BY[_k] = max(RELEASED_BY.get(_k, ''), _m.get('iso') or '')
+except (OSError, ValueError):
+    pass
+def newest_row(name, gid=None):
+    if gid and gid in GID_ROW: return GID_ROW[gid]
+    c = ANY_NAME.get(nn(name), [])
+    return c[0] if len(c) == 1 else None
+def off_roster(name, team, lg=None, gid=None):
     r = ANY.get((nn(name), team))
-    if not r: return None
+    if not r:
+        n = newest_row(name, gid)
+        if n and tfix(n['team']) != team and n['status'] == 'DEV': return f"on the {tfix(n['team'])} practice squad, week {n['week']}"
+        rel = RELEASED_BY.get((nn(name), team))
+        if rel and rel > ((lg or {}).get('signed') or ''): return f'released {rel}'
+        return None
     wk = int(r['week'])
     if r['status'] in ('CUT', 'RET'): why = 'cut' if r['status'] == 'CUT' else 'retired'
     elif r['status'] in ('ACT', 'INA', 'DEV') and wk < TEAM_WEEK.get(r['team'], 0): why = 'not on the roster since'
@@ -236,17 +273,33 @@ _still, BACK = [], []
 for p in PARKED:
     k = (nn(p[0]), p[1])
     if k in _have: continue                                  # re-added by hand or by the ledger since
-    if byKey.get(k) and not off_roster(p[0], p[1], L.get(k)):
+    if byKey.get(k) and not off_roster(p[0], p[1], L.get(k), p[19] if len(p) > 19 else None):
         D['players'].append(p); _have.add(k); BACK.append(f'{p[0]} ({p[1]})')
     else: _still.append(p)
 PARKED = _still
+_parked_keys = {(nn(p[0]), p[1]) for p in PARKED}
+OLD_SRC = D.get('sources') or []
+def park(p):
+    """A row as it goes into off_roster.json: its source index points into this build's old list, which is renumbered on
+    every build, so the source name and URL travel with it (index 20)."""
+    p = list(p)
+    _parked_keys.add((nn(p[0]), p[1]))
+    if len(p) > 16 and len(p) < 21 and isinstance(p[16], int) and 0 <= p[16] < len(OLD_SRC):
+        p += [None] * (20 - len(p)) + [list(OLD_SRC[p[16]][:2])]
+    return p
 for p in D['players']:
     row = list(p[:15]) + [None] * (15 - len(p[:15]))
     name, team = row[0], row[1]
     key = (nn(name), team)
-    _off = off_roster(name, team, L.get(key))
+    _off = off_roster(name, team, L.get(key), p[19] if len(p) > 19 else None)
     if _off:
-        OFF.append(f'{name} ({team}, {_off})'); PARKED.append(p); continue
+        OFF.append(f'{name} ({team}, {_off})'); PARKED.append(park(p))
+        n = newest_row(name, p[19] if len(p) > 19 else None)
+        if (_off.startswith('on the ') and n and (nn(n['full_name']), tfix(n['team'])) not in _have
+                and not off_roster(n['full_name'], tfix(n['team']), None, n['gsis_id'])):
+            # signed to another team's practice squad: list him there, on practice squad pay (his old deal is parked)
+            D['players'].append(blank(n['full_name'], tfix(n['team']), row[2], row[3])); _have.add((nn(n['full_name']), tfix(n['team'])))
+        continue
     r = roster_row(name, team)
     if r: seen.add(r['gsis_id'])
     prov, sid, ver, sb = 'u', -1, '', None
@@ -297,7 +350,8 @@ for p in D['players']:
 have = {(nn(r[0]), r[1]) for r in out}
 for (k, team), lg in L.items():
     if (k, team) in have: continue
-    if off_roster(lg['name'], team, lg): continue
+    _off = off_roster(lg['name'], team, lg)
+    if _off and (k, team) in _parked_keys: continue   # already parked, contract and all
     r = byKey.get((k, team))
     row = blank(lg['name'], team, lg['pos'] or (pos_of(r) if r else ''), age_of(r) if r else None)
     ver, sb = '', None
@@ -312,6 +366,9 @@ for (k, team), lg in L.items():
     if row[10] is None and row[4] and lg.get('years'):  # estimate this year's cap hit from the terms
         yrs = int(lg['years']); row[10] = round((sb or 0) / min(yrs, 5) + (row[4] - (sb or 0)) / yrs * 0.6)
         row[12] = round((sb or 0) / min(yrs, 5)); row[11] = row[10] - row[12]
+    if _off:  # a deal for a player the roster no longer lists on that team (released): park it so his release page keeps it
+        g = (newest_row(lg['name']) or {}).get('gsis_id') or gid_any(lg['name'], team) or gid_alt(lg['name'])
+        OFF.append(f"{lg['name']} ({team}, {_off})"); PARKED.append(row + ['r', -1, ver, sb, g, [lg['source'], lg['url']]]); continue
     if seen is not None and r: seen.add(r['gsis_id'])
     out.append(row + ['r', src_id(lg['source'], lg['url']), ver, sb, r['gsis_id'] if r else '']); count['r'] += 1
 
