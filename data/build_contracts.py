@@ -190,6 +190,34 @@ def ppe_salary(gid, cls, rnd):
 ledger = list(csv.DictReader(open('data/ledger.csv')))
 L = {(nn(x['name']), x['team']): x for x in ledger}
 
+# Waiver claims: the claiming team takes over the contract as it stands (CBA), so a claimed player's row and ledger deal
+# move to the new team ("Chargers claim RB Jaleel McLaughlin off waivers from the Browns", data/moves.json). He moves once
+# the roster no longer lists him on the old team (the claim is official before nflverse catches up the next day), and
+# never when a ledger deal for him was signed after the claim (that is a new contract, not the claimed one).
+_CLAIM = re.compile(r"\bclaims?\s+(?:[A-Z]{1,4}\s+)?(.+?)(?=\s+(?:off waivers|from)\b)(?:.*?\bfrom (?:the )?(\w+))?")
+CLAIMS = {}  # nn(name) -> (iso, claiming team, team he came from or None), newest claim wins
+try:
+    for _m in sorted(json.load(open('data/moves.json')).get('moves', []), key=lambda m: m.get('iso') or ''):
+        _h = _m.get('head') or ''
+        for x in _CLAIM.finditer(_h):
+            _to, _from = _nick_team(_h, x.start()), NICK.get(x.group(2) or '')
+            for _nm in _m.get('players') or []:
+                if _to and nn(_nm) and nn(_nm) in nn(x.group(1)):
+                    CLAIMS[nn(_nm)] = (_m.get('iso') or '', _to, _from)
+except (OSError, ValueError):
+    pass
+def claimed_to(name, team, lg=None):
+    """The team that claimed him off waivers from `team`, when his row should move there now, else None."""
+    c = CLAIMS.get(nn(name))
+    if not c or c[1] == team or (c[2] and c[2] != team) or (nn(name), team) in byKey: return None
+    if ((lg or {}).get('signed') or '') > c[0]: return None
+    return c[1]
+CLAIMED = []
+for (k, team), lg in list(L.items()):
+    to = claimed_to(lg['name'], team, lg)
+    if to and (k, to) not in L:
+        L[(k, to)] = dict(lg, team=to); del L[(k, team)]
+
 opt = CBA['fifthYearOptions2023']
 OPT_EX = {nn(k): v for k, v in opt['exercised'].items()}
 EXTENDED = {nn(k) for k in opt['extended']}
@@ -271,6 +299,9 @@ seen = set()
 _have = {(nn(p[0]), p[1]) for p in D['players']}
 _still, BACK = [], []
 for p in PARKED:
+    _to = claimed_to(p[0], p[1])
+    if _to and (nn(p[0]), _to) not in _have:  # parked when his old team waived him, then claimed: back, on the new team
+        p = [p[0], _to] + list(p[2:]); CLAIMED.append(f'{p[0]} ({_to})')
     k = (nn(p[0]), p[1])
     if k in _have: continue                                  # re-added by hand or by the ledger since
     if byKey.get(k) and not off_roster(p[0], p[1], L.get(k), p[19] if len(p) > 19 else None):
@@ -289,6 +320,9 @@ def park(p):
     return p
 for p in D['players']:
     row = list(p[:15]) + [None] * (15 - len(p[:15]))
+    _to = claimed_to(row[0], row[1])
+    if _to and (nn(row[0]), _to) not in _have:
+        CLAIMED.append(f'{row[0]} ({row[1]} to {_to})'); row[1] = _to; _have.add((nn(row[0]), _to)); p = [p[0], _to] + list(p[2:])
     name, team = row[0], row[1]
     key = (nn(name), team)
     _off = off_roster(name, team, L.get(key), p[19] if len(p) > 19 else None)
@@ -423,6 +457,7 @@ json.dump({'asOf': D['prov']['asOf'], 'note': 'Year-by-year cap hits PlainStats 
           open('data/years_calc.json', 'w'), separators=(',', ':'))
 json.dump({'note': 'Rows build_contracts.py took off because the nflverse roster no longer lists the player on that team. Build input; never shown.', 'rows': PARKED},
           open('data/off_roster.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+if CLAIMED: print('claimed off waivers, moved with his contract:', len(CLAIMED), '-', '; '.join(CLAIMED))
 if BACK: print('back on the roster, restored:', len(BACK), '-', '; '.join(BACK))
 if OFF: print('off the roster, removed:', len(OFF), '-', '; '.join(OFF))
 print('rows', len(out), 'duplicates merged', dups, 'with gsis id', sum(1 for x in out if x[19]), count, 'added', added, 'sources', len(SRC))
