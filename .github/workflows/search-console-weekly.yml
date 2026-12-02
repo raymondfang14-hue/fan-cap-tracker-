@@ -12,7 +12,7 @@ name: Search Console weekly
 
 on:
   schedule:
-    - cron: '17 16 * * 1'               # Monday 8:17 AM PT in winter (UTC-8)
+    - cron: '17 13 * * 1'               # Monday 5:17 AM PT in winter (UTC-8); GitHub often starts scheduled runs hours late, so this leaves room before the 10 AM routine
   workflow_dispatch:
 
 permissions:
