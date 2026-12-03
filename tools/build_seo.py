@@ -1355,18 +1355,21 @@ def team_form(t):
     x = all_t.get(t['id'])
     if not x:
         return None, ''
-    off_r = sorted(all_t, key=lambda k: -all_t[k]['off']).index(t['id']) + 1
-    def_r = sorted(all_t, key=lambda k: all_t[k]['def']).index(t['id']) + 1
+    NK, OK, DK, LAB = tier_keys(TIERS)
+    off_r = sorted(all_t, key=lambda k: -all_t[k][OK]).index(t['id']) + 1
+    def_r = sorted(all_t, key=lambda k: all_t[k][DK]).index(t['id']) + 1
     tier = next((n for i, n, _d in TIERS.get('tiers', []) if i == x['tier']), f"Tier {x['tier']}")
     tdesc = next((d for i, _n, d in TIERS.get('tiers', []) if i == x['tier']), '')
     n = len(all_t)
-    sent = (f"Through week {TIERS.get('thru')} the {t['name']} rank {ordn(x['rank'])} of {n} teams by net EPA per play, which puts them in {tier}"
+    sent = (f"Through week {TIERS.get('thru')} the {t['name']} rank {ordn(x['rank'])} of {n} teams by {LAB}, which puts them in {tier}"
             f"{' (' + tdesc.lower() + ')' if tdesc else ''}. The offense ranks {ordn(off_r)} and the defense {ordn(def_r)}.")
-    facts = [('Net EPA per play', f"{x['net']:+.3f} ({ordn(x['rank'])})"), ('Offense EPA per play', f"{x['off']:+.3f} ({ordn(off_r)})"),
-             ('Defense EPA per play allowed', f"{x['def']:+.3f} ({ordn(def_r)} best)"),
+    adj = ', schedule-adjusted' if TIERS.get('adjusted') else ''
+    facts = [(f'Net EPA per play{adj}', f"{x[NK]:+.3f} ({ordn(x['rank'])})"), (f'Offense EPA per play{adj}', f"{x[OK]:+.3f} ({ordn(off_r)})"),
+             (f'Defense EPA per play allowed{adj}', f"{x[DK]:+.3f} ({ordn(def_r)} best)"),
              ('Offense success rate', f"{x['offSr'] * 100:.1f}%"), ('Success rate allowed', f"{x['defSr'] * 100:.1f}%")]
     html = (f'<h2>How good are the {esc(t["name"])} this season?</h2><p>{esc(sent)}</p>{facts_html(facts)}'
             f'<p class="note">EPA (expected points added) per play measures how much each play helped the team score; for a defense, lower is better. '
+            + ('Schedule-adjusted numbers compare each offense and defense with what an average one would have done against the same opponents. ' if TIERS.get('adjusted') else '') +
             f'<a href="/learn/epa">What is EPA?</a> · <a href="/learn/success-rate">What is success rate?</a> · <a href="/team-tiers">All 32 teams in this week\'s tiers</a>{wk_tiers_link()}. From nflverse play-by-play.</p>')
     return sent, html
 
@@ -1636,7 +1639,7 @@ def build_hubs():
     _tier = lambda t: (lambda x: f"{ordn(x['rank'])}, Tier {x['tier']}" if x else '–')((TIERS.get('teams') or {}).get(t['id']))
     rows = ''.join(f'<tr><td><a href="/teams/{t["slug"]}">{esc(t["full"])}</a></td><td class="r">{esc(_rec(t))}</td><td class="r">{esc(_tier(t))}</td><td class="r">{mon(t["space"])}</td><td class="r">{mon(t["dead"])}</td><td><a href="/teams/{t["slug"]}/cap">cap</a> · <a href="/teams/{t["slug"]}/dead-money">dead money</a></td></tr>' for t in sorted(TEAMS.values(), key=lambda t: t['full']))
     faq = [('How much cap space does each NFL team have?', f"Each team's cap space is listed here as of {ASOF}. The {SEASON_YEAR} league cap is {mon(CAP)}."), ('Which NFL team has the most cap space?', f"The {by_space[0]['full']} have the most cap space at about {mon(by_space[0]['space'])}, as of {ASOF}.")]
-    body = (f'<h1>NFL teams: cap space and dead money</h1><p class="lede">All 32 teams, as of {esc(ASOF)}: record, rank by net EPA per play through week {TIERS.get("thru")}, cap space and dead money. Tap a team for its roster, schedule, injury report and contracts.</p>'
+    body = (f'<h1>NFL teams: cap space and dead money</h1><p class="lede">All 32 teams, as of {esc(ASOF)}: record, rank by {tier_keys(TIERS)[3]} through week {TIERS.get("thru")}, cap space and dead money. Tap a team for its roster, schedule, injury report and contracts.</p>'
             f'<div class="card scroll"><table><thead><tr><th>Team</th><th class="r">Record</th>{th_x("EPA rank", "epa", "r")}<th class="r">Cap space</th>{th_x("Dead money", "dead-money", "r")}<th>More</th></tr></thead><tbody>{rows}</tbody></table></div>{faq_html(faq)}')
     graph = [{'@type': 'CollectionPage', 'name': title, 'url': SITE + path, 'description': desc, 'isPartOf': {'@type': 'WebSite', 'name': 'PlainStats', 'url': SITE + '/'}}, faq_ld(faq), crumbs_ld([('PlainStats', '/'), ('Teams', path)])]
     card = og_add('pages', 'teams', m='brand', c=OG_BRAND, e='PlainStats', t='All 32 NFL teams', s='Cap space and dead money', n=mon(CAP, 0), l=f'{SEASON_YEAR} salary cap per team',
@@ -1689,6 +1692,14 @@ def build_hubs():
 # on these static pages (th_x) carry a small "?" link to the matching page. Live examples use the same data and wording rules as
 # the rest of the site: team totals say so, and a contract figure appears only when the player's `ver` letters confirm it.
 TIERS = json.loads((DATA / 'tiers.json').read_text())
+
+
+def tier_keys(d):
+    """(net, off, def, label) for a tiers file: the schedule-adjusted aNet / aOff / aDef when data/build_tiers.py wrote them
+    (ranks and tiers follow those), else the raw numbers of a file saved before the adjustment (weeks 10 and 11)."""
+    if d.get('adjusted'):
+        return 'aNet', 'aOff', 'aDef', 'net EPA per play, adjusted for schedule'
+    return 'net', 'off', 'def', 'net EPA per play'
 LEARN = [  # slug, short name, column-header label
     ('epa', 'EPA', 'EPA'),
     ('success-rate', 'Success rate', 'success rate'),
@@ -2049,15 +2060,16 @@ def build_weekly_tiers(w, d, have):
     path = wk_path('tiers', w)
     tt = {k: v for k, v in d['teams'].items() if k in TEAMS}
     order = sorted(tt, key=lambda k: tt[k]['rank'])
-    off_r = {k: i + 1 for i, k in enumerate(sorted(tt, key=lambda k: -tt[k]['off']))}
-    def_r = {k: i + 1 for i, k in enumerate(sorted(tt, key=lambda k: tt[k]['def']))}
+    NK, OK, DK, LAB = tier_keys(d)
+    off_r = {k: i + 1 for i, k in enumerate(sorted(tt, key=lambda k: -tt[k][OK]))}
+    def_r = {k: i + 1 for i, k in enumerate(sorted(tt, key=lambda k: tt[k][DK]))}
     tiers = d.get('tiers') or []
     t1 = [tname(k) for k in order if tt[k]['tier'] == 1]
     best = order[0]
     movers = sorted([k for k in order if tt[k].get('move')], key=lambda k: -tt[k]['move'])
     up = movers[0] if movers and tt[movers[0]]['move'] > 0 else None
     dn = movers[-1] if movers and tt[movers[-1]]['move'] < 0 else None
-    lede = (f"Through week {w} the {TEAMS[best]['full']} are the best team in the NFL by net EPA per play ({tt[best]['net']:+.3f}). "
+    lede = (f"Through week {w} the {TEAMS[best]['full']} are the best team in the NFL by {LAB} ({tt[best][NK]:+.3f}). "
             f"Tier 1: {', '.join(t1)}." if t1 else '')
     html = ''
     for tid, tn, tdesc in tiers:
@@ -2065,18 +2077,22 @@ def build_weekly_tiers(w, d, have):
         if not ks:
             continue
         rows = ''.join(f'<tr><td class="r">{tt[k]["rank"]}</td><td>{team_link(k)}<span class="sub">{tier_move(tt[k].get("move"))}</span></td>'
-                       f'<td class="r">{tt[k]["net"]:+.3f}</td><td class="r">{tt[k]["off"]:+.3f}<span class="sub">{ordn(off_r[k])}</span></td>'
-                       f'<td class="r">{tt[k]["def"]:+.3f}<span class="sub">{ordn(def_r[k])}</span></td></tr>' for k in ks)
+                       f'<td class="r">{tt[k][NK]:+.3f}</td><td class="r">{tt[k][OK]:+.3f}<span class="sub">{ordn(off_r[k])}</span></td>'
+                       f'<td class="r">{tt[k][DK]:+.3f}<span class="sub">{ordn(def_r[k])}</span></td>'
+                       + (f'<td class="r">{tt[k]["sosRank"]}</td>' if d.get('adjusted') else '') + '</tr>' for k in ks)
         html += (f'<h2>{esc(tn)}: {esc(tdesc.lower() if tdesc else "")}</h2><div class="scroll"><table><thead><tr><th class="r">#</th><th>Team</th>'
-                 f'{th_x("Net EPA", "epa", "r")}<th class="r">Offense</th><th class="r">Defense</th></tr></thead><tbody>{rows}</tbody></table></div>')
-    faq = [(f'Who is the best team in the NFL after week {w}?', f"By net EPA per play (offense EPA minus defense EPA allowed), the {TEAMS[best]['full']} at {tt[best]['net']:+.3f}. "
+                 f'{th_x("Net EPA", "epa", "r")}<th class="r">Offense</th><th class="r">Defense</th>'
+                 + ('<th class="r" title="Strength of schedule so far, 1 = toughest">Schedule</th>' if d.get('adjusted') else '') + f'</tr></thead><tbody>{rows}</tbody></table></div>')
+    faq = [(f'Who is the best team in the NFL after week {w}?', f"By {LAB} (offense EPA minus defense EPA allowed), the {TEAMS[best]['full']} at {tt[best][NK]:+.3f}. "
             f"The best offense belongs to the {TEAMS[min(off_r, key=off_r.get)]['full']} and the best defense to the {TEAMS[min(def_r, key=def_r.get)]['full']}.")]
     if up:
         faq.append((f'Which team rose the most in week {w}?', f"The {TEAMS[up]['full']}, up {tt[up]['move']} spots to {ordn(tt[up]['rank'])}."))
     if dn:
         faq.append((f'Which team fell the most in week {w}?', f"The {TEAMS[dn]['full']}, down {-tt[dn]['move']} spots to {ordn(tt[dn]['rank'])}."))
     faq.append(('How are the team tiers built?', 'Every team is ranked by net EPA per play: how many points its offense adds per pass or run play, minus how many its defense allows. '
-                'The 32 teams are then grouped into five tiers. For a defense, a lower EPA allowed is better.'))
+                + ('Each offense and defense is compared with what an average one would have done against the same opponents, so a team is not rewarded for an easy schedule; '
+                   'the Schedule column is strength of schedule so far (1 = toughest). ' if d.get('adjusted') else '')
+                + 'The 32 teams are then grouped into five tiers. For a defense, a lower EPA allowed is better.'))
     title = brand(f'NFL team tiers after week {w}, {SEASON_YEAR}: offense vs. defense EPA')
     desc = clip(f"{lede} All 32 teams ranked by offense and defense EPA per play, with the movers from last week.", 158)
     body = (f'<h1>NFL team tiers after week {w}</h1><p class="lede">{esc(lede)}</p>'
@@ -2092,7 +2108,7 @@ def build_weekly_tiers(w, d, have):
               'author': {'@type': 'Organization', 'name': 'PlainStats', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'PlainStats', 'url': SITE + '/'}},
              faq_ld(faq), crumbs_ld(crumbs)]
     card = og_add('pages', f'weekly-tiers-{w}', m='brand', c=OG_BRAND, e=f'Week {w} · {SEASON_YEAR}', t=f'NFL team tiers, week {w}', s='Offense vs. defense EPA per play',
-                  n=f"{tt[best]['net']:+.2f}", l=f"net EPA per play, {TEAMS[best]['name']}", x='PlainStats')
+                  n=f"{tt[best][NK]:+.2f}", l=f"{LAB}, {TEAMS[best]['name']}", x='PlainStats')
     write(f'weekly/team-tiers-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card))
     URLS.append((path, '0.6' if w == weeks[-1] else '0.4', 'weekly' if w == weeks[-1] else 'monthly'))
 
@@ -2582,14 +2598,15 @@ def weekly_summaries():
         d = have['tiers'][w]
         tt = {k: v for k, v in d['teams'].items() if k in TEAMS}
         order = sorted(tt, key=lambda k: tt[k]['rank'])
-        h = [f'<p>Every NFL team ranked by net EPA per play (offense EPA minus defense EPA allowed) through week {w} of the '
+        NK, OK, DK, LAB = tier_keys(d)
+        h = [f'<p>Every NFL team ranked by {LAB} (offense EPA minus defense EPA allowed) through week {w} of the '
              f'{SEASON_YEAR} season, in five tiers. <a href="{wk_path("tiers", w)}">The full week {w} table</a>.</p>']
         for tid, tn, tdesc in d.get('tiers') or []:
             ks = [k for k in order if tt[k]['tier'] == tid]
             if ks:
                 h.append(f'<h2>{esc(tn)}</h2><ol>' + ''.join(
-                    f'<li><a href="/teams/{TEAMS[k]["slug"]}">{esc(TEAMS[k]["full"])}</a>: net EPA {tt[k]["net"]:+.3f} '
-                    f'(offense {tt[k]["off"]:+.3f}, defense {tt[k]["def"]:+.3f})</li>' for k in ks) + '</ol>')
+                    f'<li><a href="/teams/{TEAMS[k]["slug"]}">{esc(TEAMS[k]["full"])}</a>: net EPA {tt[k][NK]:+.3f} '
+                    f'(offense {tt[k][OK]:+.3f}, defense {tt[k][DK]:+.3f})</li>' for k in ks) + '</ol>')
         h.append('<p><a href="/learn/epa">What is EPA?</a> <a href="/team-tiers">Open the live team tiers</a> for the chart.</p>')
         for path in ('/team-tiers', '/team-tiers/offense-vs-defense', '/team-tiers/all-teams'):
             out[path] = ''.join(h)

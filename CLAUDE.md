@@ -54,6 +54,8 @@ Simple, analytical NFL contracts and stats site for everyday fans. Live at plain
 
 - Games tab (`/scores`, `/standings`, `/projections`, game pages `/game/<id>`): `data/schedule.json` (daily, `data/build_schedule.py`) and `data/projections.json` (weekly, `data/build_projections.py`, PlainStats Elo model). Never use the betting columns in nflverse games.csv. This week's game pages use `data/gameday.json` (daily, `data/build_gameday.py`: official injury report via nflverse plus injury-adjusted picks) and live weather from api.weather.gov (public domain, fetched in the browser; the sandbox can't reach it).
 
+- Weekly team tiers (`/team-tiers`, `data/tiers.json`, `data/build_tiers.py`, weekly): ranks and tiers use schedule-adjusted net EPA per play (`aNet`, ridge over opponents, `LAMBDA = 300`, chosen with `tools/backtest_tiers.py`); the raw `off` / `def` / `net` stay in the file and behind the page's Raw switch. Keep `rank`, `tier` and `move` on the adjusted numbers, quote them with `tier_keys()` in `build_seo.py`, and keep the page working with an older file that has no `adjusted` flag (saved weeks 10 and 11). Social posts: the `weekly-tiers-post` skill.
+
 - Analytics: GA4 events go through `psTrack()` in src.html (static pages: the `GA` snippet in build_seo.py). Every new feature gets an event, listed in README "Analytics events". Search Console is read weekly by `.github/workflows/search-console-weekly.yml` (`tools/gsc_report.py`).
 
 ## Checks
