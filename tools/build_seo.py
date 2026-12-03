@@ -1137,6 +1137,8 @@ def released_page(p, f, rel):
     title = brand(f"{n} {verb} by the {T['name']} on {date}")
     line = season_line(p)
     desc = pack([first, re.split(r'(?<=[.!?])\s+(?=[A-Z])', plain)[0], line and line[0].upper() + line[1:] + '.'])  # the report's first sentence only, so it reads in order
+    if len(desc) < 70:  # the report's first sentence did not fit (Jake Haener, Dec 3, 2026)
+        desc = pack([first, f'{src} reported the move.', line and line[0].upper() + line[1:] + '.'])
     link = f' <a href="{esc(m["url"])}" rel="nofollow noopener">{esc(src)}</a>' if m.get('url') else ''
     lede = f'<p class="lede"><b>{esc(first)}</b> {esc(plain)}{link}</p>'
     where = ('He is no longer on their roster in the nflverse roster data.' if p.gone else
