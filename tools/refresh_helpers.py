@@ -86,6 +86,8 @@ def weekly():
          usage-<w>.json   risers and fallers for every finished week (rewritten each run, so a stat correction reaches old weeks)
          power-<w>.json   power rankings, written only while the page's stats week is fully final; earlier weeks are never touched
          tiers-<w>.json   a copy of data/tiers.json (already built through the last fully final week)
+         odds-<w>.json    the playoff model's season odds from data/projections.json (PlainStats Elo, no betting lines), saved
+                          once every game through its week is final; earlier weeks are never touched
        Power rankings and tiers have no history in the data, so their weekly pages start from the first week saved here."""
     d = from_page('() => window.__weeklyExport && window.__pcSnapshot && window.__pcSnapshot().power.length === 32', '() => window.__weeklyExport()')
     out = os.path.join(ROOT, 'data', 'weekly')
@@ -102,7 +104,12 @@ def weekly():
     tiers = json.load(open(os.path.join(ROOT, 'data', 'tiers.json')))
     if tiers.get('thru') and week_final(tiers['thru']):
         dump(f"tiers-{tiers['thru']}.json", tiers)
-    print('weekly: usage weeks', sorted(int(w) for w in d.get('usage') or {}), '| tiers week', tiers.get('thru'))
+    pj = json.load(open(os.path.join(ROOT, 'data', 'projections.json')))
+    keep = ('w', 'l', 't', 'elo', 'eloRk', 'seed', 'pw', 'pl', 'po', 'dv', 'by', 'cf', 'sb')
+    if pj.get('thru') and week_final(pj['thru']):
+        dump(f"odds-{pj['thru']}.json", {'week': pj['thru'], 'asOf': pj.get('asOf'), 'sims': pj.get('sims'), 'source': pj.get('source'),
+                                         'teams': {k: {f: v[f] for f in keep if f in v} for k, v in pj['teams'].items()}})
+    print('weekly: usage weeks', sorted(int(w) for w in d.get('usage') or {}), '| tiers week', tiers.get('thru'), '| odds week', pj.get('thru'))
 
 
 def news_gids():

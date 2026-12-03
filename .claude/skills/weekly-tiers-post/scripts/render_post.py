@@ -406,7 +406,7 @@ def main():
                                               thru, 'Ranks use net EPA adjusted for the opponents each team has played; sched = strength of schedule so far (1 = toughest).' if ADJ else ''))
                 body = (f'<h1 style="font-size:{F["cta_px"]}px;letter-spacing:-3px">{title}</h1>'
                         f'<div style="font-size:36px;margin-top:22px;color:#e3e6ee;line-height:1.3">{E(text)}</div>'
-                        f'<div style="margin-top:34px;background:#0071e3;border-radius:30px;padding:30px 40px;font-size:{44 if len(URL) <= 30 else 38}px;font-weight:800;align-self:flex-start">{E(URL)}</div>'
+                        f'<div style="margin-top:34px;background:#0071e3;border-radius:30px;padding:30px 40px;font-size:{44 if len(URL) <= 30 else 38 if len(URL) <= 38 else 31}px;font-weight:800;align-self:flex-start;white-space:nowrap;max-width:100%">{E(URL)}</div>'
                         f'<div style="margin:34px 0 30px;font-size:21px;color:#9aa0ae;line-height:1.4">{E(src)}</div>')
                 res.append(('cta', s['photo'], False,
                             'linear-gradient(to bottom,rgba(11,13,18,.05) 0%,rgba(11,13,18,.3) 40%,rgba(11,13,18,.85) 62%,#0b0d12 100%)', body))

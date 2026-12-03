@@ -1892,7 +1892,7 @@ def build_learn():
 
 # ---------------------------------------------------------------- static weekly pages (/weekly/...)
 # One plain-HTML page per finished week for the three weekly app views, so the table is in the HTML Google reads (the app draws
-# them with script): /weekly/usage-risers-week-<n>, /weekly/team-tiers-week-<n>, /weekly/power-rankings-week-<n>, and the /weekly
+# them with script): /weekly/usage-risers-week-<n>, /weekly/team-tiers-week-<n>, /weekly/power-rankings-week-<n>, /weekly/super-bowl-odds-week-<n>, and the /weekly
 # hub. Built from the snapshots in data/weekly/ (tools/refresh_helpers.py weekly: usage and power rankings exported from the
 # built page itself, tiers copied from data/tiers.json), so the numbers match the app's. Power rankings and tiers keep no history
 # in the data, so their pages start with the first week saved. No contract figures on these pages.
@@ -1901,6 +1901,7 @@ WK_KINDS = [  # kind, file prefix, page name, app path
     ('usage', 'usage-risers', 'Usage risers', '/usage-risers'),
     ('tiers', 'team-tiers', 'Team tiers', '/team-tiers'),
     ('power', 'power-rankings', 'Power rankings', '/power-rankings'),
+    ('odds', 'super-bowl-odds', 'Super Bowl odds', '/projections/playoff-odds'),
 ]
 PAGE_BY_GID = {}
 
@@ -1908,7 +1909,7 @@ PAGE_BY_GID = {}
 def weekly_snaps():
     out = {k: {} for k, *_ in WK_KINDS}
     for f in sorted(WEEKLY_DIR.glob('*.json')) if WEEKLY_DIR.exists() else []:
-        m = re.fullmatch(r'(usage|tiers|power)-(\d+)\.json', f.name)
+        m = re.fullmatch(r'(usage|tiers|power|odds)-(\d+)\.json', f.name)
         if m:
             out[m.group(1)][int(m.group(2))] = json.loads(f.read_text())
     return out
@@ -1929,7 +1930,7 @@ def wk_nav(kind, w, weeks):
 
 
 def wk_other(w, have, kind):
-    """Chips to the other two weekly pages for the same week, when they exist."""
+    """Chips to the other weekly pages for the same week, when they exist."""
     items = [f'<li><a href="{wk_path(k, w)}">{esc(n)}, week {w}</a></li>' for k, _p, n, _a in WK_KINDS if k != kind and w in have[k]]
     return f'<h2>Also from week {w}</h2><ul class="chips">{"".join(items)}<li><a href="/weekly">Every week</a></li></ul>' if items else ''
 
@@ -2162,6 +2163,65 @@ def build_weekly_power(w, d, have):
     URLS.append((path, '0.6' if w == weeks[-1] else '0.4', 'weekly' if w == weeks[-1] else 'monthly'))
 
 
+def odds_pct(v):
+    """Season odds from the PlainStats playoff model, one decimal; a simulated 100% is not a clinch."""
+    return '0%' if not v else '<0.1%' if v < 0.1 else '>99.9%' if v >= 99.95 else f'{v:.1f}%'
+
+
+def build_weekly_odds(w, d, have):
+    """/weekly/super-bowl-odds-week-<w>: every team's playoff and Super Bowl chances after week w, from data/weekly/odds-<w>.json
+    (data/projections.json: PlainStats Elo model, 10,000 simulations of the remaining schedule; never betting lines)."""
+    weeks = sorted(have['odds'])
+    path = wk_path('odds', w)
+    T = {k: v for k, v in d['teams'].items() if k in TEAMS}
+    order = sorted(T, key=lambda k: (-T[k]['sb'], -T[k]['cf'], -T[k]['po']))
+    prev = have['odds'].get(max([x for x in weeks if x < w], default=-1), {}).get('teams', {})
+    rec = lambda k: f"{T[k]['w']}-{T[k]['l']}" + (f"-{T[k]['t']}" if T[k].get('t') else '')
+    conf = lambda k: TEAMS[k]['div'].split()[0]
+    sims = f"{d.get('sims') or 10000:,}"
+    a, b, c = order[:3]
+    two = T[a]['sb'] + T[b]['sb']
+    lede = (f"After week {w} the {TEAMS[a]['full']} ({rec(a)}) are the favorites to win the Super Bowl at {odds_pct(T[a]['sb'])}, "
+            f"ahead of the {TEAMS[b]['full']} ({odds_pct(T[b]['sb'])}) and the {TEAMS[c]['full']} ({odds_pct(T[c]['sb'])}).")
+    chg = lambda k: (lambda x: f'<span class="up">+{x:.1f}</span>' if x >= 0.05 else f'<span class="dn">−{-x:.1f}</span>' if x <= -0.05 else '<span class="note">–</span>')(T[k]['sb'] - prev[k]['sb']) if k in prev else '<span class="note">–</span>'
+    rows = ''.join(f'<tr><td class="r">{i}</td><td>{team_link(k)}<span class="sub">{rec(k)} · {conf(k)} · Elo #{T[k]["eloRk"]}</span></td>'
+                   f'<td class="r">{odds_pct(T[k]["po"])}</td><td class="r">{odds_pct(T[k]["dv"])}</td><td class="r">{odds_pct(T[k]["by"])}</td>'
+                   f'<td class="r">{odds_pct(T[k]["cf"])}</td><td class="r"><b>{odds_pct(T[k]["sb"])}</b></td>'
+                   + (f'<td class="r">{chg(k)}</td>' if prev else '') + '</tr>' for i, k in enumerate(order, 1))
+    table = ('<div class="scroll"><table><thead><tr><th class="r">#</th><th>Team</th><th class="r">Playoffs</th><th class="r">Division</th>'
+             '<th class="r" title="The No. 1 seed is the only first-round bye">No. 1 seed</th><th class="r">Reach Super Bowl</th><th class="r">Win Super Bowl</th>'
+             + ('<th class="r" title="Change in Super Bowl chance since last week, in points">Change</th>' if prev else '') + f'</tr></thead><tbody>{rows}</tbody></table></div>')
+    fav = {cf: max((k for k in T if conf(k) == cf), key=lambda k: T[k]['cf']) for cf in ('AFC', 'NFC')}
+    seeds = {cf: max((k for k in T if conf(k) == cf), key=lambda k: T[k]['by']) for cf in ('AFC', 'NFC')}
+    faq = [(f'Who is favored to win the Super Bowl after week {w}?', f"The {TEAMS[a]['full']}, at {odds_pct(T[a]['sb'])} in {sims} simulations of the rest of the season. "
+            f"The {TEAMS[b]['name']} are next at {odds_pct(T[b]['sb'])}; together the top two win {two:.1f}% of the simulated seasons."),
+           (f'Who is most likely to win the AFC and the NFC?', f"AFC: the {TEAMS[fav['AFC']]['full']}, who reach the Super Bowl in {odds_pct(T[fav['AFC']]['cf'])} of simulations. "
+            f"NFC: the {TEAMS[fav['NFC']]['full']}, at {odds_pct(T[fav['NFC']]['cf'])}."),
+           ('Who is likely to get the first-round bye?', f"Only each conference's No. 1 seed gets a bye. The {TEAMS[seeds['AFC']]['name']} take the AFC's in {odds_pct(T[seeds['AFC']]['by'])} "
+            f"of simulations and the {TEAMS[seeds['NFC']]['name']} the NFC's in {odds_pct(T[seeds['NFC']]['by'])}."),
+           ('How are these odds made?', f"From the PlainStats Elo model, built on nflverse game results: each team has a rating that moves with every result and margin. "
+            f"The rest of the schedule is played out {sims} times, with the league's tiebreakers simplified, and each number is the share of those seasons. No betting lines go in.")]
+    title = brand(f'NFL Super Bowl odds after week {w}, {SEASON_YEAR}: every team\'s playoff chances')
+    desc = clip(lede + ' Playoff, division, No. 1 seed and Super Bowl chances for all 32 teams.', 158)
+    body = (f'<h1>Super Bowl odds after week {w}</h1><p class="lede">{esc(lede)}</p>'
+            f'<p>Every team\'s chances after week {w} of the {SEASON_YEAR} season, from {sims} simulations of the remaining schedule. '
+            f'<a href="/projections/playoff-odds">Open the live playoff odds</a> for the playoff picture and projected seeds.</p>{wk_nav("odds", w, weeks)}'
+            f'<h2>All 32 teams</h2>{table}'
+            f'<p class="note">{esc(d.get("source") or "PlainStats Elo model.")} Through week {w}.</p>'
+            f'{faq_html(faq)}{wk_other(w, have, "odds")}'
+            + doors_html([('Playoff odds, live', '/projections/playoff-odds', 'The playoff picture and seeds'), ('Team tiers', '/team-tiers', 'Offense vs. defense EPA, adjusted for schedule'),
+                          ('Power rankings', '/power-rankings', 'Results, roster and efficiency together'), ('Standings', '/standings', 'Every division race')])
+            + signup_html())
+    crumbs = [('PlainStats', '/'), ('Weekly', '/weekly'), (f'Super Bowl odds, week {w}', path)]
+    graph = [{'@type': 'Article', 'headline': f'NFL Super Bowl odds after week {w}', 'description': desc, 'url': SITE + path, 'dateModified': LM_TOKEN,
+              'author': {'@type': 'Organization', 'name': 'PlainStats', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'PlainStats', 'url': SITE + '/'}},
+             faq_ld(faq), crumbs_ld(crumbs)]
+    card = og_add('pages', f'weekly-odds-{w}', m='brand', c=OG_BRAND, e=f'Week {w} · {SEASON_YEAR}', t=f'Super Bowl odds, week {w}', s='Every team\'s playoff chances',
+                  n=odds_pct(T[a]['sb']), l=f"to win it all, {TEAMS[a]['name']} ({rec(a)})", x='PlainStats')
+    write(f'weekly/super-bowl-odds-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card))
+    URLS.append((path, '0.6' if w == weeks[-1] else '0.4', 'weekly' if w == weeks[-1] else 'monthly'))
+
+
 def build_weekly():
     for p in PAGES:
         if p.gid:
@@ -2173,18 +2233,20 @@ def build_weekly():
         build_weekly_tiers(w, d, have)
     for w, d in have['power'].items():
         build_weekly_power(w, d, have)
+    for w, d in have['odds'].items():
+        build_weekly_odds(w, d, have)
     weeks = sorted(set().union(*[set(v) for v in have.values()]), reverse=True)
     if not weeks:
         return
     path = '/weekly'
-    title = brand(f'NFL weekly rankings, team tiers and usage risers, {SEASON_YEAR}')
-    desc = f'Every week of the {SEASON_YEAR} NFL season: power rankings, team tiers by EPA and the players whose target, carry and snap share jumped. Updated each Tuesday.'
+    title = brand(f'NFL weekly rankings, team tiers, Super Bowl odds and usage risers, {SEASON_YEAR}')
+    desc = f'Every week of the {SEASON_YEAR} NFL season: power rankings, team tiers by EPA, Super Bowl odds and the players whose target, carry and snap share jumped. Updated each Tuesday.'
     items = ''
     for w in weeks:
         links = [f'<li><a href="{wk_path(k, w)}"><b>{esc(n)}</b><span>Week {w}</span></a></li>' for k, _p, n, _a in WK_KINDS if w in have[k]]
         items += f'<h2>Week {w}</h2><ul class="doors">{"".join(links)}</ul>'
-    body = (f'<h1>Weekly rankings and usage</h1><p class="lede">Three tables each week of the {SEASON_YEAR} season, kept for every week so you can look back: '
-            f'power rankings, team tiers by EPA per play, and the players whose share of the work jumped or dropped.</p>'
+    body = (f'<h1>Weekly rankings and usage</h1><p class="lede">Four tables each week of the {SEASON_YEAR} season, kept for every week so you can look back: '
+            f'power rankings, team tiers by EPA per play, every team\'s Super Bowl odds, and the players whose share of the work jumped or dropped.</p>'
             f'<p>New weeks are added each Tuesday once every game of the week is final. For this week\'s numbers as they change, open the live '
             f'<a href="/power-rankings">power rankings</a>, <a href="/team-tiers">team tiers</a> and <a href="/usage-risers">usage risers</a>.</p>{items}{signup_html()}')
     crumbs = [('PlainStats', '/'), ('Weekly', path)]

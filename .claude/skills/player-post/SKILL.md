@@ -62,7 +62,7 @@ For a player whose role jumped, including one with no PlainScore (the `player` /
 - `usage` (`gid`, `week`): target share and snap share that week vs before (grey = before, accent = that week), plus targets, catches, yards and PPR points.
 - `targets` (`week`, `gids`, `star`): the team's target leaders that week, with catches and yards.
 - `weeks` (`gid`, `week`, optional `h`): targets in every team game through `week`, opponents from `data/schedule.json`, 0 where he had none.
-- Numbers come from `data/weekly/usage-<week>.json` and the `data/hist` shards by gsis id; check the player is in that week's usage file (the usage risers page lists him). Quote shares as the file rounds them and say "before Week N" for the baseline. Set `url` to `plainstatsnfl.com/usage-risers` and the bio-link `path` to `/usage-risers`.
+- Numbers come from `data/weekly/usage-<week>.json` and the `data/hist` shards by gsis id; check the player is in that week's usage file (the usage risers page lists him). Quote shares as the file rounds them and say "before Week N" for the baseline. Set `url` to `plainstatsnfl.com/weekly/usage-risers-week-N` and the bio-link `path` to `/weekly/usage-risers-week-N` (the static page for that week, which keeps the numbers the post quotes; caption links `plainstatsnfl.com/ig/weekly/usage-risers-week-N` / `/tt/...`).
 
 ## Known pitfalls
 - Team galleries often have no captions, only photographer credits (Vikings.com Week 11: 121 photos, none named): `gallery` then finds nothing. Get the jersey number from the team roster page (`www.<team>.com/team/players-roster/<name>/`), build contact sheets and find him by number; check the back nameplate where you can. Do not guess the number (Felton is #13, not the #4 receiver in the same gallery).
