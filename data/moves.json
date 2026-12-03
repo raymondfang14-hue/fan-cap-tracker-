@@ -1,6 +1,242 @@
 {
- "asOf": "2026-12-02",
+ "asOf": "2026-12-03",
  "moves": [
+  {
+   "iso": "2026-12-02",
+   "date": "Dec 2",
+   "kind": "Signing",
+   "teams": [
+    "NYG",
+    "DAL"
+   ],
+   "players": [
+    "Von Miller",
+    "Tavierre Thomas"
+   ],
+   "head": "Giants claim OLB Von Miller off waivers from the Cowboys",
+   "plain": "A day after Dallas waived him, Miller lands with the 7-3-1 Giants, who lead the NFC East but rank 30th in sacks after trading Dexter Lawrence and losing Brian Burns to a torn ACL, per Pro Football Rumors. Miller, 37, had one sack in 12 games for the Cowboys and is two sacks behind Michael Strahan for sixth on the all-time list. To make room, New York put S Tavierre Thomas on injured reserve with a hamstring injury, per ESPN's Jordan Raanan.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/giants-claim-olb-von-miller-off-waivers",
+   "gids": [
+    "00-0027940",
+    "00-0034488"
+   ]
+  },
+  {
+   "iso": "2026-12-02",
+   "date": "Dec 2",
+   "kind": "Release",
+   "teams": [
+    "DEN"
+   ],
+   "players": [
+    "J.K. Dobbins"
+   ],
+   "head": "Broncos waive RB J.K. Dobbins",
+   "plain": "Denver waived Dobbins late Wednesday after the sides reached a non-football injury settlement, per KPRC2's Aaron Wilson. He had been suspended for Week 12 for conduct detrimental to the team and had lost carries to rookie Jonah Coleman, and he asked for a way out this week. The New York Post's Paul Schwartz reports the Giants have some interest in claiming him; Tyler Badie moves up to RB3 in Denver, with RJ Harvey due back from IR.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/broncos-expected-to-waive-rb-j-k-dobbins",
+   "gids": [
+    "00-0036158"
+   ]
+  },
+  {
+   "iso": "2026-12-02",
+   "date": "Dec 2",
+   "kind": "Release",
+   "teams": [
+    "NYG"
+   ],
+   "players": [
+    "Jake Haener"
+   ],
+   "head": "Giants waive QB Jake Haener",
+   "plain": "New York waived Haener a day after signing him to the active roster, per Pro Football Rumors' Dec 2 transactions list; the NFL.com transaction wire lists the move as waived, no recall.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-2-26",
+   "gids": [
+    "00-0038998"
+   ]
+  },
+  {
+   "iso": "2026-12-02",
+   "date": "Dec 2",
+   "kind": "Signing",
+   "teams": [
+    "SEA",
+    "JAX"
+   ],
+   "players": [
+    "Nick Mullens",
+    "Drew Lock"
+   ],
+   "head": "Seahawks sign QB Nick Mullens off the Jaguars practice squad",
+   "plain": "With Drew Lock on injured reserve with elbow tendinitis, Seattle signed Mullens to its active roster, per The Ringer's Tom Pelissero and ESPN's Adam Schefter; no terms were reported. Because he came off another team's practice squad, he must stay on the 53-man roster for at least three weeks. Sam Darnold stays the starter, and Mullens, 31 with 20 career starts, is the veteran insurance behind him and Jalen Milroe.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/seahawks-sign-qb-nick-mullens-off-jaguars-practice-squad",
+   "gids": [
+    "00-0033319",
+    "00-0035704"
+   ]
+  },
+  {
+   "iso": "2026-12-02",
+   "date": "Dec 2",
+   "kind": "Injury",
+   "teams": [
+    "PIT"
+   ],
+   "players": [
+    "DeShon Elliott"
+   ],
+   "head": "Steelers S DeShon Elliott goes to injured reserve with a season-ending knee injury",
+   "plain": "Elliott is headed for IR and likely knee surgery, per ESPN's Brooke Pryor, and the Pittsburgh Post-Gazette's Gerry Dulac confirmed his season is over. It is his second lost year in a row with the same knee. Rookie seventh-rounder Robert Spears-Jennings, who has started three games and has an interception, is the next man up for the 7-4 Steelers.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/steelers-to-place-s-deshon-elliott-on-ir",
+   "gids": [
+    "00-0034277"
+   ]
+  },
+  {
+   "iso": "2026-12-02",
+   "date": "Dec 2",
+   "kind": "Injury",
+   "teams": [
+    "CAR",
+    "TB",
+    "KC",
+    "JAX"
+   ],
+   "players": [
+    "Xavier Legette",
+    "Jonathon Brooks",
+    "Kenneth Gainwell",
+    "Jalen Royals",
+    "B.J. Green II"
+   ],
+   "head": "Panthers WR Xavier Legette, Buccaneers RB Kenneth Gainwell and Chiefs WR Jalen Royals go on injured reserve",
+   "plain": "Carolina put Legette on IR for the second time this season with what coach Dave Canales called a chronic right-knee problem, which keeps him out until at least Week 17, and activated RB Jonathon Brooks. Tampa Bay put Gainwell on IR with a shoulder injury and Kansas City placed Royals there; the reports give no injury for Royals, who misses at least four games. Jaguars DL B.J. Green II is out for the season with an elbow injury and will not be activated, per coach Liam Coen (NFL.com).",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/panthers-place-wr-xavier-legette-on-ir-2",
+   "gids": [
+    "00-0039342",
+    "00-0039344",
+    "00-0036919",
+    "00-0040646",
+    "00-0040329"
+   ]
+  },
+  {
+   "iso": "2026-12-02",
+   "date": "Dec 2",
+   "kind": "Injury",
+   "teams": [
+    "DAL"
+   ],
+   "players": [
+    "T.J. Bass"
+   ],
+   "head": "Cowboys G T.J. Bass will have knee surgery and is likely out for the regular season",
+   "plain": "Bass has arthroscopic surgery on his left knee Thursday and is likely to miss the rest of the regular season, per ESPN's Todd Archer. He had made a career-high six starts, filling in at both guard spots. With RG Tyler Booker nursing an ankle injury, Dallas could be down to its third-string option at Seattle.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/cowboys-g-t-j-bass-to-undergo-knee-surgery-2026-return-in-doubt",
+   "gids": [
+    "00-0038731"
+   ]
+  },
+  {
+   "iso": "2026-12-02",
+   "date": "Dec 2",
+   "kind": "Injury",
+   "teams": [
+    "PHI"
+   ],
+   "players": [
+    "Dallas Goedert"
+   ],
+   "head": "Eagles TE Dallas Goedert will miss Week 13 with a shoulder injury",
+   "plain": "Goedert hurt his shoulder in the Thanksgiving win in Dallas and will miss this week's game, then is week to week, per NFL Network's Ian Rapoport. The 4-7 Eagles play Week 13 without him.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-wednesday-dec-2",
+   "gids": [
+    "00-0034351"
+   ]
+  },
+  {
+   "iso": "2026-12-02",
+   "date": "Dec 2",
+   "kind": "Signing",
+   "teams": [
+    "CHI",
+    "HOU",
+    "KC",
+    "PHI",
+    "TB",
+    "SEA",
+    "PIT",
+    "CLE"
+   ],
+   "players": [
+    "Salvon Ahmed",
+    "Kenneth Murray Jr.",
+    "John FitzPatrick",
+    "Cole Wisniewski",
+    "J.J. Roberts",
+    "Velus Jones Jr.",
+    "Esezi Otomewo",
+    "Dillon Bell"
+   ],
+   "head": "Bears, Texans, Chiefs, Eagles, Buccaneers, Seahawks, Steelers and Browns add depth players to their active rosters",
+   "plain": "Pro Football Rumors' Dec 2 transactions list has Chicago signing RB Salvon Ahmed, Houston LB Kenneth Murray Jr., Kansas City TE John FitzPatrick, Philadelphia S Cole Wisniewski, Tampa Bay S J.J. Roberts and Seattle RB Velus Jones Jr. to their active rosters. On Dec 1, Pittsburgh signed DT Esezi Otomewo to the active roster and Cleveland signed WR Dillon Bell off the Vikings practice squad. No terms were reported for any of them.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-2-26",
+   "gids": [
+    "00-0036020",
+    "00-0036441",
+    "00-0037306",
+    "00-0040905",
+    "00-0040425",
+    "00-0037745",
+    "00-0037274",
+    "00-0041342"
+   ]
+  },
+  {
+   "iso": "2026-12-02",
+   "date": "Dec 2",
+   "kind": "League",
+   "teams": [
+    "CIN"
+   ],
+   "players": [
+    "DJ Turner II"
+   ],
+   "head": "Bengals are expected to use the franchise tag on CB DJ Turner II in 2027",
+   "plain": "ESPN's Jeremy Fowler says the expectation around the league is that Cincinnati will tag Turner rather than let him reach free agency; he and Dax Hill are both playing out their contracts. Turner wanted an extension before Week 1 and no deal came. The report gives no tag figure we can use, so none is shown here.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/bengals-likely-to-use-franchise-tag-on-cb-dj-turner",
+   "gids": [
+    "00-0038549"
+   ]
+  },
+  {
+   "iso": "2026-12-02",
+   "date": "Dec 2",
+   "kind": "League",
+   "teams": [
+    "SF"
+   ],
+   "players": [
+    "DeForest Buckner"
+   ],
+   "head": "The 49ers and DT DeForest Buckner both want an extension",
+   "plain": "ESPN's Jeremy Fowler reports mutual interest in a new deal for Buckner, who has six sacks this season; no terms or timeline were reported. A new deal before his current one runs out would also help the 49ers' 2027 cap, but the report's figures for that come from a cap site we don't use, so none are shown.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/mutual-extension-interest-between-49ers-dt-deforest-buckner",
+   "gids": [
+    "00-0032378"
+   ]
+  },
   {
    "iso": "2026-12-02",
    "date": "Dec 2",
@@ -39,6 +275,26 @@
    "gids": [
     "00-0038134",
     "00-0036660"
+   ]
+  },
+  {
+   "iso": "2026-12-01",
+   "date": "Dec 1",
+   "kind": "Injury",
+   "teams": [
+    "MIA"
+   ],
+   "players": [
+    "Malik Washington",
+    "Ronnie Harrison"
+   ],
+   "head": "Dolphins WR Malik Washington tore his ACL and is out for the season",
+   "plain": "Washington tore his ACL in Sunday's loss that dropped Miami to 1-10, per NFL Network's Mike Garafolo and Ian Rapoport, and went on injured reserve Dec 1 along with LB Ronnie Harrison Jr. (Pro Football Rumors' Dec 1 transactions list). He had been playing about three of every four offensive snaps. Rookies Caleb Douglas, Chris Bell and Kevin Coleman and Jalen Tolbert pick up his targets.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/11/dolphins-wr-malik-washington-suffers-acl-tear",
+   "gids": [
+    "00-0039880",
+    "00-0034779"
    ]
   },
   {
