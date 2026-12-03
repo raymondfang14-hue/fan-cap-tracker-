@@ -91,6 +91,9 @@ Same look, different slides. Use for "post about <player>" or a PlainScore ranki
 - Write sums or comparisons only from the shown figures and say what they are ("together they make less a year than Purdy": average per year).
 - `.claude/skills/player-post/content.example.json` is the worked example (the player-post skill has the full recipe) (cover, player, top-5 list, position list, cta, story).
 
+## Super Bowl and playoff odds posts
+Slides `oddslist` (ranked teams by Super Bowl chance, `star` = teams to outline) and `odds` (one team: big Super Bowl %, then make playoffs, win division, No. 1 seed and the bye, reach the Super Bowl, win it; record, Elo rank, tiers rank, schedule rank). Numbers come only from `data/projections.json` (PlainStats Elo model, `sims` simulations; `po`, `dv`, `by` = No. 1 seed, `cf` = win the conference, `sb`) and `data/tiers.json`; never betting lines. Percentages print with one decimal as on the site, and a simulated 100% reads ">99.9%" (not clinched). Set `url` to `plainstatsnfl.com/projections/playoff-odds` and the bio-link `path` to `/projections/playoff-odds`. Worked example: Week 13, Dec 3 2026 ("Nearly half of all Super Bowl chances belong to two teams": Bills 26.7%, 49ers 21.3%, Bears 9.1%). Post before the next games: the odds change every week.
+
 ## Stories, Reels and the link
 ```bash
 python3 -I .claude/skills/weekly-tiers-post/scripts/render_post.py --content $WORK/content.json --photos $WORK/photos --out $WORK/out --format both --story --reel

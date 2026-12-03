@@ -15,6 +15,9 @@ Data comes from the repo root; only the words in content.json are hand-written:
 - player, players slides: data/plainscore.json (exported from src.html plainScore(); never computed here) and
   data/nfl.json (name, team, by gsis id). Pay shows only when plainscore.json carries a "pay" bar, which it does only for a
   confirmed contract (CLAUDE.md data rules); otherwise the slide says "Contract being verified".
+- odds, oddslist slides (Super Bowl / playoff odds): data/projections.json, the PlainStats Elo model's season simulations
+  (po = make playoffs, dv = win division, by = No. 1 seed, the only bye; cf = win the conference, i.e. reach the Super Bowl;
+  sb = win it; all in %), plus the team's tiers rank and schedule rank from tiers.json. No betting lines anywhere.
 - usage, targets, weeks slides (usage posts, for players with no PlainScore): data/weekly/usage-<week>.json (target and snap
   share that week vs before, from tools/refresh_helpers.py weekly), the data/hist shards (targets, catches, yards per game)
   and data/schedule.json (opponents), all by gsis id. No pay on these slides.
@@ -39,6 +42,9 @@ content.json:
     {"type": "usage", "photo": "p1", "gid": "00-...", "week": 11, "tag": "...", "title": "...", "hook": "..."},
     {"type": "targets", "photo": "p2", "week": 11, "tag": "...", "title": "...", "hook": "...", "gids": ["00-...", ...], "star": "00-..."},
     {"type": "weeks", "photo": "p3", "gid": "00-...", "week": 11, "tag": "...", "title": "...", "hook": "...", "h": 340},
+    {"type": "oddslist", "photo": "o1", "tag": "...", "title": "...", "hook": "...", "teams": ["BUF", "SF", ...], "star": ["BUF"],
+     "why": {"BUF": "optional sub line"}},
+    {"type": "odds", "photo": "o2", "team": "BUF", "tag": "...", "title": "...", "hook": "...", "note": "..."},
     {"type": "cta", "photo": "cta", "title": "Tiers update<br>every Tuesday.", "text": "...", "source": "..."}
   ],
   "story": {"photo": "cover", "kicker": "...", "title": "...", "text": "...", "sticker": "Tap the link"},
@@ -247,6 +253,12 @@ def main():
                 f'<i style="position:absolute;left:0;top:0;bottom:0;width:{was*100:.1f}%;background:#9aa0ae;border-radius:15px"></i></div>'
                 f'<div style="font-size:24px;color:#c9cdd8;margin-top:10px">{E(note)}</div></div>')
 
+    PJ = jl('projections.json')
+    def pc(v):   # model percentages, one decimal as the site shows them; a simulated 100% is not a clinch, so it reads >99.9%
+        return ('0%' if v <= 0 else '<0.1%' if v < 0.1 else '>99.9%' if v >= 99.95 else f'{v:.1f}%')
+    def rec(k):
+        p = P[k]; return f'{p["w"]}-{p["l"]}' + (f'-{p["t"]}' if p['t'] else '')
+
     def foot():
         return f'<div class="foot"><span><b>PlainStats</b> · {E(URL)}</span><span>{E(FOOT_R)}</span></div>'
 
@@ -354,6 +366,38 @@ def main():
                         + f'<div style="display:flex;gap:10px;height:{s.get("h", 360)}px;margin-top:10px">{cols}</div>'
                         + (f'<div class=note>{E(s["note"])}</div>' if s.get('note') else '') + foot())
                 res.append((s.get('slug', 'weeks'), s['photo'], True, G, body))
+            elif s['type'] == 'oddslist':
+                ks = s['teams']; size = F['movers'] if len(ks) <= 5 else F['mid']; rh, av, nm, wy, rk, nt, _ = size; stars = set(s.get('star', []))
+                rows = ''
+                for i, k in enumerate(ks, 1):
+                    p = P[k]; st = k in stars; a_ = ACCENT.get(k, ACC)
+                    sub = s.get('why', {}).get(k) or f'Reach the Super Bowl {pc(p["cf"])} · Elo #{p["eloRk"]} · tiers #{T[k]["rank"]}'
+                    if len(sub) > LIMITS['players']: warn.append(f'oddslist: why for {k} is {len(sub)} chars (limit {LIMITS["players"]})')
+                    rows += (f'<div class="row{" star" if st else ""}" style="--rh:{rh}px;--av:{av}px;--a:{a_}">'
+                             f'<div class="rk" style="font-size:{rk}px;{"color:" + a_ if st else ""}">{i}</div>{logo(k)}'
+                             f'<div class="mid"><div class="nm" style="font-size:{nm}px">{E(N[k])} <span class="rec">{rec(k)}</span></div>'
+                             f'<div class="why" style="font-size:{wy}px">{E(sub)}</div></div>'
+                             f'<div class="net"><b style="font-size:{nt + 6}px;{"color:" + a_ if st else ""}">{pc(p["sb"])}</b><i>win it all</i></div></div>')
+                body = (head(E(s.get('tag', 'Super Bowl odds')), ACC, E(s['title']), E(s.get('hook', '')), 72, 28)
+                        + f'<div class=rows style="--gap:9px">{rows}</div>' + (f'<div class=note>{E(s["note"])}</div>' if s.get('note') else '') + foot())
+                res.append((s.get('slug', 'oddslist'), s['photo'], True, G, body))
+            elif s['type'] == 'odds':
+                k = s['team']; p = P[k]; t = T[k]; a_ = ACCENT.get(k, ACC)
+                steps = [('Make the playoffs', p['po']), ('Win the division', p['dv']), ('No. 1 seed and the bye', p['by']),
+                         ('Reach the Super Bowl', p['cf']), ('Win the Super Bowl', p['sb'])]
+                bars = ''.join(
+                    f'<div class=bar style="grid-template-columns:330px 1fr 120px"><span>{E(lab)}</span><span class=tr><i style="width:{max(1.5, v):.1f}%;background:{a_ if lab.startswith("Win the S") else "#9aa0ae"}"></i></span>'
+                    f'<b style="width:auto;min-width:96px">{pc(v)}</b></div>' for lab, v in steps)
+                facts = [(rec(k), 'record'), (f'#{p["eloRk"]}', 'Elo rating'), (f'#{t["rank"]}', 'team tiers'), (f'#{t["sosRank"]}' if ADJ else '–', 'schedule so far')]
+                body = (head(E(s.get('tag', 'Super Bowl odds')), a_, E(s.get('title', N[k])), E(s.get('hook', '')), 76, 29)
+                        + f'<div class=score style="--a:{a_}"><div class=n>{pc(p["sb"])}</div><div class=s><b>{E(N[k])}</b>'
+                          f'chance to win the Super Bowl<br>{PJ["sims"]:,} simulations · thru Week {PJ["thru"]}</div></div>'
+                        + f'<div class=bars>{bars}</div>'
+                        + '<div style="display:flex;gap:12px;margin-top:22px">' + ''.join(
+                            f'<div style="flex:1;background:rgba(255,255,255,.08);border-radius:18px;padding:14px 16px"><div style="font-size:40px;font-weight:800">{E(v)}</div>'
+                            f'<div style="font-size:20px;color:#c9cdd8">{E(lab)}</div></div>' for v, lab in facts) + '</div>'
+                        + (f'<div class=note>{E(s["note"])}</div>' if s.get('note') else '') + foot())
+                res.append((s.get('slug', 'odds-' + k.lower()), s['photo'], True, G, body))
             elif s['type'] == 'cta':
                 title = s.get('title', 'Tiers update<br>every Tuesday.')
                 text = s.get('text', 'Every team\'s offense, defense, pass and run splits in one filterable table, plus contracts and cap for all 32 teams.')
