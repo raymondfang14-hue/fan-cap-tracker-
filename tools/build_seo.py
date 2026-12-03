@@ -954,6 +954,11 @@ def player_news(p, n=2):
     return [m for m in NEWS_BY.get(p.gid, []) if (m.get('iso') or '') >= cut][:n]
 
 
+def in_news(p):
+    """True when a news item in data/moves.json names this player (by gsis id) within the last RELEASE_DAYS days."""
+    return bool(p.gid) and any((m.get('iso') or '') >= _cut for m in NEWS_BY.get(p.gid, []))
+
+
 def injury_now(p):
     """'Questionable (ankle), limited in practice' from the latest week's official report, or None if he is not on it."""
     rows = (INJ.get('players') or {}).get(p.gid) or []
@@ -1254,7 +1259,10 @@ def build_player(p):
     # A release this week (RELEASED, owner, Nov 23, 2026) is news other pages are slow to cover: indexable for RELEASE_DAYS.
     # After that a released player's page stays up as noindex until GONE_DAYS, so the address does not 404.
     fresh = bool(rel and rel['fresh'])
-    thin = (p.gone and not fresh) or (not fresh and (not has_deal or not (ps or reported or p.slug in SEARCH_SEEN)))
+    # A player in the news this week (a data/moves.json item names his gid within RELEASE_DAYS; owner, Dec 3, 2026) is being
+    # searched now: indexable, if his pay is confirmed (named report or CBA). His "In the news" lines are what other pages lack.
+    news = in_news(p)
+    thin = (p.gone and not fresh) or (not fresh and (not has_deal or not (ps or reported or news or p.slug in SEARCH_SEEN)))
     card_kw = player_card(p, f, T, has_deal)
     if rel:
         card_kw['e'] = f"{rel['verb'].capitalize()} {rel['m'].get('date') or ''}".strip()
@@ -2563,6 +2571,54 @@ SUM_GROUPS = ['quarterbacks', 'running backs', 'wide receivers', 'tight ends', '
               'kickers', 'punters']
 
 
+def weekly_summaries():
+    """Summaries for /team-tiers, /power-rankings and /usage-risers (and their tabs), from the newest snapshot in data/weekly/,
+    the same numbers as the static /weekly pages. Never computed a second way here."""
+    have, out = weekly_snaps(), {}
+    if have['tiers']:
+        w = max(have['tiers'])
+        d = have['tiers'][w]
+        tt = {k: v for k, v in d['teams'].items() if k in TEAMS}
+        order = sorted(tt, key=lambda k: tt[k]['rank'])
+        h = [f'<p>Every NFL team ranked by net EPA per play (offense EPA minus defense EPA allowed) through week {w} of the '
+             f'{SEASON_YEAR} season, in five tiers. <a href="{wk_path("tiers", w)}">The full week {w} table</a>.</p>']
+        for tid, tn, tdesc in d.get('tiers') or []:
+            ks = [k for k in order if tt[k]['tier'] == tid]
+            if ks:
+                h.append(f'<h2>{esc(tn)}</h2><ol>' + ''.join(
+                    f'<li><a href="/teams/{TEAMS[k]["slug"]}">{esc(TEAMS[k]["full"])}</a>: net EPA {tt[k]["net"]:+.3f} '
+                    f'(offense {tt[k]["off"]:+.3f}, defense {tt[k]["def"]:+.3f})</li>' for k in ks) + '</ol>')
+        h.append('<p><a href="/learn/epa">What is EPA?</a> <a href="/team-tiers">Open the live team tiers</a> for the chart.</p>')
+        for path in ('/team-tiers', '/team-tiers/offense-vs-defense', '/team-tiers/all-teams'):
+            out[path] = ''.join(h)
+    if have['power']:
+        w = max(have['power'])
+        T = [t for t in have['power'][w]['teams'] if t['id'] in TEAMS]
+        h = (f'<p>All 32 NFL teams after week {w} of the {SEASON_YEAR} season, scored 0 to 100 on win percentage, scoring margin, '
+             f'roster strength and efficiency. <a href="{wk_path("power", w)}">The full week {w} table</a>.</p><ol>'
+             + ''.join(f'<li><a href="/teams/{TEAMS[t["id"]]["slug"]}">{esc(TEAMS[t["id"]]["full"])}</a> ({esc(t["rec"])}): '
+                       f'power score {t["score"]}, {esc(t["outlook"].lower())}</li>' for t in T)
+             + '</ol><p><a href="/power-rankings">Open the live power rankings</a> to sort by offense, defense or projected wins.</p>')
+        for path in ('/power-rankings', '/power-rankings/results-vs-roster', '/power-rankings/risers-and-fallers', '/power-rankings/how-it-works'):
+            out[path] = h
+    if have['usage']:
+        w = max(have['usage'])
+        d = have['usage'][w]
+        def lst(rows, k):
+            head, now, was, chg, npk, cnt = USAGE_KIND[k]
+            return ''.join(f'<li>{wk_player(r)}, {esc(r["pos"])}, {esc(TEAMS[r["t"]]["full"] if r["t"] in TEAMS else r["t"])}: '
+                           f'{head.lower()} {pct(r[now])}' + (f', was {pct(r[was])}' if r[npk] else '') + f' ({cnt(r)})</li>' for r in rows[:10])
+        h = (f'<p>The NFL players whose share of their team\'s targets, carries and snaps changed most in week {w} of the {SEASON_YEAR} '
+             f'season, against their earlier games. <a href="{wk_path("usage", w)}">The full week {w} lists</a>.</p>'
+             f'<h2>Target share risers</h2><ol>{lst(d["tUp"], "t")}</ol><h2>Carry share risers</h2><ol>{lst(d["cUp"], "c")}</ol>'
+             f'<h2>Snap share risers</h2><ol>{lst(d["sUp"], "s")}</ol>')
+        fall = (f'<h2>Target share fallers</h2><ol>{lst(d["tDn"], "t")}</ol><h2>Carry share fallers</h2><ol>{lst(d["cDn"], "c")}</ol>')
+        tail = '<p><a href="/usage-risers">Open the live usage risers</a> to filter by position and team.</p>'
+        out['/usage-risers'] = out['/usage-risers/all-players'] = h + tail
+        out['/usage-risers/fallers'] = h.split('<h2>')[0] + fall + tail
+    return out
+
+
 def build_app_summaries():
     rated = []
     for p in PLAYERS:
@@ -2610,6 +2666,14 @@ def build_app_summaries():
             rb.append(f'<h3>{esc(g.capitalize())}</h3><ol>' + ''.join(f'<li>{who(p, ps)}</li>' for p, ps in best) + '</ol>')
     rb.append('<p><a href="/roster-builder">Open the roster builder</a> to build your own team.</p>')
     out['/roster-builder'] = ''.join(rb)
+    out.update(weekly_summaries())
+    hubs = ('<p>Search every NFL player, team and 2027 draft prospect on PlainStats by name. '
+            f'Data as of {esc(ASOF)}.</p><h2>Browse instead</h2><ul>'
+            '<li><a href="/players">All player pages</a>: stats, PlainScore and contracts a named report confirms</li>'
+            '<li><a href="/teams">All 32 teams</a>: roster, schedule, cap space and dead money</li>'
+            '<li><a href="/draft">2027 draft prospects</a>: college stats and big board ranks</li>'
+            '<li><a href="/weekly">Weekly rankings</a>: power rankings, team tiers and usage risers for every week</li></ul>')
+    out['/search'] = hubs
     (ROOT / 'data' / 'app_summaries.json').write_text(json.dumps(out, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 
 
