@@ -691,7 +691,7 @@ td .sub{display:block;color:var(--mu);font-size:.8rem;font-weight:400}.up{color:
 footer{max-width:760px;margin:0 auto;padding:16px;color:var(--mu);font-size:.85rem;border-top:1px solid var(--ln)}footer a{color:var(--mu)}
 .consent{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;max-width:560px;margin-inline:auto;background:var(--sf);color:var(--fg);border:1px solid var(--ln);border-radius:18px;padding:16px 18px;box-shadow:0 8px 30px rgba(0,0,0,.18);display:grid;gap:12px;font-size:.88rem;line-height:1.45}
 .consent p{margin:0;color:var(--mu)}.consent a{color:var(--lk)}.consent .row{display:flex;gap:10px;justify-content:flex-end}
-.consent button{font:inherit;font-weight:600;border-radius:980px;padding:8px 16px;cursor:pointer;border:1px solid var(--ln);background:transparent;color:var(--fg)}.consent button[data-c=yes]{background:var(--br);border-color:var(--br);color:#fff}
+.consent button{font:inherit;font-weight:600;border-radius:980px;padding:8px 16px;cursor:pointer;border:1px solid var(--ln);background:transparent;color:var(--fg)}.consent button[data-c=yes]{background:var(--bt);border-color:var(--bt);color:#fff}
 @media(min-width:900px){.consent{left:20px;right:auto;bottom:20px;margin:0}}"""
 
 
@@ -2290,7 +2290,7 @@ def build_weekly_odds(w, d, have):
             f"of simulations and the {TEAMS[seeds['NFC']]['name']} the NFC's in {odds_pct(T[seeds['NFC']]['by'])}."),
            ('How are these odds made?', f"From the PlainStats Elo model, built on nflverse game results: each team has a rating that moves with every result and margin. "
             f"The rest of the schedule is played out {sims} times, with the league's tiebreakers simplified, and each number is the share of those seasons. No betting lines go in.")]
-    title = brand(f'NFL Super Bowl odds after week {w}, {SEASON_YEAR}: every team\'s playoff chances')
+    title = brand(f'NFL Super Bowl odds after week {w}, {SEASON_YEAR}: playoff chances')
     desc = clip(lede + ' Playoff, division, No. 1 seed and Super Bowl chances for all 32 teams.', 158)
     body = (f'<h1>Super Bowl odds after week {w}</h1><p class="lede">{esc(lede)}</p>'
             f'<p>Every team\'s chances after week {w} of the {SEASON_YEAR} season, from {sims} simulations of the remaining schedule. '
@@ -2328,8 +2328,8 @@ def build_weekly():
     if not weeks:
         return
     path = '/weekly'
-    title = brand(f'NFL weekly rankings, team tiers, Super Bowl odds and usage risers, {SEASON_YEAR}')
-    desc = f'Every week of the {SEASON_YEAR} NFL season: power rankings, team tiers by EPA, Super Bowl odds and the players whose target, carry and snap share jumped. Updated each Tuesday.'
+    title = brand(f'NFL weekly power rankings, tiers, odds and usage risers, {SEASON_YEAR}')
+    desc = f'Every week of the {SEASON_YEAR} NFL season: power rankings, team tiers by EPA, Super Bowl odds and the players whose target, carry and snap share jumped.'
     items = ''
     for w in weeks:
         links = [f'<li><a href="{wk_path(k, w)}"><b>{esc(n)}</b><span>Week {w}</span></a></li>' for k, _p, n, _a in WK_KINDS if w in have[k]]
