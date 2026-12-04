@@ -4469,8 +4469,16 @@ function gtdBar(p) {
 }
 
 /* ===== contracts ===== */
+// Newest deals first, by the card's "Signed" fact ("Dec 3, 2026", "Apr 2026", "2025 offseason (date not reported)"); a card
+// without one keeps its place after the dated ones. Airtable's Sort field and the order of DEALS no longer decide it.
+const DEAL_MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+function dealDate(c) {
+  const f = (c.facts || []).find(x => x[0] === 'Signed'), m = f && String(f[1]).match(/^(?:([A-Za-z]{3})[a-z]*\.?\s+)?(?:(\d{1,2}),?\s+)?(20\d\d)/);
+  return m ? +m[3] * 10000 + (DEAL_MON[(m[1] || '').toLowerCase()] || 0) * 100 + (+m[2] || 0) : 0;
+}
 function renderDeals() {
-  $('#deals').innerHTML = dealCards(DEALS.filter(c => c.league !== 'NBA' && (c.sources || []).some(x => safeUrl(x[1]))));
+  const list = DEALS.map((c, i) => [c, dealDate(c), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]);
+  $('#deals').innerHTML = dealCards(list.filter(c => c.league !== 'NBA' && (c.sources || []).some(x => safeUrl(x[1]))));
   $$('#deals table').forEach(applyTF);
 }
 function dealCards(list) {
