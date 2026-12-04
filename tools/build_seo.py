@@ -677,6 +677,9 @@ ul.doors b{display:block;color:var(--lk)}ul.doors span{display:block;color:var(-
 .signup{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:20px;margin:28px 0 8px}.signup h2{margin:0 0 .2em}.signup p{color:var(--mu);margin:0 0 12px}
 .signup form{display:flex;gap:10px;flex-wrap:wrap}.signup input[type=email]{flex:1 1 220px;min-width:0;font:inherit;padding:10px 16px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--fg)}
 .signup button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 18px;background:var(--bt);color:#fff;cursor:pointer}.signup .cta{margin:0}
+.capline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:14px 0 6px;color:var(--mu)}.capline label{flex:1 1 100%}
+.capline input{flex:1 1 200px;min-width:0;font:inherit;padding:8px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--fg)}
+.capline button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:8px 16px;background:var(--bt);color:#fff;cursor:pointer}
 .pss{box-shadow:inset 0 -3px 0 var(--c);padding:0 2px}.psh{display:flex;gap:14px;align-items:center;padding:10px 0}.psh p{margin:0}.psn{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:12px;font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums;background:var(--bs);box-shadow:inset 0 -5px 0 var(--c)}
 ul.pbars{list-style:none;padding:0 0 10px;margin:0;display:grid;gap:8px}ul.pbars li{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 2rem 6.5rem;gap:10px;align-items:center;font-size:.9rem}
 ul.pbars .tr{height:10px;border-radius:5px;background:var(--ln);overflow:hidden}ul.pbars .tr i{display:block;height:100%;border-radius:5px}ul.pbars b{text-align:right;font-variant-numeric:tabular-nums}ul.pbars .v{color:var(--mu);font-size:.85rem;text-align:right;font-variant-numeric:tabular-nums}
@@ -737,6 +740,27 @@ def signup_html():
     else:
         form = '<a class="cta" href="/?signup=1">Sign up for The Cap Sheet</a>'
     return f'<section class="signup" aria-labelledby="h-capsheet"><h2 id="h-capsheet">The Cap Sheet</h2><p>{esc(CAP_SHEET_PITCH)}</p>{form}</section>'
+
+
+def cap_line(what):
+    """One-line Cap Sheet offer under a page's first table (Growth Playbook, Dec 3 audit, finding 8: 0 sign-ups when the only
+    form sat at the end of long pages). A plain GET form, counted by the GA snippet's beehiiv submit listener."""
+    if not CAP_SHEET_URL:
+        return ''
+    return (f'<form class="capline" method="get" action="{esc(CAP_SHEET_URL)}" target="_blank" rel="noopener"><label for="cl-email">{esc(what)} by email, '
+            'once a week, free:</label><input id="cl-email" name="email" type="email" required placeholder="you@email.com" autocomplete="email">'
+            '<button type="submit">Subscribe</button></form>')
+
+
+def after_first_table(html, line):
+    """Put `line` right after the first table (and the scroll box around it)."""
+    i = html.find('</table>')
+    if i < 0 or not line:
+        return html + line
+    j = i + len('</table>')
+    if html.startswith('</div>', j):
+        j += len('</div>')
+    return html[:j] + line + html[j:]
 
 
 def doors_html(items, heading='Keep exploring'):
@@ -2116,7 +2140,7 @@ def build_weekly_usage(w, d, have):
     body = (f'<h1>Usage risers and fallers, week {w}</h1><p class="lede">{esc(take or f"Who gained and lost a share of the work in week {w}.")}</p>'
             f'<p>Whose share of his team\'s targets, carries and snaps jumped or dropped in week {w} of the {SEASON_YEAR} NFL season, compared with his earlier games. '
             f'Change is in percentage points of the team\'s share. <a href="/usage-risers">Open the live usage risers</a> to sort every player or pick another week.</p>'
-            f'{wk_nav("usage", w, weeks)}{html}'
+            f'{wk_nav("usage", w, weeks)}{after_first_table(html, cap_line("Next week\'s usage risers"))}'
             f'<p class="note">Source: nflverse weekly box scores and snap counts (CC BY 4.0), regular season. A game counts when the player recorded a stat or took an offensive snap. Fantasy points use PPR scoring.</p>'
             f'{faq_html(faq)}{wk_other(w, have, "usage")}'
             + doors_html([('Usage risers, live', '/usage-risers', 'Every running back, receiver and tight end, sortable'), ('Season stats', '/stats', f'Every {SEASON_YEAR} stat leader'),
@@ -2187,7 +2211,7 @@ def build_weekly_tiers(w, d, have):
     desc = clip(f"{lede} All 32 teams ranked by offense and defense EPA per play, with the movers from last week.", 158)
     body = (f'<h1>NFL team tiers after week {w}</h1><p class="lede">{esc(lede)}</p>'
             f'<p>Every team ranked by EPA per play on offense and defense through week {w} of the {SEASON_YEAR} season, grouped into five tiers. '
-            f'<a href="/team-tiers">Open the live team tiers</a> for the chart of offense against defense.</p>{wk_nav("tiers", w, weeks)}{html}'
+            f'<a href="/team-tiers">Open the live team tiers</a> for the chart of offense against defense.</p>{wk_nav("tiers", w, weeks)}{after_first_table(html, cap_line("Next week\'s team tiers"))}'
             f'<p class="note">{esc(d.get("source") or "From nflverse play-by-play.")} <a href="/learn/epa">What is EPA?</a></p>'
             f'{faq_html(faq)}{wk_other(w, have, "tiers")}'
             + doors_html([('Team tiers, live', '/team-tiers', 'The offense vs. defense chart'), ('Power rankings', '/power-rankings', 'Results, roster and efficiency together'),
@@ -2234,7 +2258,7 @@ def build_weekly_power(w, d, have):
     body = (f'<h1>NFL power rankings, week {w}</h1><p class="lede">{esc(lede)}</p>'
             f'<p>All 32 teams after week {w} of the {SEASON_YEAR} season, ranked on record, scoring margin, roster strength and efficiency. '
             f'<a href="/power-rankings">Open the live power rankings</a> to sort by offense, defense or projected wins.</p>{wk_nav("power", w, weeks)}'
-            f'<h2>All 32 teams</h2>{table}'
+            f'<h2>All 32 teams</h2>{after_first_table(table, cap_line("Next week\'s power rankings"))}'
             f'<h2>Better than their record</h2><p>Teams whose roster and efficiency rank well above their results so far.</p>{gap(better, "better than its record")}'
             f'<h2>Record flatters them</h2><p>Teams whose results are ahead of what their roster and efficiency suggest.</p>{gap(flat, "flattered by its record")}'
             f'<p class="note">Records and scores from nflverse; player ratings and EPA from PlainStats, built on nflverse data. Through week {w}.</p>'
@@ -2295,7 +2319,7 @@ def build_weekly_odds(w, d, have):
     body = (f'<h1>Super Bowl odds after week {w}</h1><p class="lede">{esc(lede)}</p>'
             f'<p>Every team\'s chances after week {w} of the {SEASON_YEAR} season, from {sims} simulations of the remaining schedule. '
             f'<a href="/projections/playoff-odds">Open the live playoff odds</a> for the playoff picture and projected seeds.</p>{wk_nav("odds", w, weeks)}'
-            f'<h2>All 32 teams</h2>{table}'
+            f'<h2>All 32 teams</h2>{after_first_table(table, cap_line("Next week\'s Super Bowl odds"))}'
             f'<p class="note">{esc(d.get("source") or "PlainStats Elo model.")} Through week {w}.</p>'
             f'{faq_html(faq)}{wk_other(w, have, "odds")}'
             + doors_html([('Playoff odds, live', '/projections/playoff-odds', 'The playoff picture and seeds'), ('Team tiers', '/team-tiers', 'Offense vs. defense EPA, adjusted for schedule'),
@@ -2814,7 +2838,7 @@ def deal_line(p, led, f):
 
 
 def more_summaries():
-    """/contracts (and its tabs), /scores, /team-ratings (and its tabs) and home. Same data rules: no pay figures, deals only when a
+    """/contracts (and its tabs), /scores, /team-ratings (and its tabs), home, /awards, /trade-deadline and /rookie-pay. Same data rules: no pay figures, deals only when a
     named report confirms them, team ratings from the newest weekly snapshot (the page's own numbers), scores from schedule.json."""
     out, have = {}, weekly_snaps()
     deals = recent_deals()
@@ -2894,6 +2918,68 @@ def more_summaries():
                 '<li><a href="/draft">2027 draft prospects</a> and the <a href="/big-board">big board</a></li>'
                 '<li><a href="/learn">How the numbers work</a>: EPA, success rate, cap hit, dead money, guaranteed money</li></ul>')
     out['/'] = ''.join(home)
+    out.update(deadline_awards_rookie_summaries())
+    return out
+
+
+def deadline_awards_rookie_summaries():
+    """/awards (top 5 per race from data/weekly/awards.json, the page's own scores), /trade-deadline (Trade items in moves.json,
+    from their `deal` records: players and picks only, no dollar figures) and /rookie-pay (how the scale works, no pay figures)."""
+    out = {}
+    by_gid = {p.gid: p for p in PAGES if p.gid and not p.gone}
+    tname = lambda t: esc(TEAMS[t]['full']) if t in TEAMS else esc(t)
+    tlink = lambda t: f'<a href="/teams/{TEAMS[t]["slug"]}">{tname(t)}</a>' if t in TEAMS else esc(t)
+
+    def plink(name, gid):
+        p = by_gid.get(gid or '')
+        return player_name_link(p) if p and getattr(p, 'slug', None) else esc(name)
+
+    aw = _load('weekly/awards.json', {})
+    if aw.get('awards'):
+        h = [f'<p>The {SEASON_YEAR} NFL awards races as PlainStats scores them from this season\'s stats'
+             + (f' through week {aw["week"]}' if aw.get('week') else '') + '. Each chance is PlainStats\' estimate from those scores, '
+             'not a betting line. Data as of ' + esc(aw.get('asOf') or ASOF) + '.</p>']
+        for a in aw['awards']:
+            if not a.get('rows'):
+                continue
+            h.append(f'<h2>{esc(a["name"])}</h2><ol>' + ''.join(
+                f'<li>{plink(r["n"], r.get("gid"))}' + (f', {esc(POSNAME.get(r["pos"], r["pos"]))}' if r.get('pos') else '')
+                + f', {tname(r["team"])}: {r["odds"]}% chance</li>' for r in a['rows']) + '</ol>')
+        h.append('<p><a href="/awards/how-it-works">How the scores work</a> · <a href="/awards">Open the live awards watch</a> '
+                 'for every candidate and the stats behind each score.</p>')
+        for path in ('/awards', '/awards/how-it-works'):
+            out[path] = ''.join(h)
+
+    trades = sorted((m for m in MOVES.get('moves', []) if m.get('kind') == 'Trade' and m.get('deal')),
+                    key=lambda m: m.get('iso') or '', reverse=True)
+    if trades:
+        def side(t, d):
+            got = [plink(x['name'], x.get('gid')) + (f' (from the {esc(TEAMS[x["from"]]["name"])})' if x.get('from') in TEAMS else '')
+                   for x in d.get('players', [])] + [esc(re.sub(r'\s*\(from [A-Z]{2,3}\)', '', k)) for k in d.get('picks', [])]
+            return f'{tlink(t)} get ' + ', '.join(got) if got else ''
+        li = []
+        for m in trades:
+            d = dt.date.fromisoformat(m['iso'])
+            parts = [x for x in (side(t, v) for t, v in m['deal'].items()) if x]
+            li.append(f'<li>{d.strftime("%b")} {d.day}: ' + '; '.join(parts) + f' ({esc((m.get("source") or "named report").split(" (")[0])})</li>')
+        out['/trade-deadline'] = (f'<p>Every NFL trade of the {SEASON_YEAR} season up to the November 10 deadline: {len(trades)} deals, '
+                                  'newest first, with what each team got as the named report states it. Draft picks are listed '
+                                  'only as reported. The page also shows what each deal does to both teams\' salary caps.</p><ol>'
+                                  + ''.join(li) + '</ol><p><a href="/trade-deadline">Open the trade deadline tracker</a> for the '
+                                  'cap effect of each deal, or try a deal of your own in the <a href="/trade-checker">trade checker</a>.</p>')
+
+    rp = (f'<p>How NFL rookie contracts are paid. Under the collective bargaining agreement every drafted player signs a four-year '
+          'deal, and each draft slot comes with a set total: the first pick gets the most, and the amount falls pick by pick through '
+          'the seventh round. First-round picks add a team option for a fifth year. Teams have little room to negotiate, so a '
+          'good rookie is the cheapest starter a team can have. PlainStats builds the scale from this year\'s reported '
+          'first-round signings, grown with the projected salary cap, and marks later-round values as rough estimates.</p><h2>On this page</h2><ul>'
+          '<li><a href="/rookie-pay">Pay by draft slot</a>: the scale for every pick</li>'
+          '<li><a href="/rookie-pay/savings">What a pick saves</a>: how much cheaper a rookie is than a veteran</li>'
+          '<li><a href="/rookie-pay/rules">How rookie deals work</a>: four-year deals and the fifth-year option</li></ul>'
+          '<p>Related: <a href="/rookie-contracts">Rookie contracts</a> for each player, <a href="/learn/cap-hit">what a cap hit is</a> '
+          'and the <a href="/draft">2027 draft prospects</a>.</p>')
+    for path in ('/rookie-pay', '/rookie-pay/savings', '/rookie-pay/rules'):
+        out[path] = rp
     return out
 
 

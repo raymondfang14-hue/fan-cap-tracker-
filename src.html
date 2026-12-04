@@ -1214,6 +1214,10 @@ tr.gm-div:hover{background:none}
 .cs-mini{display:grid;gap:12px;background:var(--surface);border-radius:var(--r-lg);padding:clamp(18px,4vw,26px);margin-top:12px}
 #sheet-body .cs-mini{background:var(--bg)}
 .cs-mini p{color:var(--muted);margin-top:4px}
+/* one-line Cap Sheet offer near the top of a page (Growth Playbook, Dec 3 audit, finding 8) */
+.cs-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0 4px;color:var(--muted);font-size:.95rem}
+.cs-line label{flex:1 1 240px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cs-line label span{flex:0 1 auto}
+.cs-line input{flex:1 1 180px;min-width:0;font:inherit;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
 .cs-mini form{display:flex;gap:10px;flex-wrap:wrap}.cs-mini label{display:flex;flex:1 1 220px;min-width:0}
 .cs-mini input[type=email]{flex:1;min-width:0;font:inherit;padding:12px 16px;border-radius:980px;border:1px solid var(--line,rgba(128,128,128,.35));background:var(--bg);color:var(--fg)}
 #sheet-body .cs-mini input[type=email]{background:var(--surface)}
@@ -2086,6 +2090,7 @@ tr[data-p]:focus-visible,tr[data-team]:focus-visible,td[data-team]:focus-visible
       <div class="sechead"><div><span class="eyebrow" id="fa-board-eb">Best players with expiring deals</span><h2 class="sec" id="fa-board-t">Top of the class</h2></div></div>
       <div class="fcs row" id="fa-board"></div>
     </div>
+    <form class="cs-line" method="get" action="https://raymonds-newsletter-e9eade.beehiiv.com/subscribe" target="_blank" rel="noopener"><label><span>Free agency moves by email, once a week, free:</span><input name="email" type="email" required placeholder="you@email.com" autocomplete="email" aria-label="Email address"></label><button class="btn" type="submit">Subscribe</button></form>
     <div class="spwrap">
       <div data-sp="pos" class="panel">
         <div><span class="eyebrow">Tap a position to see its free agents</span><h2 class="sec">Where the money is</h2></div>
@@ -5414,7 +5419,10 @@ async function weeklyExport() {
   const power = TEAMS.filter(t => t.pw).sort((a, b) => a.pw.rank - b.pw.rank).map(t => { const p = t.pw, s = t.sr;
     return { id: t.id, rank: p.rank, score: p.score, rec: awRec(s), pd: +s.pd.toFixed(1), off: t.rt.off, def: t.rt.def, proj: +p.proj.toFixed(1),
       tier: p.tier, outlook: p.outlook, move: p.move, best: p.best, rkRes: p.rk_ts, rkRos: p.rk_ros, ovr: t.rt.ovr, rkOvr: t.rk.ovr }; });
-  return { asOf: SEASON && SEASON.asOf, week: THRU, usageDone: u.done || 0, min: UR_MIN, power, usage };
+  // the awards race as the page scores it (top 5 per award), for the crawler text on /awards (build_seo.py more_summaries)
+  const awards = AW ? AW_DEFS.map(d => ({ id: d.id, name: d.name, coach: d.kind === 'c', rows: (AW.rows[d.id] || []).slice(0, 5).map(r => ({
+    n: awName(r), gid: r.p ? r.p.gid || '' : '', pos: r.p ? r.p.pos : '', team: r.t.id, odds: +(r.odds * 100).toFixed(1) })) })) : [];
+  return { asOf: SEASON && SEASON.asOf, week: THRU, usageDone: u.done || 0, min: UR_MIN, power, usage, awards };
 }
 st.aw = { tab: 'awards', id: 'mvp', limit: 10, div: 'All', ps: 'rank', pd: 1 };
 const awScroll = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };

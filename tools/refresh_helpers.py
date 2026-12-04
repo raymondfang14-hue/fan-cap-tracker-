@@ -86,6 +86,7 @@ def weekly():
          usage-<w>.json   risers and fallers for every finished week (rewritten each run, so a stat correction reaches old weeks)
          power-<w>.json   power rankings, written only while the page's stats week is fully final; earlier weeks are never touched
          tiers-<w>.json   a copy of data/tiers.json (already built through the last fully final week)
+         awards.json      the awards race as the page scores it, top 5 per award, rewritten every run (crawler text on /awards)
          odds-<w>.json    the playoff model's season odds from data/projections.json (PlainStats Elo, no betting lines), saved
                           once every game through its week is final; earlier weeks are never touched
        Power rankings and tiers have no history in the data, so their weekly pages start from the first week saved here."""
@@ -96,6 +97,8 @@ def weekly():
     for w, lists in (d.get('usage') or {}).items():
         dump(f'usage-{int(w)}.json', {'week': int(w), 'asOf': d.get('asOf'), 'min': d.get('min'), **lists})
     wk = d.get('week') or 0
+    if d.get('awards'):  # awards.json: the newest awards race (top 5 per award), rewritten every run, for /awards' crawler text
+        dump('awards.json', {'week': wk, 'asOf': d.get('asOf'), 'awards': d['awards']})
     if wk and len(d.get('power') or []) == 32 and week_final(wk):
         dump(f'power-{wk}.json', {'week': wk, 'asOf': d.get('asOf'), 'teams': d['power']})
         print('weekly: power rankings week', wk)
