@@ -7058,7 +7058,7 @@ function boot(d, mv, sd, se, ty, fx, yx, px) {
 const API = /vercel\.app$|localhost$|(^|\.)plainstatsnfl\.com$/.test(location.hostname) ? '/api/contracts' : null;
 const getJSON = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : Promise.reject(new Error(u + ' ' + r.status))));
 route();
-Promise.all([getJSON('data/nfl.json'), getJSON('data/moves.json').catch(() => ({ moves: [] })), (API ? getJSON('/api/espn-csv?format=json') : Promise.reject()).catch(() => getJSON('data/espn_assets.json')).catch(() => null), getJSON('data/stats.json').catch(() => null), getJSON('data/season.json').catch(() => null), Promise.resolve(null), getJSON('data/freeagency.json').catch(() => null), Promise.resolve(null), Promise.resolve(null), getJSON('data/ol_pos.json').catch(() => null), getJSON('data/olwin.json').catch(() => null), Promise.resolve(null), getJSON('data/market.json').catch(() => null)])
+Promise.all([getJSON('data/nfl.json'), getJSON('data/moves.json').catch(() => ({ moves: [] })), getJSON('data/espn_assets.json').catch(() => null), getJSON('data/stats.json').catch(() => null), getJSON('data/season.json').catch(() => null), Promise.resolve(null), getJSON('data/freeagency.json').catch(() => null), Promise.resolve(null), Promise.resolve(null), getJSON('data/ol_pos.json').catch(() => null), getJSON('data/olwin.json').catch(() => null), Promise.resolve(null), getJSON('data/market.json').catch(() => null)])
   .then(([d, mv, as, sd, se, ty, fx, yx, px, ol, ow, po, mk]) => { if (as && as.teams) ASSETS = as; if (mk && mk.ladder) MKT = mk;
     if (sd && ow && ow.teams) { OLWK = ow.thru || 0; sd.teams = sd.teams || {}; Object.entries(ow.teams).forEach(([t, v]) => { sd.teams[t] = Object.assign(sd.teams[t] || {}, v); }); }
     if (ol && ol.pos) d.players.forEach(p => { if (['LT','LG','C','RG','RT'].includes(p[2])) { const k = p[1] + '|' + p[0].normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[.'’\-]/g, '').replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim(); if (ol.pos[k]) p[2] = ol.pos[k]; } }); boot(d, mv, sd, se, ty, fx, yx, px); })
@@ -7202,9 +7202,10 @@ const ADS = {
   if (su && sf && WAITLIST.beehiivForm && onLive) {
     su.hidden = false;
     const holder = document.createElement('div'); holder.className = 'bh'; sf.replaceWith(holder);
-    const s = document.createElement('script'); s.async = true;
-    s.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js'; s.dataset.beehiivForm = WAITLIST.beehiivForm;
-    holder.appendChild(s);
+    // the beehiiv loader (third-party cookies) only once the signup is near the screen, so pages that never show it stay clean
+    const loadBh = () => { if (holder._s) return; holder._s = 1; const s = document.createElement('script'); s.async = true;
+      s.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js'; s.dataset.beehiivForm = WAITLIST.beehiivForm; holder.appendChild(s); };
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); loadBh(); } }, { rootMargin: '300px' }); io.observe(su); } else loadBh();
     window.addEventListener('blur', () => { const a = document.activeElement; if (a && a.tagName === 'IFRAME' && holder.contains(a) && !holder._t) { holder._t = 1; psTrack('sign_up_start', { method: 'cap_sheet', from_page: '/' }); } });
   } else if (su && sf && WAITLIST.action) {
     su.hidden = false; sf.action = WAITLIST.action;

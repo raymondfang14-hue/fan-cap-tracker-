@@ -67,6 +67,12 @@ with open(DATA / 'ledger.csv', newline='') as fh:
     for row in csv.DictReader(fh):
         LEDGER[(row['name'], row['team'])] = row
 
+# Waiver claims (issue #21, N5): build_contracts.py moves a claimed player's row and ledger deal to the claiming team, which
+# takes over what is left of the contract. The deal was signed with the old team, so the pages say so and never call it the
+# new team's contract. gid -> (team he came from, claiming team, date), from "<Team> claim <POS> <Name> off waivers from the <Team>".
+_CLAIM_RE = re.compile(r"\b(\w+) claims? (?:[A-Z]{1,4} )?(.+?) off waivers from (?:the )?(\w+)")
+CLAIM_FROM = {}
+
 # The page date is the newest data the pages are built from (contracts, season stats or scores), so the footers and the
 # sitemap's lastmod move whenever any of them is refreshed.
 def _asof():
@@ -248,7 +254,7 @@ RELEASE_DAYS = 7
 # A player the roster no longer lists keeps his page (noindex after RELEASE_DAYS) for GONE_DAYS, so an address Google
 # already has does not turn into a 404 the day the week ends (Rodgers, Kpassagnon, Loudermilk, Wester; Dec 2, 2026).
 GONE_DAYS = 30
-_REL_VERB = re.compile(r'\b(release[sd]?|waive[sd]?|cut[s]?|part(?:s|ed)? ways with)\s+(.*?)(?=,|;| and [a-z]| as | after | at | to | following |$)')
+_REL_VERB = re.compile(r'\b(release[sd]?|waive[sd]?|cut[s]?|part(?:s|ed)? ways with)\s+(.*?)(?=,|;| and [a-z]| and \S+ (?:release|waive|cut|part)| as | after | at | to | following |$)')
 # "Falcons and QB Tua Tagovailoa agree to part ways": the team comes first, the player after "and".
 _REL_PART = re.compile(r"\b(\w+) and (?:[A-Z]{1,4} )?(.+?) (?:agree|agreed|agrees) to part ways")
 
@@ -265,6 +271,29 @@ def _nk(s):
 
 
 _NICK = {TEAMS[t]['name']: t for t in TEAMS}  # nickname -> team id ("Eagles" -> "PHI")
+for _m in sorted(MOVES.get('moves', []), key=lambda m: m.get('iso') or ''):  # newest claim wins
+    for _x in _CLAIM_RE.finditer(_m.get('head') or ''):
+        _to, _fr = _NICK.get(_x.group(1)), _NICK.get(_x.group(3))
+        for _nm, _g in zip(_m.get('players') or [], _m.get('gids') or []):
+            if _g and _to and _fr and _nk(_nm) in _nk(_x.group(2)):
+                CLAIM_FROM[_g] = (_fr, _to, _m.get('date') or _m.get('iso'), _m.get('iso') or '')
+
+
+def claim_of(p):
+    """(old team, claiming team, date) when his contract is the one he signed with the team that waived him, else None."""
+    c = CLAIM_FROM.get(getattr(p, 'gid', None))
+    if not c or c[1] != p.team or LEDGER.get((p.name, p.team)):
+        return None
+    led = LEDGER.get((p.name, c[0]))
+    if led and (led.get('signed') or '') > c[3]:
+        return None
+    return c[:3]
+
+
+def claim_words(p):
+    c = claim_of(p)
+    return (f"The {TEAMS[c[1]]['full']} claimed him off waivers from the {TEAMS[c[0]]['name']} on {c[2]} and took over what is left of that deal; "
+            f"no report gives a {TEAMS[c[1]]['name']} figure.") if c else ''
 
 
 def _rel_team(m, nick_head, start=None):
@@ -288,6 +317,20 @@ def release_hits(m):
     for x in _REL_PART.finditer(head):
         if x.group(1) in _NICK:
             hits.append(('released', _NICK[x.group(1)], x.group(2)))
+    # A name only the summary gives ("Dallas also ... waived S Juanyeh Thomas" under "Cowboys waive OLB Von Miller"): its
+    # release clauses count when the team is clear, the nickname right before the verb or the item's only team. RELEASED
+    # still needs a parked row on that team, so a player still on the roster is never shown as released.
+    one = [t for t in m.get('teams') or [] if t in TEAMS]
+    plain = m.get('plain') or ''
+    for x in _REL_VERB.finditer(plain):
+        t = _rel_team({'teams': []}, plain, x.start())
+        if not t:  # the last of the item's teams named earlier in the same sentence, by nickname or city ("Dallas also ...")
+            sent = re.split(r'(?<=[.!?])\s+', plain[:x.start()])[-1]
+            at = [(max(sent.rfind(TEAMS[k]['name']), sent.rfind(TEAMS[k]['full'][:-len(TEAMS[k]['name'])].strip())), k) for k in one]
+            at = [a for a in at if a[0] >= 0]
+            t = max(at)[1] if at else (one[0] if len(one) == 1 else None)
+        if t:
+            hits.append((x.group(1), t, x.group(2)))
     return hits
 
 
@@ -355,10 +398,28 @@ def ok(p, letter):
     return letter in p.ver
 
 
+# Practice squad pay goes stale when a team signs or promotes him to its active roster (issue #21, NEW-1: Mullens, Reagor):
+# the nflverse roster lags a day or more, so for PROMOTED_DAYS after such a news item his pay counts as being verified.
+PROMOTED_DAYS = 21
+_PROMO = re.compile(r"\b(?:sign|signs|signed)\b[^;]*?(?:to (?:the|its|their) active roster|off (?:the )?[\w.' ]*practice squad)|\bpromotes?\b", re.I)
+PROMOTED = {}  # gid -> iso of the newest such item
+for _m in MOVES.get('moves', []):
+    _h = _m.get('head') or ''
+    if _PROMO.search(_h):
+        for _nm, _g in zip(_m.get('players') or [], _m.get('gids') or []):
+            if _g and _nm.split()[-1] in _h:
+                PROMOTED[_g] = max(PROMOTED.get(_g, ''), _m.get('iso') or '')
+
+
+def promoted(p):
+    iso = PROMOTED.get(getattr(p, 'gid', None))
+    return bool(iso) and iso >= (dt.date.fromisoformat(ASOF) - dt.timedelta(days=PROMOTED_DAYS)).isoformat()
+
+
 def contract_facts(p):
     """Confirmed contract fields only. Returns dict of confirmed values (None when not confirmed)."""
     f = dict(total=None, apy=None, gtd=None, fg=None, end=None, cap=None, sb=None, years=None, base=None)
-    if p.prov == 'u':
+    if p.prov == 'u' or (p.prov == 'p' and promoted(p)):
         return f
     if ok(p, 't'):
         f['total'] = p.total
@@ -378,6 +439,8 @@ def contract_facts(p):
     if p.prov == 'r' and ok(p, 'b') and p.sb:
         f['sb'] = p.sb
     led = LEDGER.get((p.name, p.team))
+    if not led and CLAIM_FROM.get(getattr(p, 'gid', None)):
+        led = LEDGER.get((p.name, CLAIM_FROM[p.gid][0]))
     if p.prov == 'r' and led and led.get('years'):
         try:
             f['years'] = int(led['years'])
@@ -451,6 +514,13 @@ def player_summary(p, f):
     elif f['apy']:
         deal = f"contract worth {mon(f['apy'])} a year"
     out = intro
+    cl = claim_of(p)
+    if deal and cl:  # the deal he signed with the team that waived him (N5)
+        out += f". He signed {article(deal)} {deal} with the {TEAMS[cl[0]]['full']}"
+        if f['end']:
+            out += f" that runs through {f['end']}"
+        out += '. ' + claim_words(p)
+        return out
     if deal:
         out += f", with {article(deal)} {deal}"
         if f['end']:
@@ -496,6 +566,10 @@ def pay_questions(p, f):
             a = f"{n} makes {mon(f['apy'])} a year on average with the {T['full']}."
         else:
             a = f"{n} has {article(deal)} {deal} with the {T['full']}."
+        cl = claim_of(p)
+        if cl and p.prov == 'r':
+            a = (f"{n} signed {article(deal)} {deal} with the {TEAMS[cl[0]]['full']}." if deal else
+                 f"{n} signed a contract worth {mon(f['apy'])} a year with the {TEAMS[cl[0]]['full']}.") + ' ' + claim_words(p)
         q.append((f'How much does {n} make?', a + calc))
     elif f['cap']:
         q.append((f'How much does {n} make?', f"{n} counts {mon(f['cap'])} against the {T['name']}' {SEASON_YEAR} cap. The total value of his {kind} is being verified."))
@@ -893,6 +967,9 @@ def player_meta(p, f, ps, intent, summary):
     n, T = p.name, TEAMS[p.team]
     role = POSNAME.get(p.pos, p.pos)
     who = f"{article(role).capitalize()} {role} for the {T['full']}."
+    if claim_of(p) and p.prov == 'r':
+        c = claim_of(p)
+        who = f"Deal signed with the {TEAMS[c[0]]['name']}; the {T['name']} claimed him off waivers on {c[2]}."
     psw = f"PlainScore {ps['s']}" if ps else None
     calc = {'f': ' Calculated from the CBA rookie scale.', 'm': ' Calculated from the CBA league minimum.',
             'p': ' Practice squad pay set by the CBA.'}.get(p.prov, '')
@@ -1105,10 +1182,15 @@ def gamelog_html(p):
     if not w or not cols:
         return ''
     sh = GAME_SHARE.get(p.gid, {})
-    cells = [[fn(st, sh.get(wk)) for _l, fn in cols] for wk, _o, _t, st in w]
-    keep = [j for j in range(len(cols)) if any(c[j] not in (None, '', 0) for c in cells)]
-    if not keep:
-        return ''
+    alt = None
+    for alt in (None, 'def'):  # no catches or carries all season (special teams: Kieft, Heidenreich): his tackles, else just the games
+        if alt:
+            cols = LOG_COLS[alt]
+        cells = [[fn(st, sh.get(wk)) for _l, fn in cols] for wk, _o, _t, st in w]
+        keep = [j for j in range(len(cols)) if any(c[j] not in (None, '', 0) for c in cells)]
+        if keep:
+            break
+    quiet = alt == 'def'
     show = lambda v: '–' if v in (None, '') else (f'{v:,}' if isinstance(v, int) else f'{v:g}' if isinstance(v, float) else esc(v))
     tr = ''
     for (wk, opp, tm, _st), c in zip(w, cells):
@@ -1121,6 +1203,8 @@ def gamelog_html(p):
     trend = usage_trend(p, [x[0] for x in w])
     return (f'<h2>{esc(p.name)} game log, {SEASON_YEAR}</h2><div class="card scroll"><table><thead><tr><th>Week</th><th>Opponent</th><th>Result</th>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
             + (f'<p>{esc(trend)} <a href="/usage-risers">This week\'s usage risers</a></p>' if trend else '')
+            + (f'<p>{esc(p.name)} has no {"catches or carries" if LOG_GROUP.get(p.pos) in ("catch", "run") else "box-score stats at his position"} '
+               f'this season: his games were on special teams or a few snaps.' + (' The table shows his tackles.' if keep else '') + '</p>' if quiet else '')
             + f'<p class="note">Every game he has a box score for, through week {HIST.get("thru")}. Source: nflverse.'
             + (' Shares are his part of the team\'s targets, carries or snaps in that game.' if shares else '') + '</p>')
 
@@ -1137,6 +1221,8 @@ def released_page(p, f, rel):
     vb = 'waive' if verb == 'waived' else 'release'
     role = POSNAME.get(p.pos, p.pos)
     plain = m.get('plain') or ''
+    if n.split()[-1] not in (m.get('head') or ''):  # named only in the summary (Juanyeh Thomas): just the sentences about him
+        plain = ' '.join(x for x in re.split(r'(?<=[.!?])\s+(?=[A-Z])', plain) if n.split()[-1] in x)
     src = m.get('source') or 'a named report'
     first = f"The {T['full']} {verb} {n}, {article(role)} {role}, on {date}."
     title = brand(f"{n} {verb} by the {T['name']} on {date}")
@@ -1181,7 +1267,10 @@ def build_player(p):
 
     src_html = ''
     _src = getattr(p, 'src', None) or (SOURCES[p.srcI] if 0 <= p.srcI < len(SOURCES) else None)
-    if p.prov == 'r' and _src:
+    if p.prov == 'r' and _src and not has_deal:  # a report, but no figure confirmed yet (NEW-4: Owusu-Koramoah, Lane Johnson)
+        sname, surl = _src
+        src_html = f'<p class="note">Report: <a href="{esc(surl)}" rel="nofollow noopener">{esc(sname)}</a>. Its figures are still being verified, so none are shown.</p>'
+    elif p.prov == 'r' and _src:
         sname, surl = _src
         src_html = f'<p class="note">Source: <a href="{esc(surl)}" rel="nofollow noopener">{esc(sname)}</a>, a named report. Figures PlainStats has not confirmed are left out.</p>'
     elif p.prov == 'f':
@@ -1190,7 +1279,7 @@ def build_player(p):
         src_html = '<p class="note">Base salary from the CBA league-minimum salary table for his years in the league. Undrafted players can also get a small signing bonus and guarantees, which are not in any table, so they are left out until a named report confirms them.</p>'
     elif p.prov == 'm':
         src_html = '<p class="note">Calculated by PlainStats from the CBA league-minimum salary table.</p>'
-    elif p.prov == 'p':
+    elif p.prov == 'p' and has_deal:
         src_html = '<p class="note">Practice squad pay set by the CBA.</p>'
 
     rows = [('Position', esc(POSNAME.get(p.pos, p.pos)).capitalize()), ('Last team' if rel else 'Team', f'<a href="/teams/{T["slug"]}">{esc(T["full"])}</a>')]
@@ -1534,7 +1623,7 @@ def build_team(t):
     ]
     body = (f'<h1>{esc(nick)} dead money</h1><p class="lede">{esc(answer)}</p>'
             f'{facts_html([("Dead money", mon(t["dead"])), ("Rank in the NFL", ordn(t["r_dead"]) + " most of 32"), ("Share of the cap", f"{t['dead'] / CAP * 100:.1f}%")])}'
-            f'{dead_tbl}<p class="note">The five biggest dead-money charges are PlainStats\' latest team figures as of {esc(ASOF)} and can change as contracts are re-sourced.</p>{faq_html(faq)}'
+            f'{dead_tbl}<p class="note">Dead money totals and the five biggest charges are PlainStats\' latest team totals as of {esc(ASOF)} and can change as contracts are re-sourced.</p>{faq_html(faq)}'
             f'<ul class="chips"><li><a href="/teams/{slug}">{esc(full)} overview</a></li><li><a href="/teams/{slug}/cap">How much cap space do the {esc(nick)} have?</a></li><li><a href="/team/{tid.lower()}">Open in the app</a></li></ul>'
             f'{team_doors(t)}{signup_html()}')
     graph = [{'@type': 'WebPage', 'name': title, 'url': SITE + path, 'description': desc, 'dateModified': LM_TOKEN, 'about': {'@type': 'SportsTeam', 'name': full, 'sport': 'American football'}, 'isPartOf': {'@type': 'WebSite', 'name': 'PlainStats', 'url': SITE + '/'}},

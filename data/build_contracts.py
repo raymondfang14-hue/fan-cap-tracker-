@@ -67,7 +67,7 @@ GID_ROW = {r['gsis_id']: r for r in ro.values()}
 ANY_NAME = {}
 for r in ro.values(): ANY_NAME.setdefault(nn(r['full_name']), []).append(r)
 NICK = {t['name']: t['id'] for t in D.get('teams', [])}
-_REL = re.compile(r"\b(?:release[sd]?|waive[sd]?|cut[s]?|part(?:s|ed)? ways with)\s+(.*?)(?=,|;| and [a-z]| as | after | at | to | following |$)")
+_REL = re.compile(r"\b(?:release[sd]?|waive[sd]?|cut[s]?|part(?:s|ed)? ways with)\s+(.*?)(?=,|;| and [a-z]| and \S+ (?:release|waive|cut|part)| as | after | at | to | following |$)")
 _PART = re.compile(r"\b(\w+) and (?:[A-Z]{1,4} )?(.+?) (?:agree|agreed|agrees) to part ways")
 def _nick_team(head, start):
     """The team whose nickname comes right before the verb ("Eagles waive ..."), else the one that leads the headline."""

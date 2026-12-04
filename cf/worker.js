@@ -8,7 +8,7 @@
 //                     Worker secret AIRTABLE_TOKEN (Cloudflare dashboard: plainstats > Settings > Variables and Secrets).
 //                     Cached 12 hours at the edge (Airtable's free plan allows about 1,000 calls a month and each Cloudflare
 //                     data center keeps its own copy); if Airtable refuses, the last good copy (kept 30 days) is served.
-//                     Without the secret it answers 503 and the page shows the built-in DEALS.
+//                     Without the secret it answers 200 with an empty list and the page shows the built-in DEALS.
 //   other /api/*      404 JSON (the page falls back: /api/espn-csv -> data/espn_assets.json)
 //   app paths         /scores, /team-tiers, /team/kc, /player/<slug>-<team>, /game/<id>, ... (the rewrites to "/" in vercel.json):
 //                     index.html with its own title, description, canonical and social card tags, the job api/page.js did for
@@ -43,7 +43,8 @@ async function deals(request, env, ctx) {
   const hit = await cache.match(key);
   if (hit) return hit;
   const token = env.AIRTABLE_TOKEN;
-  if (!token) return json({ error: 'Set the AIRTABLE_TOKEN secret on the plainstats Worker.' }, 503, { 'Cache-Control': 'no-store' });
+  // no secret: an empty list (the page keeps its built-in DEALS). A 503 here was a console error on every app page.
+  if (!token) return json({ contracts: [], error: 'Set the AIRTABLE_TOKEN secret on the plainstats Worker.' }, 200, { 'Cache-Control': 'public, max-age=300' });
   const base = env.AIRTABLE_BASE_ID || 'app7vEpDdwBT0xCUr'; // Cap Tracker base
   const table = env.AIRTABLE_TABLE || 'tblMvDcAIUpr9Zuor';  // the deals table
   try {
