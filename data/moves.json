@@ -1,6 +1,227 @@
 {
- "asOf": "2026-12-03",
+ "asOf": "2026-12-04",
  "moves": [
+  {
+   "iso": "2026-12-03",
+   "date": "Dec 3",
+   "kind": "Extension",
+   "teams": [
+    "DEN"
+   ],
+   "players": [
+    "Ja'Quan McMillian"
+   ],
+   "head": "Broncos give CB Ja'Quan McMillian a four-year, $52 million extension through 2030",
+   "plain": "Denver's slot corner, a former undrafted free agent and a regular since 2023, agreed to the deal on Thursday, per ESPN's Adam Schefter. He was playing this season on a second-round restricted free agent tender. 9News' Mike Klis expects the guarantee to land between $25 million and $30 million; the exact guarantee and the signing bonus were not reported. It comes two weeks after the Broncos extended fellow corner Riley Moss.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/broncos-cb-jaquan-mcmillian-agree-on-extension",
+   "gids": [
+    "00-0037384"
+   ]
+  },
+  {
+   "iso": "2026-12-03",
+   "date": "Dec 3",
+   "kind": "Game",
+   "teams": [
+    "KC",
+    "LAR"
+   ],
+   "players": [
+    "Patrick Mahomes",
+    "Kenneth Walker III",
+    "Chris Jones",
+    "Matthew Stafford",
+    "Max Klare",
+    "Justin Tucker"
+   ],
+   "head": "Chris Jones and the Chiefs defense hold the Rams to 238 yards in a 17-10 win on Thursday night",
+   "plain": "Kenneth Walker III's 9-yard touchdown run in the second half capped an 80-yard drive, and Chris Jones had two sacks, including one on fourth-and-2. Patrick Mahomes threw for 315 yards with two interceptions, and Matthew Stafford was held to a season-low 126 yards, with a 16-yard touchdown to rookie TE Max Klare. Justin Tucker kicked three field goals in his Chiefs debut. Kansas City moves to 9-3 and the Rams fall to 7-5.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/chiefs-rams-on-thursday-night-football-what-we-learned-from-kansas-city-s-17-10-win",
+   "gids": [
+    "00-0033873",
+    "00-0038134",
+    "00-0032762",
+    "00-0026498",
+    "00-0041510",
+    "00-0029597"
+   ]
+  },
+  {
+   "iso": "2026-12-03",
+   "date": "Dec 3",
+   "kind": "Injury",
+   "teams": [
+    "LAR"
+   ],
+   "players": [
+    "Myles Garrett"
+   ],
+   "head": "Rams DE Myles Garrett hurts both hamstrings against the Chiefs but expects to play against the 49ers",
+   "plain": "Garrett said he tweaked both hamstrings, on two separate plays, and left in the third quarter after falling on the sideline; he did not return. How serious it is was not known yet, but he does not expect to miss next week's game against San Francisco: \"I'll get ahead of it, do what we need to, be on the field when it matters.\"",
+   "source": "CBS Sports",
+   "url": "https://www.cbssports.com/nfl/news/myles-garrett-injury-update-hamstring-rams-chiefs-tnf/",
+   "gids": [
+    "00-0033868"
+   ]
+  },
+  {
+   "iso": "2026-12-03",
+   "date": "Dec 3",
+   "kind": "Release",
+   "teams": [
+    "CIN"
+   ],
+   "players": [
+    "Myles Hinton",
+    "Jalen Davis"
+   ],
+   "head": "Bengals waive OT Myles Hinton",
+   "plain": "Cincinnati waived Hinton, per Pro Football Rumors' Dec 3 transactions list, and NFL.com's roundup lists him among the Bengals' cuts. The same list has CB Jalen Davis activated from injured reserve; he had been out with a hamstring injury.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-3-26",
+   "gids": [
+    "00-0040015",
+    "00-0034446"
+   ]
+  },
+  {
+   "iso": "2026-12-03",
+   "date": "Dec 3",
+   "kind": "Signing",
+   "teams": [
+    "MIA"
+   ],
+   "players": [
+    "Jalen Reagor"
+   ],
+   "head": "Dolphins sign WR Jalen Reagor to the active roster from the practice squad",
+   "plain": "Miami promoted Reagor from its practice squad, per Pro Football Rumors' Dec 3 transactions list. No terms were reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-3-26",
+   "gids": [
+    "00-0036387"
+   ]
+  },
+  {
+   "iso": "2026-12-03",
+   "date": "Dec 3",
+   "kind": "Coaching",
+   "teams": [
+    "NO"
+   ],
+   "players": [
+    "Mickey Loomis",
+    "Kellen Moore"
+   ],
+   "head": "Saints owner Gayle Benson will decide on GM Mickey Loomis and coach Kellen Moore after the season",
+   "plain": "\"I will make a decision at the end of the season,\" Benson said, so neither man will be changed during the year. The Saints are 3-8 and 2-5 since Benson called a 1-4 start unacceptable. Moore is 9-19 in almost two seasons, and Loomis has been GM since 2000.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/saints-will-make-decisions-on-mickey-loomis-kellen-moore-after-season",
+   "gids": [
+    "",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-03",
+   "date": "Dec 3",
+   "kind": "Injury",
+   "teams": [
+    "SF"
+   ],
+   "players": [
+    "Brock Purdy",
+    "Mac Jones",
+    "Dominick Puni"
+   ],
+   "head": "49ers QBs Brock Purdy and Mac Jones are both limited with ankle injuries, and RG Dominick Puni is week to week",
+   "plain": "Purdy, who sprained his ankle in Week 11, is back at practice in a limited role, and Pro Football Rumors says things trend toward him starting against the Giants. Jones, who led the Week 12 comeback win over Seattle without missing a snap, is limited with an ankle issue of his own. Starting right guard Puni is week to week with a knee injury from the Seattle game, per ESPN's Jeremy Fowler.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/mac-jones-dealing-with-ankle-injury-latest-on-brock-purdy-dezhaun-stribling",
+   "gids": [
+    "00-0037834",
+    "00-0036972",
+    "00-0039351"
+   ]
+  },
+  {
+   "iso": "2026-12-03",
+   "date": "Dec 3",
+   "kind": "League",
+   "teams": [
+    "CLE"
+   ],
+   "players": [
+    "Deshaun Watson"
+   ],
+   "head": "Browns QB Deshaun Watson plans a comeback in 2027 after his season-ending knee injury",
+   "plain": "Cleveland.com's Mary Kay Cabot reports that Watson, 31, intends to come back from the fractured tibia, ligament damage and torn ACL in his left knee. Pro Football Rumors expects the Browns to release him with a post-June 1 designation; his fully guaranteed contract was restructured several times to free cap room now and push the dead money charge later. No dead money figure has been reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/browns-qb-deshaun-watson-planning-2027-comeback",
+   "gids": [
+    "00-0033537"
+   ]
+  },
+  {
+   "iso": "2026-12-03",
+   "date": "Dec 3",
+   "kind": "League",
+   "teams": [
+    "TB"
+   ],
+   "players": [
+    "YaYa Diaby"
+   ],
+   "head": "Buccaneers OLB YaYa Diaby is expected to seek more than $20 million a year on his next contract",
+   "plain": "ESPN's Jeremy Fowler reports the ask, and that Tampa Bay knows it could lose Diaby in free agency; no extension has come since GM Jason Licht said in March he expected one. The 2023 third-round pick has four sacks in 10 starts this season after averaging about six a year from 2023 to 2025. The Bucs are 3-8.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/bucs-olb-yaya-diaby-to-seek-20mm-per-year-on-next-deal",
+   "gids": [
+    "00-0039068"
+   ]
+  },
+  {
+   "iso": "2026-12-03",
+   "date": "Dec 3",
+   "kind": "League",
+   "teams": [
+    "PHI"
+   ],
+   "players": [
+    "Moro Ojomo"
+   ],
+   "head": "Eagles want to re-sign DL Moro Ojomo, who is headed for free agency",
+   "plain": "ESPN's Jeremy Fowler reports Philadelphia wants to keep Ojomo, who turned down trade interest at the deadline while the Eagles traded Jordan Davis instead. Fowler says Ojomo is likely to command more than $20 million a year. The former seventh-round pick had six sacks in 2025 and none so far this season.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/eagles-want-to-re-sign-dl-moro-ojomo",
+   "gids": [
+    "00-0038412"
+   ]
+  },
+  {
+   "iso": "2026-12-02",
+   "date": "Dec 2",
+   "kind": "Injury",
+   "teams": [
+    "ARI"
+   ],
+   "players": [
+    "Carson Beck",
+    "Kedon Slovis",
+    "Jeremiyah Love"
+   ],
+   "head": "Cardinals prepare to start QB Kedon Slovis against the Eagles as Carson Beck sits out with a back injury",
+   "plain": "Beck did not practice Wednesday, and coach Mike LaFleur said Arizona is preparing as if Slovis will start Sunday against Philadelphia. RB Jeremiyah Love's practice window opens this week, but he is not expected back until after the Week 14 bye.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-wednesday-dec-2",
+   "gids": [
+    "00-0041561",
+    "00-0039577",
+    "00-0041027"
+   ]
+  },
   {
    "iso": "2026-12-02",
    "date": "Dec 2",
@@ -275,6 +496,42 @@
    "gids": [
     "00-0038134",
     "00-0036660"
+   ]
+  },
+  {
+   "iso": "2026-12-01",
+   "date": "Dec 1",
+   "kind": "Injury",
+   "teams": [
+    "NYJ"
+   ],
+   "players": [
+    "David Bailey"
+   ],
+   "head": "Jets rookie DE David Bailey's knee MRI comes back clean",
+   "plain": "ESPN's Adam Schefter and NFL Network's Ian Rapoport report the clean MRI, and Bailey should be in the lineup once the Jets return from their bye. The No. 2 pick hurt his knee against Miami.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/jets-de-david-bailey-to-undergo-mri-following-knee-injury",
+   "gids": [
+    "00-0041026"
+   ]
+  },
+  {
+   "iso": "2026-12-01",
+   "date": "Dec 1",
+   "kind": "Release",
+   "teams": [
+    "TB"
+   ],
+   "players": [
+    "Mohamed Kamara"
+   ],
+   "head": "Buccaneers waive OLB Mohamed Kamara",
+   "plain": "The NFL.com transaction wire lists Kamara as waived, no recall, by Tampa Bay on Dec 1, and his contract as terminated via waivers on Dec 2, so no team claimed him. No news report on the move was found.",
+   "source": "NFL.com transaction wire",
+   "url": "https://www.nfl.com/transactions/",
+   "gids": [
+    "00-0039877"
    ]
   },
   {
