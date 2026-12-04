@@ -60,7 +60,7 @@ def to_cf(path):
 def worker_first(v):
     """wrangler.jsonc's run_worker_first: /api/* plus every app path (the rewrites to "/" in vercel.json), as globs.
     Only these run cf/worker.js; every other request is a static file and never counts as a Worker request."""
-    out = ['/api/*']
+    out = ['/api/*', '/']   # home too, for its crawler summary (cf/worker.js)
     for r in v.get('rewrites', []):
         if r.get('has') or r['destination'] != '/':
             continue

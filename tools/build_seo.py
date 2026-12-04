@@ -2700,6 +2700,114 @@ def weekly_summaries():
     return out
 
 
+KIND_WORD = {'Extension': 'extension', 'Signing': 'signed', 'Restructure': 'restructure', 'Rookie': 'rookie deal', 'Trade': 'traded'}
+
+
+def recent_deals(n=30):
+    """Deals a named report confirms (ledger row + prov 'r'), newest signing first: (player, ledger row, contract_facts)."""
+    rows = []
+    for p in PLAYERS:
+        led = LEDGER.get((p.name, p.team))
+        if p.prov == 'r' and led and re.match(r'\d{4}-\d{2}-\d{2}$', led.get('signed') or ''):
+            rows.append((p, led, contract_facts(p)))
+    rows.sort(key=lambda x: (x[1]['signed'], x[0].name), reverse=True)
+    return rows[:n]
+
+
+def deal_line(p, led, f):
+    """'Name, quarterback, Kansas City Chiefs: extension, Dec 3, 2026, under contract through 2030'. No pay figures."""
+    d = dt.date.fromisoformat(led['signed'])
+    name = player_name_link(p) if getattr(p, 'slug', None) else esc(p.name)
+    kind = KIND_WORD.get(led.get('kind') or '', (led.get('kind') or 'deal').lower())
+    return (f"<li>{name}, {esc(POSNAME.get(p.pos, p.pos))}, {esc(TEAMS[p.team]['full'])}: {esc(kind)}, {d.strftime('%b')} {d.day}, {d.year}"
+            + (f", {f['years']} years" if f.get('years') else '') + (f", under contract through {f['end']}" if f.get('end') else '')
+            + f" ({esc((led.get('source') or 'named report').split(' (')[0])})</li>")
+
+
+def more_summaries():
+    """/contracts (and its tabs), /scores, /team-ratings (and its tabs) and home. Same data rules: no pay figures, deals only when a
+    named report confirms them, team ratings from the newest weekly snapshot (the page's own numbers), scores from schedule.json."""
+    out, have = {}, weekly_snaps()
+    deals = recent_deals()
+    conf = sum(1 for p in PLAYERS if p.prov == 'r')
+    c = (f'<p>NFL contracts for the {SEASON_YEAR} season. {conf:,} players have a deal a named report confirms; the rest show '
+         f'"Contract being verified" until one does. Data as of {esc(ASOF)}.</p><h2>Newest confirmed deals</h2><ol>'
+         + ''.join(deal_line(*x) for x in deals) + '</ol>'
+         '<p><a href="/learn/cap-hit">What is a cap hit?</a> <a href="/learn/guaranteed-money">What is guaranteed money?</a> '
+         '<a href="/contracts">Open the contracts page</a> for every deal, sorted by team, position or yearly pay.</p>')
+    for path in ('/contracts', '/contracts/position-market', '/contracts/all-players'):
+        out[path] = c
+
+    games = SCHED.get('games', [])
+    done = lambda g: g[6] is not None and g[7] is not None
+    open_wk = min((g[1] for g in games if not done(g)), default=None)
+    last_wk = max((g[1] for g in games if done(g)), default=None)
+
+    def gline(g):
+        a, h = TEAMS.get(g[4], {}), TEAMS.get(g[5], {})
+        an, hn = esc(a.get('full', g[4])), esc(h.get('full', g[5]))
+        d = dt.date.fromisoformat(g[2])
+        when = f"{d.strftime('%a, %b')} {d.day}"
+        if done(g):
+            s = f'{an} {g[6]}, {hn} {g[7]}' + (' (overtime)' if g[8] else '')
+        else:
+            s = f'{an} at {hn}, {when}' + (f', {esc(kickoff(g[3]))}' if kickoff(g[3]) else '')
+        return f'<li><a href="{game_path(g)}">{s}</a></li>'
+    sc = [f'<p>NFL scores and schedule for the {SEASON_YEAR} season, from the nflverse schedule. Data as of {esc(ASOF)}.</p>']
+    if open_wk:
+        sc.append(f'<h2>Week {open_wk} games</h2><ul>' + ''.join(gline(g) for g in sorted((g for g in games if g[1] == open_wk), key=lambda g: (g[2], g[3] or ''))) + '</ul>')
+    lw = (open_wk - 1) if open_wk else last_wk
+    if lw:
+        sc.append(f'<h2>Week {lw} results</h2><ul>' + ''.join(gline(g) for g in sorted((g for g in games if g[1] == lw and done(g)), key=lambda g: (g[2], g[3] or ''))) + '</ul>')
+    sc.append('<p>Each game opens its page, with the PlainStats model\'s pick and the official injury report. '
+              '<a href="/standings">Standings</a> <a href="/projections">Playoff projections</a> '
+              '<a href="/scores">Open the live scores</a> to pick a week.</p>')
+    out['/scores'] = ''.join(sc)
+
+    pw = None
+    if have['power']:
+        w = max(have['power'])
+        pw = (w, [t for t in have['power'][w]['teams'] if t['id'] in TEAMS])
+    if pw:
+        # the team-ratings page's own numbers (window.__weeklyExport): offense and defense ratings, and from week 13 on the
+        # overall rating and its rank; an older snapshot without them is listed by offense rating and says so
+        w, T = pw
+        has_ovr = all('rkOvr' in t and 'ovr' in t for t in T)
+        order = sorted(T, key=lambda t: t['rkOvr']) if has_ovr else sorted(T, key=lambda t: (-t['off'], -t['def']))
+        tr = (f'<p>All 32 NFL teams rated by PlainStats after week {w} of the {SEASON_YEAR} season: every starter\'s play rating, '
+              f'rolled up into an offense and a defense rating (0 to 100). It is about who plays, not pay. '
+              + ('Ranked by overall rating. ' if has_ovr else 'Listed by offense rating. ')
+              + '<a href="/power-rankings">Power rankings</a> add results and scoring margin.</p><ol>'
+              + ''.join(f'<li><a href="/teams/{TEAMS[t["id"]]["slug"]}">{esc(TEAMS[t["id"]]["full"])}</a>: '
+                        + (f'overall rating {t["ovr"]}, ' if has_ovr else '') + f'offense rating {t["off"]}, defense rating {t["def"]}</li>'
+                        for t in order)
+              + '</ol><p><a href="/team-ratings">Open the live team ratings</a> for the chart, team traits and every unit.</p>')
+        for path in ('/team-ratings', '/team-ratings/best', '/team-ratings/traits', '/team-ratings/roster-ratings'):
+            out[path] = tr
+
+    home = ['<h1>PlainStats: NFL analytics, player stats and contracts</h1>'
+            f'<p>NFL analytics in plain English for the {SEASON_YEAR} season: player ratings, team rankings, stats and contracts. '
+            f'Who\'s good, who\'s paid and whether it\'s worth it. Contract figures appear only when a named report confirms them. '
+            f'Data as of {esc(ASOF)}.</p>']
+    if pw:
+        w, T = pw
+        home.append(f'<h2>Power rankings after week {w}</h2><ol>' + ''.join(
+            f'<li><a href="/teams/{TEAMS[t["id"]]["slug"]}">{esc(TEAMS[t["id"]]["full"])}</a> ({esc(t["rec"])}): power score {t["score"]}</li>'
+            for t in T[:10]) + f'</ol><p><a href="/power-rankings">All 32 teams</a> · <a href="{wk_path("power", w)}">Week {w} table</a></p>')
+    if deals:
+        home.append('<h2>Newest confirmed deals</h2><ol>' + ''.join(deal_line(*x) for x in deals[:8]) + '</ol>')
+    home.append('<h2>On PlainStats</h2><ul>'
+                '<li><a href="/players">Player pages</a>: stats, game logs, PlainScore and confirmed contracts</li>'
+                '<li><a href="/teams">Team pages</a>: roster, schedule, injury report, cap space and dead money</li>'
+                '<li><a href="/scores">Scores and schedule</a>, <a href="/standings">standings</a> and <a href="/projections">playoff projections</a></li>'
+                '<li><a href="/team-tiers">Team tiers</a>, <a href="/team-ratings">team ratings</a> and <a href="/usage-risers">usage risers</a></li>'
+                '<li><a href="/contracts">Contracts</a>, <a href="/free-agency">free agency</a> and the <a href="/roster-builder">roster builder</a></li>'
+                '<li><a href="/draft">2027 draft prospects</a> and the <a href="/big-board">big board</a></li>'
+                '<li><a href="/learn">How the numbers work</a>: EPA, success rate, cap hit, dead money, guaranteed money</li></ul>')
+    out['/'] = ''.join(home)
+    return out
+
+
 def build_app_summaries():
     rated = []
     for p in PLAYERS:
@@ -2755,6 +2863,7 @@ def build_app_summaries():
             '<li><a href="/draft">2027 draft prospects</a>: college stats and big board ranks</li>'
             '<li><a href="/weekly">Weekly rankings</a>: power rankings, team tiers and usage risers for every week</li></ul>')
     out['/search'] = hubs
+    out.update(more_summaries())
     (ROOT / 'data' / 'app_summaries.json').write_text(json.dumps(out, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 
 

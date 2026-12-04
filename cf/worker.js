@@ -16,6 +16,7 @@
 //                     canonical "/" on a page that isn't home. An app-shaped path pageMeta() doesn't know (a mistyped team) gets
 //                     the 404 page for bots and the app as before for people. wrangler.jsonc's run_worker_first sends only these
 //                     paths here; every other file is served without running this script.
+//   /                 home: index.html with the crawler summary from data/app_summaries.json (its head is left as built)
 import contracts from '../api/contracts.js';
 import { pageMeta, SITE } from '../api/_page-meta.js';
 import C from './_meta.json'; // written by tools/build_cf_meta.mjs at deploy
@@ -82,11 +83,13 @@ const escH = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;'
 // App pages draw their tables with JavaScript, so a crawler that doesn't run it (ChatGPT's) saw only the app menu. For the
 // paths in data/app_summaries.json, put a plain-text summary first in <body>; the script right after it removes it as the
 // page loads, so people see the app exactly as before. index.html has a second <body> (the wrapped src.html): first one only.
+// Home has no pageMeta() entry (index.html's own head is home's), so its summary carries its own <h1>.
 function summaryAt(path, pm) {
   const body = SUMMARY[path];
   if (!body) return null;
   let done = false;
-  const html = `<section id="ps-sum"><h1>${escH(pm.title)}</h1><p>${escH(pm.desc)}</p>${body}</section>` +
+  const head = pm ? `<h1>${escH(pm.title)}</h1><p>${escH(pm.desc)}</p>` : '';
+  const html = `<section id="ps-sum">${head}${body}</section>` +
     `<script>document.getElementById('ps-sum').remove()</script>`;
   return { element(el) { if (!done) { done = true; el.prepend(html, { html: true }); } } };
 }
@@ -94,6 +97,13 @@ function summaryAt(path, pm) {
 async function appPage(request, env, url) {
   let path = url.pathname.replace(/\/+$/, '') || '/';
   if (!/^\/[a-z0-9/-]*$/.test(path)) path = '/x-invalid';
+  if (path === '/') { // home: index.html as built (its head is home's), plus its summary
+    const app = await env.ASSETS.fetch(new URL('/', url.origin)), headers = new Headers(app.headers), sum = summaryAt('/', null);
+    if (!sum || !app.ok) return app;
+    headers.delete('ETag');
+    headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+    return new HTMLRewriter().on('body', sum).transform(new Response(app.body, { status: app.status, headers }));
+  }
   const pm = pageMeta(path, C);
   const isBot = BOT && BOT.test(request.headers.get('user-agent') || '');
   if (!pm && isBot) {
@@ -129,7 +139,7 @@ export default {
     if (url.pathname === '/api/og') return og(url, env);
     if (url.pathname === '/api/contracts') return deals(request, env, ctx);
     if (url.pathname.startsWith('/api/')) return json({ error: 'Not found' }, 404);
-    if ((request.method === 'GET' || request.method === 'HEAD') && APPS.some(re => re.test(url.pathname))) return appPage(request, env, url);
+    if ((request.method === 'GET' || request.method === 'HEAD') && (url.pathname === '/' || APPS.some(re => re.test(url.pathname)))) return appPage(request, env, url);
     return env.ASSETS.fetch(request);
   }
 };

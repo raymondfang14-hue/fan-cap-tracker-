@@ -5404,7 +5404,7 @@ async function weeklyExport() {
   }
   const power = TEAMS.filter(t => t.pw).sort((a, b) => a.pw.rank - b.pw.rank).map(t => { const p = t.pw, s = t.sr;
     return { id: t.id, rank: p.rank, score: p.score, rec: awRec(s), pd: +s.pd.toFixed(1), off: t.rt.off, def: t.rt.def, proj: +p.proj.toFixed(1),
-      tier: p.tier, outlook: p.outlook, move: p.move, best: p.best, rkRes: p.rk_ts, rkRos: p.rk_ros }; });
+      tier: p.tier, outlook: p.outlook, move: p.move, best: p.best, rkRes: p.rk_ts, rkRos: p.rk_ros, ovr: t.rt.ovr, rkOvr: t.rk.ovr }; });
   return { asOf: SEASON && SEASON.asOf, week: THRU, usageDone: u.done || 0, min: UR_MIN, power, usage };
 }
 st.aw = { tab: 'awards', id: 'mvp', limit: 10, div: 'All', ps: 'rank', pd: 1 };
