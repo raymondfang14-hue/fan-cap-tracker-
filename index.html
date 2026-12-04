@@ -2521,7 +2521,24 @@ function prepare(d, mv) {
 const groupAvg = g => TEAMS.reduce((s, t) => s + t.g[g], 0) / TEAMS.length;
 
 /* ===== analytics: percentiles, scores, traits ===== */
-const pctRank = (arr, v) => { if (!arr.length) return .5; let lo = 0, eq = 0; for (const x of arr) { if (x < v) lo++; else if (x === v) eq++; } return (lo + eq / 2) / arr.length; };
+/* pctRank: share of arr below v (ties count half). Called once per player per stat, so a long array that is all plain numbers
+   is sorted once (cached by identity and length; callers never mutate these arrays) and searched in O(log n); short arrays,
+   arrays with null/NaN/non-numbers and a non-number v take the original linear count, so every result is unchanged. */
+const PCT_SORTED = new WeakMap();
+const pctLinear = (arr, v) => { let lo = 0, eq = 0; for (const x of arr) { if (x < v) lo++; else if (x === v) eq++; } return (lo + eq / 2) / arr.length; };
+const pctRank = (arr, v) => {
+  if (!arr.length) return .5;
+  if (arr.length < 48 || typeof v !== 'number' || v !== v) return pctLinear(arr, v);
+  let c = PCT_SORTED.get(arr);
+  if (!c || c.n !== arr.length) {
+    const ok = arr.every(x => typeof x === 'number' && x === x);
+    c = { n: arr.length, s: ok ? Float64Array.from(arr).sort() : null }; PCT_SORTED.set(arr, c);
+  }
+  if (!c.s) return pctLinear(arr, v);
+  const s = c.s, bound = strict => { let a = 0, b = s.length; while (a < b) { const m = (a + b) >> 1; if (strict ? s[m] < v : s[m] <= v) a = m + 1; else b = m; } return a; };
+  const lo = bound(true), eq = bound(false) - lo;
+  return (lo + eq / 2) / arr.length;
+};
 const P_DEFS = [
   ['pApy', 'Yearly pay', 'vs his position'],
   ['pGtd', 'Guaranteed share', 'of the total deal'],
@@ -3113,7 +3130,8 @@ function analyzeField() {
     all.forEach(p => (p.fq = cfg.q(p)));
     const qs = all.filter(p => p.fq);
     MET_KEYS.forEach(k => {
-      const [, , f, , low] = MET[k];
+      const [, , f0, , low] = MET[k];
+      const fv = new Map(all.map(p => [p, f0(p)])), f = p => fv.get(p);  // each stat worked out once per player, not once per use
       const vals = qs.map(f).filter(v => v != null);
       if (!vals.length) return;
       all.forEach(p => { const v = f(p); if (v == null) return; const r = pctRank(vals, v); p.pc[k] = low ? 1 - r : r; });
@@ -5177,8 +5195,11 @@ function awPlayers() {
 }
 function awMatch(list) {
   const out = new Map();
-  (list || []).forEach(e => {
-    const k = nkey(e.n), c = PL.filter(p => nkey(p.name) === k);
+  if (!list || !list.length) return out;
+  const idx = new Map();  // name key -> players in PL order (built once, not once per list entry)
+  PL.forEach(p => { const k = nkey(p.name); (idx.get(k) || idx.set(k, []).get(k)).push(p); });
+  list.forEach(e => {
+    const k = nkey(e.n), c = idx.get(k) || [];
     const p = c.find(x => !e.t || x.team === e.t) || c[0];
     if (p) out.set(p, e);
   });
