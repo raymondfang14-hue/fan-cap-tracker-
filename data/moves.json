@@ -1,6 +1,192 @@
 {
- "asOf": "2026-12-04",
+ "asOf": "2026-12-05",
  "moves": [
+  {
+   "iso": "2026-12-04",
+   "date": "Dec 4",
+   "kind": "Injury",
+   "teams": [
+    "TEN"
+   ],
+   "players": [
+    "Chimere Dike"
+   ],
+   "head": "Titans WR and returner Chimere Dike will have season-ending shoulder surgery",
+   "plain": "Dike, a fourth-round pick in 2025 and an All-Pro returner as a rookie, needs surgery on his shoulder and is done for the year, per Jim Wyatt of the Titans' website. He had not missed a game in his career, a run of 28 straight, and led the league with 1,637 return yards this season while catching 25 passes for 236 yards and a touchdown. The 1-10 Titans lost WR Wan'Dale Robinson for the season three weeks ago, so Carnell Tate, Elic Ayomanor, Calvin Ridley and Xavier Restrepo are the receivers left.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/titans-wr-kr-chimere-dike-to-undergo-season-ending-shoulder-surgery",
+   "gids": [
+    "00-0040705"
+   ]
+  },
+  {
+   "iso": "2026-12-04",
+   "date": "Dec 4",
+   "kind": "Injury",
+   "teams": [
+    "SEA"
+   ],
+   "players": [
+    "Drew Lock",
+    "Jalen Milroe",
+    "Nick Mullens",
+    "Sam Darnold"
+   ],
+   "head": "Seahawks QB Drew Lock will have season-ending elbow surgery; Jalen Milroe is the backup",
+   "plain": "Lock, already on injured reserve, will have surgery next week to repair a damaged tendon in his elbow, per ESPN's Adam Schefter and NFL.com's Ian Rapoport, and is expected to be throwing again before spring practices. Coach Mike Macdonald said Lock won't be back this season. Sam Darnold stays the starter, with Jalen Milroe as the No. 2 and Nick Mullens, just signed off Jacksonville's practice squad, as the No. 3 for the 6-5 Seahawks.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/seahawks-qb-drew-lock-likely-out-for-season",
+   "gids": [
+    "00-0035704",
+    "00-0040673",
+    "00-0033319",
+    "00-0034869"
+   ]
+  },
+  {
+   "iso": "2026-12-04",
+   "date": "Dec 4",
+   "kind": "Injury",
+   "teams": [
+    "JAX"
+   ],
+   "players": [
+    "Walker Little",
+    "Jarrian Jones",
+    "Patrick Mekari",
+    "Caleb Ransaw",
+    "Parker Washington",
+    "Bhayshul Tuten",
+    "Brenton Strange"
+   ],
+   "head": "Jaguars put OT Walker Little and CB Jarrian Jones on IR and bring back OL Patrick Mekari",
+   "plain": "Little and Jones both hurt their knees in Week 12 and are out for the season, so Jacksonville moved them to injured reserve on Friday. Mekari, who had back surgery in the summer and has missed all 11 games, and S Caleb Ransaw came off injured reserve; Mekari is listed as questionable and could play guard or tackle. WR Parker Washington (shoulder), RB Bhayshul Tuten (ankle/foot) and TE Brenton Strange (concussion) are ruled out for Sunday's game at the 9-2 Bears, a big test for the 8-3 Jaguars.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/jaguars-activate-patrick-mekari-parker-washington-bhayshul-tuten-brenton-strange-to-miss-week-13",
+   "gids": [
+    "00-0036975",
+    "00-0039353",
+    "00-0035112",
+    "00-0040145",
+    "00-0038606",
+    "00-0040719",
+    "00-0038935"
+   ]
+  },
+  {
+   "iso": "2026-12-04",
+   "date": "Dec 4",
+   "kind": "League",
+   "teams": [
+    "PHI"
+   ],
+   "players": [
+    "Jalen Hurts"
+   ],
+   "head": "Independent review of how Jalen Hurts' blood clot was handled is underway",
+   "plain": "The NFL and the players' union have jointly chosen three independent medical experts to look at how the Eagles treated Hurts' blood clot. The clot was found in his calf early in the season, he kept playing, and it later moved to his lungs, ending his season. There is no deadline and the review could take months; Hurts and the union can choose to make the findings public, and the union says it will share them when the work is done.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/investigation-into-jalen-hurts-blood-clot-incident-officially-underway",
+   "gids": [
+    "00-0036389"
+   ]
+  },
+  {
+   "iso": "2026-12-04",
+   "date": "Dec 4",
+   "kind": "League",
+   "teams": [
+    "LAR"
+   ],
+   "players": [
+    "Puka Nacua"
+   ],
+   "head": "Rams pause contract talks with WR Puka Nacua until after the season and weigh the franchise tag",
+   "plain": "Nothing is close on a new deal for Nacua, who is recovering from season-ending knee surgery and can become a free agent in March, per Amazon's James Palmer. The Rams have put talks with their many extension candidates on hold until the season ends, and are considering the franchise tag so they don't lose him; they have not tagged anyone since 2018. Teams can tag only one player a year, which matters because several of the Rams' 2023 draft class are also due new deals.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/rams-willing-to-use-franchise-tag-on-wr-puka-nacua",
+   "gids": [
+    "00-0039075"
+   ]
+  },
+  {
+   "iso": "2026-12-04",
+   "date": "Dec 4",
+   "kind": "League",
+   "teams": [
+    "LAR"
+   ],
+   "players": [
+    "Steve Avila",
+    "Kobie Turner",
+    "Byron Young"
+   ],
+   "head": "Rams have not talked extension with G Steve Avila and may have to choose between Kobie Turner and Byron Young",
+   "plain": "ESPN's Jeremy Fowler reports the Rams have not approached Avila about a second contract; the guard, who has said he wants to stay, is signed only through this season. DT Kobie Turner and OLB Byron Young, also from the 2023 draft, are headed for free agency too, and ESPN's Dan Graziano writes the Rams may be facing an either/or choice between them. The franchise tag would likely go to Puka Nacua, so Los Angeles can't use it to keep all three.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/rams-have-not-discussed-extension-with-steve-avila-team-facing-decision-between-kobie-turner-byron-young",
+   "gids": [
+    "00-0039058",
+    "00-0039138",
+    "00-0039137"
+   ]
+  },
+  {
+   "iso": "2026-12-04",
+   "date": "Dec 4",
+   "kind": "Coaching",
+   "teams": [
+    "PIT"
+   ],
+   "players": [
+    "Mike McCarthy",
+    "Aaron Rodgers"
+   ],
+   "head": "Mike McCarthy works to win back the Steelers' locker room after Aaron Rodgers' exit",
+   "plain": "After the Steelers waived Rodgers for criticizing McCarthy on The Pat McAfee Show, a group of veteran leaders met with the head coach and raised some of the same concerns, per Jordan Schultz; the meeting was described as emotional but needed. Schultz also reports several players knew about Rodgers' appearance ahead of time and agreed with him.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/mike-mccarthy-working-to-win-back-locker-room-post-rodgers",
+   "gids": [
+    "",
+    "00-0023459"
+   ]
+  },
+  {
+   "iso": "2026-12-04",
+   "date": "Dec 4",
+   "kind": "League",
+   "teams": [
+    "TEN"
+   ],
+   "players": [
+    "Cam Ward"
+   ],
+   "head": "Titans ownership leans toward building around QB Cam Ward again in 2027",
+   "plain": "Despite a 1-10 record and five straight losses, Titans ownership seems inclined to keep Ward as the quarterback to build around next offseason rather than replace him, per ESPN's Dan Graziano. The 2025 No. 1 pick has played better lately, completing more than 70% of his passes in three straight games, while injuries have thinned his receiver room.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/titans-likely-to-continue-building-around-cam-ward-in-2027",
+   "gids": [
+    "00-0040676"
+   ]
+  },
+  {
+   "iso": "2026-12-03",
+   "date": "Dec 3",
+   "kind": "League",
+   "teams": [
+    "LAC"
+   ],
+   "players": [
+    "Tuli Tuipulotu"
+   ],
+   "head": "Chargers OLB Tuli Tuipulotu looks likely to reach free agency",
+   "plain": "Tuipulotu, a former second-round pick in the last year of his rookie deal, is likely to hit the open market \"barring an upset,\" ESPN's Jeremy Fowler wrote. The Chargers talked about an extension with him in the offseason but did not get one done. He had 13 sacks last season and has 3 so far this year; the Chargers could still use the franchise tag in March to keep him.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/chargers-olb-tuli-tuipulotu-likely-to-hit-market",
+   "gids": [
+    "00-0039111"
+   ]
+  },
   {
    "iso": "2026-12-03",
    "date": "Dec 3",
