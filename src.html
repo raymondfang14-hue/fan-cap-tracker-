@@ -4638,7 +4638,7 @@ function playerDoors(p) {
     ['Trade checker', '/trade-checker', `Test a trade with the ${t.name} and see if it fits the cap`],
     !p.hid && p.end === 2026 ? ['Free agency', '/free-agency', `${p.name} is set to hit the market in 2027. See who joins him`] : ['Best and worst contracts', '/best-worst-contracts', 'Which deals pay off and which ones hurt'],
     ['Season stats', '/stats', 'Every 2026 stat leader, filter by team or position'],
-    ['Player ratings', '/player-ratings', `How ${pos}s rank on the field this season`],
+    ['Player ratings', '/player-ratings', `How ${pos.endsWith('y') ? pos.slice(0, -1) + 'ies' : pos.endsWith('man') ? pos.slice(0, -3) + 'men' : pos + 's'} rank on the field this season`],
     ['Cap 101', '/cap-101', 'Cap hits, guarantees and dead money in plain English']]) + capSheetHTML();
 }
 function teamDoors(t) {

@@ -122,6 +122,12 @@ POSNAME = {'QB': 'quarterback', 'RB': 'running back', 'FB': 'fullback', 'WR': 'w
            'LT': 'left tackle', 'LG': 'left guard', 'C': 'center', 'RG': 'right guard', 'RT': 'right tackle',
            'IDL': 'interior defensive lineman', 'EDGE': 'edge rusher', 'LB': 'linebacker', 'CB': 'cornerback',
            'S': 'safety', 'K': 'kicker', 'P': 'punter', 'LS': 'long snapper'}
+
+
+def plural(w):
+    return w[:-1] + 'ies' if w.endswith('y') else w[:-3] + 'men' if w.endswith('man') else w + 's'
+
+
 CLASSNAME = {'FR': 'freshman', 'SO': 'sophomore', 'JR': 'junior', 'SR': 'senior', 'GR': 'graduate'}
 GRPNAME = {'QB': 'quarterback', 'RB': 'running back', 'WR': 'wide receiver', 'TE': 'tight end', 'OT': 'offensive tackle',
            'IOL': 'interior offensive lineman', 'EDGE': 'edge rusher', 'DT': 'defensive tackle', 'LB': 'linebacker',
@@ -779,7 +785,7 @@ def player_doors(p, f, T):
     else:
         items.append(('Best and worst contracts', '/best-worst-contracts', 'Which deals pay off and which ones hurt'))
     items += [('Season stats', '/stats', f'Every {SEASON_YEAR} stat leader, filter by team or position'),
-              ('Player ratings', '/player-ratings', f'How {pos}s rank on the field this season'),
+              ('Player ratings', '/player-ratings', f'How {plural(pos)} rank on the field this season'),
               ('Cap 101', '/cap-101', 'Cap hits, guarantees and dead money in plain English')]
     return doors_html(items)
 
@@ -2683,7 +2689,7 @@ def build_vs(a, b, slug, why, extra):
             + doors_html([('Compare any players', '/compare', 'Pick two to four players and see them side by side'),
                           ('Weekly usage risers', '/usage-risers', 'Whose share of the targets, carries and snaps jumped this week'),
                           ('Season stats', '/stats', f'Every {SEASON_YEAR} stat leader, filter by team or position'),
-                          ('Player ratings', '/player-ratings', f'How {word}s rank on the field this season')])
+                          ('Player ratings', '/player-ratings', f'How {plural(word)} rank on the field this season')])
             + signup_html())
     crumbs = [('PlainStats', '/'), ('Players', '/players'), (h1, path)]
     graph = [{'@type': 'WebPage', 'name': title, 'url': SITE + path, 'description': desc, 'dateModified': LM_TOKEN,
