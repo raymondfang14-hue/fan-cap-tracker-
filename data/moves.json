@@ -1,6 +1,314 @@
 {
- "asOf": "2026-12-05",
+ "asOf": "2026-12-06",
  "moves": [
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "League",
+   "teams": [
+    "SEA",
+    "ATL"
+   ],
+   "players": [
+    "Daniel Jones",
+    "Nick Mullens"
+   ],
+   "head": "Seahawks tried to sign QB Daniel Jones off the Falcons' practice squad, but he chose to stay in Atlanta",
+   "plain": "When Drew Lock's elbow injury looked likely to end his season, Seattle tried to add Jones, per Ian Rapoport. Jones said no because Atlanta looks like the better path to starting soon, with Michael Penix Jr. struggling. The Seahawks signed Nick Mullens off the Jaguars' practice squad instead, as the third quarterback behind Sam Darnold and Jalen Milroe.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/seahawks-attempted-to-sign-qb-daniel-jones-off-falcons-p-squad",
+   "gids": [
+    "00-0035710",
+    "00-0033319"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "Extension",
+   "teams": [
+    "JAX"
+   ],
+   "players": [
+    "Jessie Bates III"
+   ],
+   "head": "Jaguars give S Jessie Bates III a three-year, $66 million extension through 2029",
+   "plain": "Jacksonville traded a 2027 second-round pick and a 2028 fifth-round pick to Atlanta for Bates before the Nov. 10 deadline, and has now locked him up instead of letting him become a free agent in the offseason. The deal is worth $66 million over three years, per NFL Network's Ian Rapoport, with $36.25 million guaranteed, per ESPN's Adam Schefter, which works out to $22 million a year. Pro Football Rumors says he is now the third-highest-paid safety by yearly average and is signed through 2029. The signing bonus was not reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/jaguars-to-extend-s-jessie-bates",
+   "gids": [
+    "00-0034675"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "Injury",
+   "teams": [
+    "SEA"
+   ],
+   "players": [
+    "Jadarian Price",
+    "Anthony Bradford",
+    "Zach Charbonnet"
+   ],
+   "head": "Seahawks rookie RB Jadarian Price tears his ACL, and G Anthony Bradford is out for the season",
+   "plain": "Price, the 32nd pick in April's draft, tore his ACL without contact in Thursday's practice, per Tom Pelissero, and will miss the rest of his rookie year after 235 rushing yards and a touchdown on 64 carries. Coach Mike Macdonald said Bradford, a starter on last season's Super Bowl run, needs season-ending knee surgery. Zach Charbonnet is now the clear lead back for the 6-5 Seahawks.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/seahawks-rb-jadarian-price-suffers-torn-acl",
+   "gids": [
+    "00-0041512",
+    "00-0039020",
+    "00-0039165"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "League",
+   "teams": [
+    "NO"
+   ],
+   "players": [
+    "Tyler Shough",
+    "Kellen Moore",
+    "Doug Nussmeier"
+   ],
+   "head": "NFL fines the Saints $350,000 and QB Tyler Shough $50,000 for delaying the Week 12 game",
+   "plain": "Shough took a knee instead of leaving the field after hurting his shoulder against the Bengals, on advice from a team staffer, and the league ruled he unnecessarily delayed the game. The NFL also fined coach Kellen Moore $100,000 and offensive coordinator Doug Nussmeier $50,000. Shough is expected to appeal.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-saturday-dec-5",
+   "gids": [
+    "00-0040743",
+    "",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "League",
+   "teams": [
+    "CLE"
+   ],
+   "players": [
+    "Deshaun Watson"
+   ],
+   "head": "Browns QB Deshaun Watson is expected to miss all of 2027, and Cleveland plans to release him in March",
+   "plain": "Watson's recovery from several knee surgeries is expected to keep him out for the whole 2027 season, per Tom Pelissero. The Browns are expected to release him on March 11, a move tied to a guarantee that would otherwise lock in, which lets them spread his remaining cap charges into 2028; no dollar figures were reported. Shedeur Sanders, Dillon Gabriel and Taylen Green are Cleveland's quarterbacks for the rest of this season.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/injury-expected-to-hold-deshaun-watson-out-for-2027",
+   "gids": [
+    "00-0033537"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "League",
+   "teams": [
+    "TB"
+   ],
+   "players": [
+    "Baker Mayfield",
+    "Jalon Daniels"
+   ],
+   "head": "Buccaneers are expected to keep QB Baker Mayfield in 2027, but may try rookie Jalon Daniels this season",
+   "plain": "The Athletic's Jonathan Jones reports Tampa Bay could bench Mayfield for undrafted rookie Daniels later this year but expects to keep Mayfield next season. Mayfield signed an extension in September; the Bucs are 3-8, and 2-6 in his starts, and he has six touchdowns and six interceptions.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/bucs-unlikely-to-move-on-from-baker-mayfield-in-offseason",
+   "gids": [
+    "00-0034855",
+    "00-0041251"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "Injury",
+   "teams": [
+    "DEN",
+    "NE",
+    "TB",
+    "WAS",
+    "PIT"
+   ],
+   "players": [
+    "R.J. Harvey",
+    "Romeo Doubs",
+    "Jalen McMillan",
+    "Dyami Brown",
+    "Gennings Dunker"
+   ],
+   "head": "Broncos RB RJ Harvey, Patriots WR Romeo Doubs and Buccaneers WR Jalen McMillan come off injured reserve",
+   "plain": "Five players came off injured reserve before Week 13, per the NFL.com roundup: RB RJ Harvey in Denver, WR Romeo Doubs in New England, WR Jalen McMillan in Tampa Bay, WR Dyami Brown in Washington and G Gennings Dunker in Pittsburgh. Pro Football Rumors says Doubs had missed five games with a shoulder injury and McMillan had been out since Week 3 with a sprained PCL. Harvey, back from a knee injury, joins a Denver backfield now led by rookie Jonah Coleman.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-saturday-dec-5",
+   "gids": [
+    "00-0040730",
+    "00-0037816",
+    "00-0039855",
+    "00-0036626",
+    "00-0041396"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "Injury",
+   "teams": [
+    "ATL",
+    "DET",
+    "WAS",
+    "LAC",
+    "HOU"
+   ],
+   "players": [
+    "Divine Deablo",
+    "Malcolm Rodriguez",
+    "Ale Kaho",
+    "Brenen Thompson",
+    "Jake Hummel"
+   ],
+   "head": "Falcons LB Divine Deablo, Lions LB Malcolm Rodriguez and three others go on injured reserve",
+   "plain": "Atlanta put Deablo (hamstring), its defensive play-caller, on IR; Pro Football Rumors expects rookie Kendal Daniels to take over that role. Detroit placed Rodriguez (ankle) on IR, Washington placed Kaho (hamstring), the Chargers placed WR Brenen Thompson (knee) and Houston placed LB Jake Hummel, per the NFL.com roundup.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-saturday-dec-5",
+   "gids": [
+    "00-0036990",
+    "00-0037289",
+    "00-0040318",
+    "00-0041550",
+    "00-0037633"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "Release",
+   "teams": [
+    "NE"
+   ],
+   "players": [
+    "Greg Van Roten"
+   ],
+   "head": "Patriots waive OL Greg Van Roten",
+   "plain": "New England waived the veteran lineman on Friday.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-5-26",
+   "gids": [
+    "00-0029685"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "Release",
+   "teams": [
+    "TEN"
+   ],
+   "players": [
+    "Timmy Horne"
+   ],
+   "head": "Titans waive DT Timmy Horne",
+   "plain": "Tennessee waived Horne on Friday, the same day it put WR Chimere Dike on injured reserve and activated G Fernando Carmona.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-5-26",
+   "gids": [
+    "00-0037585"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "Release",
+   "teams": [
+    "CLE"
+   ],
+   "players": [
+    "Jamree Kromah"
+   ],
+   "head": "Browns waive DE Jamree Kromah",
+   "plain": "Cleveland waived Kromah on Friday, the same day it signed TE Carsen Ryan from the practice squad.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-5-26",
+   "gids": [
+    "00-0039461"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "Release",
+   "teams": [
+    "TB"
+   ],
+   "players": [
+    "Trevor Keegan"
+   ],
+   "head": "Buccaneers waive G Trevor Keegan",
+   "plain": "Tampa Bay waived Keegan to make room for WR Jalen McMillan's return from injured reserve. The Bucs had claimed him off waivers from the Vikings, and he never played a game for them.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/buccaneers-activate-wr-jalen-mcmillan",
+   "gids": [
+    "00-0039310"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "Release",
+   "teams": [
+    "ARI"
+   ],
+   "players": [
+    "Kingsley Eguakun"
+   ],
+   "head": "Cardinals waive G Kingsley Eguakun",
+   "plain": "Arizona waived the backup lineman on Friday, the same day it signed LB Riley Wilson from its practice squad.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-5-26",
+   "gids": [
+    "00-0039442"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "Release",
+   "teams": [
+    "WAS"
+   ],
+   "players": [
+    "Ricky Barber"
+   ],
+   "head": "Commanders waive DT Ricky Barber",
+   "plain": "Washington waived Barber on Friday, the same day WR Dyami Brown came off injured reserve and LB Ale Kaho went on it.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-5-26",
+   "gids": [
+    "00-0040314"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "League",
+   "teams": [
+    "DEN",
+    "NYG"
+   ],
+   "players": [
+    "J.K. Dobbins"
+   ],
+   "head": "RB J.K. Dobbins clears waivers and has several offers, with the Giants a logical fit",
+   "plain": "Dobbins is a free agent after Denver let him go this week, as rookie Jonah Coleman took over the backfield. Tom Pelissero reports he has multiple offers and will likely wait until most of Week 13 is played before choosing. Pelissero calls the Giants a logical landing spot; they were already reported as interested.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/rb-j-k-dobbins-has-multiple-offers",
+   "gids": [
+    "00-0036158"
+   ]
+  },
   {
    "iso": "2026-12-04",
    "date": "Dec 4",
@@ -168,6 +476,40 @@
    "gids": [
     "00-0040676"
    ]
+  },
+  {
+   "iso": "2026-12-03",
+   "date": "Dec 3",
+   "kind": "Injury",
+   "teams": [
+    "SF"
+   ],
+   "players": [
+    "Colton McKivitz",
+    "De'Zhaun Stribling"
+   ],
+   "head": "49ers lose RT Colton McKivitz for the season; rookie WR De'Zhaun Stribling may return in Week 16",
+   "plain": "San Francisco's starting right tackle is out for the rest of the year. Stribling, a second-round rookie on injured reserve since an ankle injury and surgery in Week 1, could be back for the Week 16 game against the Chiefs, per coach Kyle Shanahan via The Athletic's Matt Barrows.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/mac-jones-dealing-with-ankle-injury-latest-on-brock-purdy-dezhaun-stribling",
+   "gids": [
+    "00-0036256",
+    "00-0041035"
+   ]
+  },
+  {
+   "iso": "2026-12-03",
+   "date": "Dec 3",
+   "kind": "League",
+   "teams": [
+    "CHI"
+   ],
+   "players": [],
+   "head": "Illinois lawmakers pass the Bears-backed stadium bill",
+   "plain": "The House voted 80-26 and the Senate 38-14 for a bill that lets Cook County towns of at least 70,000 people form stadium authorities. The Bears would pay most of the building costs, a public authority would own the stadium, and the state would not pay for construction. Gov. J.B. Pritzker still has to sign it, and Chicago and Arlington Heights can now negotiate with the team.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/illinois-legislature-passes-bears-endorsed-stadium-bill",
+   "gids": []
   },
   {
    "iso": "2026-12-03",
