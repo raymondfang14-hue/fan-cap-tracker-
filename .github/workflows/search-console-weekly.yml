@@ -13,27 +13,52 @@ name: Search Console weekly
 on:
   schedule:
     - cron: '17 13 * * 1'               # Monday 5:17 AM PT in winter (UTC-8); GitHub often starts scheduled runs hours late, so this leaves room before the 10 AM routine
+    - cron: '47 14 * * 1'               # backups (6:47 and 8:23 AM PT): GitHub sometimes skips or delays a scheduled run by many hours (Dec 7, 2026);
+    - cron: '23 16 * * 1'               # a scheduled run that finds today's issue already posted stops (see "Already posted today?")
   workflow_dispatch:
 
 permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: search-console-weekly
+  cancel-in-progress: false
+
 jobs:
   report:
     runs-on: ubuntu-latest
     timeout-minutes: 30                 # the indexed-pages check (every sitemap address) stops itself after 10 minutes (INSPECT_BUDGET)
     steps:
+      - name: Already posted today?
+        id: dup
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Scheduled runs only: a manual run always posts.
+          title="Search Console: weekly report, week of $(date -u +%Y-%m-%d)"
+          if [ "${{ github.event_name }}" = "schedule" ] && \
+             gh issue list --label search-console --state all --limit 5 --json title --jq '.[].title' | grep -qxF "$title"; then
+            echo "Today's report is already posted; nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.dup.outputs.skip != '1'
         with:
           fetch-depth: 1
 
       - uses: actions/setup-python@v5
+        if: steps.dup.outputs.skip != '1'
         with:
           python-version: '3.12'
 
       - name: Build the report
         id: gsc
+        if: steps.dup.outputs.skip != '1'
         env:
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
           GSC_SITE: ${{ secrets.GSC_SITE }}
