@@ -1201,6 +1201,11 @@ tr.gm-div:hover{background:none}
 .rf-path .ob{cursor:default}
 .rf-path .ob:hover{background:none}
 .rf-more{font-weight:600;color:var(--brand)}
+/* Out-of-season tools (SEASON_TOOLS): html.off-trade hides every link to /trade-checker and /trade-deadline and the Trade tab;
+   both pages still load for old links and search, with a .season-note saying when they come back */
+html.off-trade li:has(> a[href="/trade-checker"]),html.off-trade li:has(> a[href="/trade-deadline"]),html.off-trade #toolnav [data-t="trade"]{display:none}
+.season-note{margin:0;padding:12px 14px;border-radius:var(--r);background:var(--surface);color:var(--fg);font-size:.92rem;line-height:1.45}
+html:not(.off-trade) .season-note{display:none}
 .gm-cut{padding:4px;font-size:.72rem;color:var(--muted);border-top:1px dashed var(--line)}
 
 /* home: minimal hero search, popular pages, everything else */
@@ -1901,6 +1906,7 @@ tr[data-p]:focus-visible,tr[data-team]:focus-visible,td[data-team]:focus-visible
     <div><span class="eyebrow" id="td-eyebrow">2026 trade deadline</span><h1 class="title" id="h-deadline">Every trade this season, and what it does to each cap</h1></div>
     <span class="note num" id="td-count"></span>
   </div>
+  <p class="season-note">The 2026 trade deadline has passed, so this page is now the record of every deal made this season. The live tracker comes back a few weeks before the 2027 deadline.</p>
   <p class="lede">Every NFL trade since Week 1, newest first. Each deal shows what both teams gave and got, how much salary moved for the rest of 2026 and any dead money left behind. Open a deal in the trade checker to see it against each team's cap room or try a follow-up move.</p>
   <div class="td-kpis" id="td-kpis"></div>
   <div class="controls">
@@ -1964,6 +1970,7 @@ tr[data-p]:focus-visible,tr[data-team]:focus-visible,td[data-team]:focus-visible
   </div>
 
   <div id="tool-trade" hidden>
+    <p class="season-note" style="margin-bottom:14px">Teams cannot trade again until the new league year opens in March 2027, so the trade checker is resting until next season. It still works if you want to test a deal.</p>
     <div class="vs">
       <div class="panel" id="tr-a"></div>
       <div class="panel" id="tr-b"></div>
@@ -4028,6 +4035,11 @@ function bindSearch(input, box, onPick, withTeams = true) {
    same keys ride in the #hash. Old #links are turned into paths on load. */
 let PAGEMAP = null, PAGEMAPP = null;   // data/pageslugs.json: which players and prospects have a static page
 const PATHMODE = /(^|\.)plainstatsnfl\.com$|vercel\.app$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+// In-season tools. false between seasons: links to /trade-checker and /trade-deadline (menus, footer, Tools tab, doorways,
+// search) are hidden by html.off-trade, and both pages say when they come back; the addresses keep working. Set true about
+// four weeks before the 2027 trade deadline, together with TRADE_TOOLS in tools/build_seo.py (owner, Dec 7, 2026).
+const SEASON_TOOLS = false;
+if (!SEASON_TOOLS) document.documentElement.classList.add('off-trade');
 const ROUTES = [['home', '/'], ['scores', '/scores'], ['standings', '/standings'], ['projections', '/projections'],
   ['news', '/news'], ['news-contracts', '/news/contracts'], ['news-injuries', '/news/injuries'], ['news-games', '/news/games'], ['news-coaching', '/news/coaching'], ['news-league', '/news/league'],
   ['teams', '/team-ratings'], ['tiers', '/team-tiers'], ['usage', '/usage-risers'], ['cap', '/cap-room'], ['rankings', '/power-rankings'], ['awards', '/awards'], ['ratings', '/player-ratings'], ['ratings-roles', '/player-ratings/roles'], ['ratings-pay', '/player-ratings/pay-vs-play'], ['ratings-rank', '/player-ratings/rankings'], ['ratings-traits', '/player-ratings/traits'], ['stats', '/stats'],
@@ -4675,7 +4687,7 @@ function playerDoors(p) {
   const t = TB[p.team], pos = POS_WORD[p.pos] || p.pos;
   return doorsHTML([
     ['Compare players', '/compare', `Put ${p.name} side by side with any other player`],
-    ['Trade checker', '/trade-checker', `Test a trade with the ${t.name} and see if it fits the cap`],
+    SEASON_TOOLS ? ['Trade checker', '/trade-checker', `Test a trade with the ${t.name} and see if it fits the cap`] : ['Who to root for', `/projections/who-to-root-for?team=${p.team.toLowerCase()}`, `The games that move the ${t.name}' playoff chances this week`],
     !p.hid && p.end === 2026 ? ['Free agency', '/free-agency', `${p.name} is set to hit the market in 2027. See who joins him`] : ['Best and worst contracts', '/best-worst-contracts', 'Which deals pay off and which ones hurt'],
     ['Season stats', '/stats', 'Every 2026 stat leader, filter by team or position'],
     ['Player ratings', '/player-ratings', `How ${pos.endsWith('y') ? pos.slice(0, -1) + 'ies' : pos.endsWith('man') ? pos.slice(0, -3) + 'men' : pos + 's'} rank on the field this season`],
@@ -4685,7 +4697,7 @@ function teamDoors(t) {
   return doorsHTML([
     ['Cap lab', '/cap-lab', `Where the ${t.name}' money goes, next to the other 31 teams`],
     ['Roster builder', '/roster-builder', `Build your own ${t.name} depth chart`],
-    ['Trade checker', '/trade-checker', `Test a trade with the ${t.name} and see if it fits the cap`],
+    SEASON_TOOLS ? ['Trade checker', '/trade-checker', `Test a trade with the ${t.name} and see if it fits the cap`] : ['Who to root for', `/projections/who-to-root-for?team=${t.id.toLowerCase()}`, `The games that move the ${t.name}' playoff chances this week`],
     ['Team ratings', '/team-ratings', `How the ${t.name} grade on offense, defense and special teams`],
     ['Cap room', '/cap-room', 'Cap space for all 32 teams, side by side'],
     ['Standings', '/standings', `Where the ${t.name} stand in the ${t.div}`],
@@ -7053,7 +7065,7 @@ function wireGames() {
 
 /* ===== search everything: pages, teams, players, prospects, this season's games, news and Cap 101 terms ===== */
 const SPAGES = [['scores', 'Scores and schedule', 'games week results score schedule kickoff picks pickem pick em contest beat the model'], ['standings', 'Standings', 'division record seeds wild card playoff picture'],
-  ['projections', 'Playoff projections', 'odds super bowl chances model simulation elo predictions playoff picture bracket wild card bye'], ['ratings', 'Player ratings', 'play rating best players roles traits positions'],
+  ['projections', 'Playoff projections', 'odds super bowl chances model simulation elo predictions playoff picture bracket wild card bye'], ['proj-root', 'Who to root for', 'root for rooting guide playoff chances what does my team need scenarios path to the playoffs'], ['ratings', 'Player ratings', 'play rating best players roles traits positions'],
   ['stats', 'Season stats', 'passing rushing receiving yards touchdowns sacks leaders box score fantasy'], ['usage', 'Weekly usage risers', 'target share carry share snap share snap counts usage opportunity fantasy waiver risers fallers workload'], ['contracts', 'Contracts', 'deals salary guaranteed cap hit every contract'],
   ['value', 'Best and worst contracts', 'surplus value overpaid bargain'], ['rookies', 'Rookie contracts', 'draft pick fifth-year option extension'],
   ['freeagency', 'Free agency', 'free agents expiring next deal class 2027'], ['fa-tags', 'Tags and key dates', 'franchise tag calendar league year deadline'],
@@ -7068,7 +7080,7 @@ function searchEverything(raw) {
   const q = sNorm(raw).trim(); if (q.length < 2) return [];
   const toks = q.split(/\s+/), out = [];
   const add = (type, score, it) => { if (score) out.push(Object.assign({ type, score }, it)); };
-  SPAGES.forEach(([k, t, kw]) => add('page', Math.max(sScore(t, q, toks) + 0.5, sScore(kw, q, toks) ? 1 : 0) * (sScore(t + ' ' + kw, q, toks) ? 1 : 0), { k, title: t, sub: pathOf(k) }));
+  SPAGES.filter(([k]) => SEASON_TOOLS || !['trade', 'deadline'].includes(k)).forEach(([k, t, kw]) => add('page', Math.max(sScore(t, q, toks) + 0.5, sScore(kw, q, toks) ? 1 : 0) * (sScore(t + ' ' + kw, q, toks) ? 1 : 0), { k, title: t, sub: pathOf(k) }));
   TEAMS.forEach(t => add('team', sScore(t.city + ' ' + t.name + ' ' + t.id, q, toks) && sScore(t.city + ' ' + t.name + ' ' + t.id, q, toks) + 1, { t, title: t.city + ' ' + t.name, sub: t.div }));
   PL.forEach(p => { const sc = sScore(p.name, q, toks); if (sc) add('player', sc + Math.min(1, p.apy / 4e7) + (p.play || 0) / 200, { p, title: p.name, sub: posTag(p.pos) + ' · ' + TB[p.team].name }); });
   (DP || []).forEach(p => { const sc = sScore(p.name, q, toks); if (sc) add('prospect', sc + 0.3, { p, title: p.name, sub: '2027 prospect · ' + p.grp + ' · ' + SCH(p.sch)[0] }); });

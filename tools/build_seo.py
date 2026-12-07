@@ -775,11 +775,22 @@ def doors_html(items, heading='Keep exploring'):
             + ''.join(f'<li><a href="{esc(u)}"><b>{esc(t)}</b><span>{esc(s)}</span></a></li>' for t, u, s in items) + '</ul>')
 
 
+# In-season tools: False between seasons, as SEASON_TOOLS in src.html (owner, Dec 7, 2026; set both True about four weeks before
+# the 2027 trade deadline). Off, the doorways send people to the who-to-root-for guide instead of the trade checker.
+TRADE_TOOLS = False
+
+
+def trade_door(tid, nick):
+    if TRADE_TOOLS:
+        return ('Trade checker', '/trade-checker', f'Test a trade with the {nick} and see if it fits the cap')
+    return ('Who to root for', f'/projections/who-to-root-for?team={tid.lower()}', f"The games that move the {nick}' playoff chances this week")
+
+
 def player_doors(p, f, T):
     nick = T['name']
     pos = POSNAME.get(p.pos, p.pos)
     items = [('Compare players', '/compare', f'Put {p.name} side by side with any other player'),
-             ('Trade checker', '/trade-checker', f'Test a trade with the {nick} and see if it fits the cap')]
+             trade_door(p.team, nick)]
     if f['end'] == SEASON_YEAR:
         items.append(('Free agency', '/free-agency', f'{p.name} is set to hit the market in {SEASON_YEAR + 1}. See who joins him'))
     else:
@@ -795,7 +806,7 @@ def team_doors(t):
     return doors_html([
         ('Cap lab', '/cap-lab', f'Where the {nick}\' money goes, next to the other 31 teams'),
         ('Roster builder', '/roster-builder', f'Build your own {nick} depth chart'),
-        ('Trade checker', '/trade-checker', f'Test a trade with the {nick} and see if it fits the cap'),
+        trade_door(t['id'], nick),
         ('Team ratings', '/team-ratings', f'How the {nick} grade on offense, defense and special teams'),
         ('Cap room', '/cap-room', 'Cap space for all 32 teams, side by side'),
         ('Standings', '/standings', f'Where the {nick} stand in the {t["div"]}'),
