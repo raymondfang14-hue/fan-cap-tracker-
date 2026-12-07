@@ -99,13 +99,21 @@ SUM = ['completions', 'attempts', 'passing_yards', 'passing_tds', 'passing_inter
        'def_qb_hits', 'def_interceptions', 'def_pass_defended', 'def_tds', 'penalties', 'penalty_yards', 'fg_made', 'fg_att', 'fg_made_50_59', 'fg_made_60_',
        'fg_made_40_49', 'fg_missed_40_49', 'fg_missed_50_59', 'fg_missed_60_', 'pat_made', 'pat_att', 'pt_att', 'pt_yards', 'pt_inside_20', 'pt_touchback', 'pt_net_yards',
        'punt_return_yards', 'kickoff_return_yards', 'special_teams_tds', 'fantasy_points_ppr', 'sack_fumbles_lost']
+# a player players.csv gives no pfr id is found by name and team; once found, keep him by gsis id, so a game for his
+# new team (claimed, traded) before its snap counts are posted joins the same record instead of starting a second one
+BYG = {}
+for r in sp:
+    if r['season_type'] == 'REG' and r['player_id'] and r['player_id'] not in G2P and r['player_id'] not in BYG:
+        q = find(r['player_display_name'], tf(r['team']), create=False)
+        if q is not None: BYG[r['player_id']] = q
 for r in sp:
     if r['season_type'] != 'REG': continue
     t = tf(r['team']); pk = G2P.get(r['player_id'])
-    p = P[pk] if pk in P else find(r['player_display_name'], t)
+    p = P[pk] if pk in P else BYG.get(r['player_id']) or find(r['player_display_name'], t)
     if pk and pk not in P and p is not None: P.setdefault(pk, p)   # box score with no snap row: later files find him by id too
+    if r['player_id']: BYG.setdefault(r['player_id'], p)
     p['gsis'] = r['player_id']; p.setdefault('pos', r['position'])
-    p.setdefault('bwk', set()).add(int(r['week']))
+    p.setdefault('bwk', set()).add(int(r['week'])); p.setdefault('bt', {})[int(r['week'])] = t
     for c in SUM: p['s'][c] += num(r.get(c))
     if r.get('passing_cpoe') not in ('', 'NA', None) and num(r['attempts']) > 0:
         p['s']['cpoe_w'] += num(r['passing_cpoe']) * num(r['attempts']); p['s']['cpoe_n'] += num(r['attempts'])
@@ -172,7 +180,7 @@ for k, p in P.items():
     seen_rec.add(id(p))
     s = p['s']; team = p['t']
     # most recent team
-    wk = p['wk']
+    wk = {**p.get('bt', {}), **p['wk']}   # snap weeks, plus box-score weeks the snap file has not posted yet
     if wk: team = wk[max(wk)]
     tg = len(team_games[team]) or thru
     g = max(int(s['g']), len(p.get('bwk', ())))   # a week missing from the snap file still counts if he has a box score
