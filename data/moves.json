@@ -1,6 +1,205 @@
 {
- "asOf": "2026-12-06",
+ "asOf": "2026-12-07",
  "moves": [
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "Injury",
+   "teams": [
+    "CLE"
+   ],
+   "players": [
+    "Carson Schwesinger",
+    "Easton Mascarenas-Arnold"
+   ],
+   "head": "Browns LB Carson Schwesinger breaks his right leg and is out for the season",
+   "plain": "Schwesinger suffered a spiral fracture of his right tibia and fibula in Sunday's 27-10 win over the Bengals and had surgery that night. The Browns say they expect a full recovery but gave no timeline. Last season's Defensive Rookie of the Year ranked fourth in the NFL with 116 tackles going into the week; Easton Mascarenas-Arnold filled in next to Quincy Williams, with usual starter Jeremiah Owusu-Koramoah on the reserve/PUP list.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/carson-schwesinger-to-undergo-season-ending-surgery",
+   "gids": [
+    "00-0040579",
+    "00-0040261"
+   ]
+  },
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "Injury",
+   "teams": [
+    "DET"
+   ],
+   "players": [
+    "Penei Sewell",
+    "Jahmyr Gibbs"
+   ],
+   "head": "Lions fear LT Penei Sewell has an MCL sprain after he leaves the win at Atlanta",
+   "plain": "Sewell was carted to the locker room with a knee injury in Detroit's 20-12 win, and Dan Campbell said the team believes it is an MCL sprain, pending tests. RB Jahmyr Gibbs did not return after hurting his ankle; Campbell said he was cleared but held out as a precaution, and he will have imaging Monday. The Lions are 9-3.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/notable-injuries-news-sunday-week-13-games-2026",
+   "gids": [
+    "00-0036880",
+    "00-0039139"
+   ]
+  },
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "Injury",
+   "teams": [
+    "SF"
+   ],
+   "players": [
+    "Malik Mustapha",
+    "Ji'Ayir Brown"
+   ],
+   "head": "49ers S Malik Mustapha breaks his forearm and is expected to miss about four weeks",
+   "plain": "Mustapha was hurt in Sunday's 33-23 win over the Giants, per The Athletic's Vic Tafur, and Kyle Shanahan put his recovery at four weeks, so he could be back before the regular season ends. He is one of three safeties San Francisco rotates, with Ji'Ayir Brown and Marques Sigle. The 49ers have not said whether he goes on injured reserve.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/49ers-s-malik-mustapha-to-miss-time-with-broken-forearm",
+   "gids": [
+    "00-0039360",
+    "00-0038554"
+   ]
+  },
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "Injury",
+   "teams": [
+    "WAS",
+    "ATL"
+   ],
+   "players": [
+    "Jayden Daniels",
+    "Marcus Mariota",
+    "Michael Penix Jr.",
+    "Andy Dalton"
+   ],
+   "head": "Commanders QB Jayden Daniels and Falcons QB Michael Penix Jr. leave Sunday's losses hurt",
+   "plain": "Daniels was ruled out with an ankle injury in Washington's 27-20 loss at Tennessee; Dan Quinn said X-rays showed no fracture, and more scans Monday will show how long he is out. Marcus Mariota played the rest of the way. Penix left Atlanta's 20-12 loss to Detroit with a shoulder injury in the first quarter, and Andy Dalton finished the game.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/notable-injuries-news-sunday-week-13-games-2026",
+   "gids": [
+    "00-0039910",
+    "00-0032268",
+    "00-0039917",
+    "00-0027973"
+   ]
+  },
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "Game",
+   "teams": [
+    "NE",
+    "BUF"
+   ],
+   "players": [
+    "Josh Allen",
+    "Christian Elliss",
+    "Robert Spillane",
+    "Tommy DeVito"
+   ],
+   "head": "Patriots stop Josh Allen on fourth down at the half-yard line to beat the Bills 26-24",
+   "plain": "New England's defense stuffed Allen on back-to-back sneaks from the half-yard line, the last on fourth down, with Christian Elliss and Robert Spillane making the stops. Tommy DeVito completed his first 10 passes and threw for 196 yards and two touchdowns despite six sacks. The Patriots are 7-5 and the Bills fall to 10-2.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-13-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0034857",
+    "00-0036813",
+    "00-0034720",
+    "00-0038476"
+   ]
+  },
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "Game",
+   "teams": [
+    "CHI",
+    "JAX",
+    "MIN",
+    "CAR"
+   ],
+   "players": [
+    "Caleb Williams",
+    "Rome Odunze",
+    "Jaylon Johnson",
+    "Justin Jefferson"
+   ],
+   "head": "Bears beat the Jaguars 27-9 for a 10-2 start, and Justin Jefferson has 219 yards in a Vikings win",
+   "plain": "Chicago fell behind 9-0, then Caleb Williams threw three touchdowns, two of them to Rome Odunze, who had a career-high 129 yards, and Jaylon Johnson had two interceptions and a sack. It is the Bears' best start since 2006. In Minnesota's 30-17 win over Carolina, Jefferson caught 13 passes for 219 yards and a touchdown; the Vikings are 9-3 and the Panthers 6-6.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-13-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0039918",
+    "00-0039919",
+    "00-0036292",
+    "00-0036322"
+   ]
+  },
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "Coaching",
+   "teams": [
+    "TB"
+   ],
+   "players": [
+    "Todd Bowles",
+    "Brad Idzik",
+    "Mike Tomlin"
+   ],
+   "head": "Buccaneers coach Todd Bowles' job is in doubt, with Brad Idzik and Mike Tomlin named as possible replacements",
+   "plain": "ESPN's Jeremy Fowler reports Tampa Bay could move on from Bowles if it does not make a late playoff push and would prefer an offensive-minded coach; he named Panthers OC Brad Idzik, a former Bucs receivers coach, and floated Mike Tomlin. The Athletic's Jonathan Jones says Tampa Bay is the most-discussed landing spot for Tomlin, now an NBC broadcaster. Bowles signed an extension through 2028 in 2025. The Bucs were 3-8 when the report came out and beat the Chargers 20-12 that afternoon.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/bucs-hc-todd-bowles-future-uncertain-brad-idzik-mike-tomlin-among-possible-candidates",
+   "gids": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "Coaching",
+   "teams": [
+    "LAC"
+   ],
+   "players": [
+    "Justin Herbert",
+    "Mike McDaniel",
+    "Jim Harbaugh"
+   ],
+   "head": "Justin Herbert returns from his concussion as reports say Chargers OC Mike McDaniel is likely out after the season",
+   "plain": "Herbert cleared the concussion protocol and started Sunday, per Tom Pelissero. Jason La Canfora reports McDaniel is expected to be dismissed at season's end, that Jim Harbaugh could leave, and that some executives wonder whether the Chargers will trade Herbert, who is signed through 2029; none of these are moves yet. Los Angeles lost 20-12 to Tampa Bay and is 1-11.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/justin-herbert-to-play-in-week-13-latest-on-qbs-hc-jim-harbaughs-future-with-chargers",
+   "gids": [
+    "00-0036355",
+    "",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "League",
+   "teams": [
+    "BUF"
+   ],
+   "players": [
+    "Keon Coleman"
+   ],
+   "head": "Bills WR Keon Coleman is a healthy scratch against the Patriots",
+   "plain": "Coleman was not on the injury report but was inactive for the 26-24 loss in New England; CBS Sports' Tracy Wolfson called it a coach's decision and said he is expected back next week. NFL.com listed it as a disciplinary decision, while the Buffalo News' Jay Skurski said it was not yet clear whether it was discipline or the game plan. Coleman had played in all 11 games before Sunday.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/bills-keon-coleman-inactive-for-week-13",
+   "gids": [
+    "00-0039901"
+   ]
+  },
   {
    "iso": "2026-12-06",
    "date": "Dec 6",
@@ -20,6 +219,42 @@
    "gids": [
     "00-0035710",
     "00-0033319"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "Signing",
+   "teams": [
+    "MIA"
+   ],
+   "players": [
+    "Daniel Carlson"
+   ],
+   "head": "Dolphins sign K Daniel Carlson from the practice squad to the active roster",
+   "plain": "Carlson was elevated for Miami's last two games and made both field goals and all five extra points. He becomes the Dolphins' main kicker, starting with Sunday's game against Denver. Contract terms were not reported.",
+   "source": "CBS Sports",
+   "url": "https://www.cbssports.com/fantasy/football/news/dolphins-daniel-carlson-signed-to-miamis-53-man-roster/",
+   "gids": [
+    "00-0034161"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "League",
+   "teams": [
+    "WAS"
+   ],
+   "players": [
+    "Brandon Aiyuk"
+   ],
+   "head": "Commanders do not sign WR Brandon Aiyuk off the practice squad for Week 13, keeping him on track for Week 14",
+   "plain": "ESPN's Adam Schefter reported Saturday that Aiyuk would not be signed to play at Tennessee; Washington is aiming for his debut against Houston in Week 14. The team plans to sign him to a one-year deal for the rest of the season once he is ready. The contract's value was not reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/unclear-when-wr-brandon-aiyuk-will-make-commanders-debut",
+   "gids": [
+    "00-0036261"
    ]
   },
   {
