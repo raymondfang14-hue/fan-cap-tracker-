@@ -283,6 +283,10 @@
       "destination": "/"
     },
     {
+      "source": "/projections/who-to-root-for",
+      "destination": "/"
+    },
+    {
       "source": "/projections/playoff-odds",
       "destination": "/"
     },

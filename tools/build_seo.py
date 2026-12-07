@@ -1527,6 +1527,76 @@ def team_schedule(t):
     return nxt, html
 
 
+# Who to root for: data/projections.json "root" (data/build_projections.py), the PlainStats Elo model's simulated seasons, never
+# betting lines. The same numbers as the app's /projections/who-to-root-for and its team page block (rootHTML in src.html).
+PROJ = _load('projections.json', {})
+SCHED_BY_ID = {g[0]: g for g in SCHED.get('games', [])}
+
+
+def md(iso):
+    d = dt.date.fromisoformat(iso)
+    return f"{d.strftime('%b')} {d.day}"
+
+
+def root_weeks(R):
+    w = R.get('weeks') or []
+    return f"weeks {' and '.join(map(str, w))}" if len(w) > 1 else f'week {w[0]}' if w else 'this week'
+
+
+def root_pick(tid, r):
+    """(plain sentence, html line) for one root-for game: [game_id, team to root for, chance if it wins, chance if not]."""
+    gid, fav, yes, no = r
+    g = SCHED_BY_ID.get(gid)
+    other = next((x for x in (g[4], g[5]) if x != fav), '') if g else ''
+    nick = tname(tid)
+    txt = f"the {tname(fav)} over the {tname(other)} ({odds_pct(yes)} if the {tname(fav)} win, {odds_pct(no)} if not)"
+    a = f'<a href="{game_path(g)}">The {esc(tname(fav))} over the {esc(tname(other))}</a>' if g else f'The {esc(tname(fav))}'
+    return txt, (f'<li>{a}: the {esc(nick)}\' chances are {odds_pct(yes)} if the {esc(tname(fav))} win and {odds_pct(no)} if they lose '
+                 f'<span class="note">({yes - no:+.1f} points)</span></li>')
+
+
+def team_playoffs(t, n=5, heading=True):
+    """(sentence, root sentence, html) on the team's playoff chance, its own game this week and the games to root for,
+    or (None, None, '') when the model has no guide (season over, file missing)."""
+    tid, nick, full = t['id'], t['name'], t['full']
+    R = PROJ.get('root') or {}
+    x = (R.get('teams') or {}).get(tid)
+    if not x or not x.get('left'):
+        return None, None, ''
+    wk, sims, po = root_weeks(R), PROJ.get('sims') or 10000, x['po']
+    sent = (f"The PlainStats game model gives the {full} a {odds_pct(po)} chance to make the playoffs, from {sims:,} simulations "
+            f"of the rest of the season (updated {md(PROJ['asOf'])}).")
+    own = []
+    for gid, w, l in x.get('own') or []:
+        g = SCHED_BY_ID.get(gid)
+        if not g:
+            continue
+        home = g[5] == tid
+        opp = g[4] if home else g[5]
+        own.append(f"Their week {g[1]} game {'against' if home else 'at'} the {tname(opp)}: {odds_pct(w)} with a win, {odds_pct(l)} with a loss.")
+    if not own:
+        own = [f'They have a bye in {wk}.']
+    picks = [root_pick(tid, r) for r in (x.get('root') or [])[:n]]
+    if po >= 99.95:
+        rs = f"The {nick} made the playoffs in every simulated season, so no game in {wk} changes much for them."
+    elif po < 0.05:
+        rs = f"The {nick} missed the playoffs in nearly every simulated season, so no game in {wk} changes much for them."
+    elif not picks:
+        rs = f"No other game in {wk} moves the {nick}' chances by a point or more."
+    else:
+        rs = f"{nick} fans should root for " + '; '.join(p[0] for p in picks[:3]) + '.'
+    rare = sims / 100
+    path = ''.join(f"<li>Win {w} of {x['left']}: {'too rare to say' if ns < rare else odds_pct(v)}</li>" for w, ns, v in x.get('path') or [])
+    html = ((f'<h2>{esc(nick)} playoff chances and who to root for</h2>' if heading else '')
+            + f'<p>{esc(sent)} {esc(" ".join(own))}</p>'
+            + (f'<h3>Who to root for in {esc(wk)}</h3><ul class="list">{"".join(p[1] for p in picks)}</ul>' if picks else f'<p>{esc(rs)}</p>')
+            + (f'<h3>Playoff chance by wins in their last {x["left"]} games</h3><ul class="list">{path}</ul>' if path and x['left'] > 1 else '')
+            + '<p class="note">Each chance is the share of simulated seasons in which the team made the playoffs, in the seasons where that game went each way. '
+            'From the PlainStats Elo model on nflverse game results; no betting lines. "Too rare to say" means fewer than 1 in 100 simulated seasons ended that way. '
+            f'<a href="/projections/who-to-root-for?team={tid.lower()}">Open the guide in the app</a> to pick any team.</p>')
+    return sent, rs, html
+
+
 def team_injuries_html(t):
     """This week's official injury report for the team's players, or '' when nobody is listed."""
     rows = []
@@ -1581,6 +1651,7 @@ def build_team(t):
     faq = [x for x in faq if x]
     form_sent, form_html = team_form(t)
     next_sent, sched_html = team_schedule(t)
+    po_sent, root_sent, po_html = team_playoffs(t)
     if rec:
         faq.insert(0, (f"What is the {nick}' record?" if nick.endswith('s') else f"What is the {nick}'s record?",
                        f"The {full} are {rec[0]} in {SEASON_YEAR}, with {rec[1]['pf']} points scored and {rec[1]['pa']} allowed."))
@@ -1588,6 +1659,9 @@ def build_team(t):
         faq.insert(1 if rec else 0, (f'Who do the {nick} play next?', next_sent))
     if form_sent:
         faq.append((f'How good are the {nick} this season?', form_sent))
+    if po_sent:
+        faq.insert(2 if rec and next_sent else 1, (f'What are the {nick}\' playoff chances?' if nick.endswith('s') else f"What are the {nick}'s playoff chances?", po_sent))
+        faq.insert(3 if rec and next_sent else 2, (f'Who should {nick} fans root for this week?', root_sent))
     top_html = reported_table(top, f'{esc(nick)} contracts confirmed by named reports')
     roster_html = team_roster_html(tid, nick)
     facts = [(f'{SEASON_YEAR} cap space', space_txt), ('Dead money', mon(t['dead'])), ('League cap', mon(CAP)), ('Division', esc(t['div']))]
@@ -1602,7 +1676,7 @@ def build_team(t):
     desc = clip(summary, 158)
     body = (f'<div class="id">{logo}<h1>{esc(full)} cap space, contracts and roster</h1></div><p class="lede">{esc(summary)}</p>{facts_html(facts)}'
             f'<ul class="chips"><li><a href="/teams/{slug}/cap">How much cap space do the {esc(nick)} have?</a></li><li><a href="/teams/{slug}/dead-money">{esc(nick)} dead money</a></li><li><a href="/team/{tid.lower()}">Open the {esc(nick)} page in the app</a></li><li><a rel="nofollow" href="/team/{tid.lower()}?share=1">Share the {esc(nick)} as an image</a></li></ul>'
-            f'{form_html}{sched_html}{team_injuries_html(t)}{roster_html}{top_html}{faq_html(faq)}'
+            f'{form_html}{po_html}{sched_html}{team_injuries_html(t)}{roster_html}{top_html}{faq_html(faq)}'
             f'<p class="note">Team cap figures are PlainStats\' latest team totals as of {esc(ASOF)}. Player contracts are being re-sourced one by one from named reports, so team totals can change.</p>'
             f'{team_doors(t)}{signup_html()}')
     team_ld = {'@type': 'SportsTeam', 'name': full, 'sport': 'American football', 'url': SITE + path, 'memberOf': {'@type': 'SportsOrganization', 'name': 'National Football League'}}
@@ -2011,7 +2085,8 @@ def build_learn():
 
 # ---------------------------------------------------------------- static weekly pages (/weekly/...)
 # One plain-HTML page per finished week for the three weekly app views, so the table is in the HTML Google reads (the app draws
-# them with script): /weekly/usage-risers-week-<n>, /weekly/team-tiers-week-<n>, /weekly/power-rankings-week-<n>, /weekly/super-bowl-odds-week-<n>, and the /weekly
+# them with script): /weekly/usage-risers-week-<n>, /weekly/team-tiers-week-<n>, /weekly/power-rankings-week-<n>, /weekly/super-bowl-odds-week-<n>,
+# /weekly/playoff-picture-week-<n> (seeds if the season ended today and who to root for next week, from data/projections.json), and the /weekly
 # hub. Built from the snapshots in data/weekly/ (tools/refresh_helpers.py weekly: usage and power rankings exported from the
 # built page itself, tiers copied from data/tiers.json), so the numbers match the app's. Power rankings and tiers keep no history
 # in the data, so their pages start with the first week saved. No contract figures on these pages.
@@ -2021,6 +2096,7 @@ WK_KINDS = [  # kind, file prefix, page name, app path
     ('tiers', 'team-tiers', 'Team tiers', '/team-tiers'),
     ('power', 'power-rankings', 'Power rankings', '/power-rankings'),
     ('odds', 'super-bowl-odds', 'Super Bowl odds', '/projections/playoff-odds'),
+    ('picture', 'playoff-picture', 'Playoff picture', '/projections/who-to-root-for'),
 ]
 PAGE_BY_GID = {}
 
@@ -2028,7 +2104,7 @@ PAGE_BY_GID = {}
 def weekly_snaps():
     out = {k: {} for k, *_ in WK_KINDS}
     for f in sorted(WEEKLY_DIR.glob('*.json')) if WEEKLY_DIR.exists() else []:
-        m = re.fullmatch(r'(usage|tiers|power|odds)-(\d+)\.json', f.name)
+        m = re.fullmatch(r'(usage|tiers|power|odds|picture)-(\d+)\.json', f.name)
         if m:
             out[m.group(1)][int(m.group(2))] = json.loads(f.read_text())
     return out
@@ -2341,6 +2417,117 @@ def build_weekly_odds(w, d, have):
     URLS.append((path, '0.6' if w == weeks[-1] else '0.4', 'weekly' if w == weeks[-1] else 'monthly'))
 
 
+def build_weekly_picture(w, d, have):
+    """/weekly/playoff-picture-week-<w>: the playoff picture after week w (seeds if the season ended today, playoff chances) and
+    who to root for in the next week, from data/weekly/picture-<w>.json (data/projections.json "root": the PlainStats Elo model's
+    simulated seasons, never betting lines). Same numbers as the app's /projections/who-to-root-for."""
+    weeks = sorted(have['picture'])
+    path = wk_path('picture', w)
+    T = {k: v for k, v in d['teams'].items() if k in TEAMS}
+    R = d['root']
+    RT = R.get('teams') or {}
+    G = {g[0]: g for g in R.get('games') or []}
+    nxt = root_weeks(R)
+    sims = f"{d.get('sims') or 10000:,}"
+    rec = lambda k: f"{T[k]['w']}-{T[k]['l']}" + (f"-{T[k]['t']}" if T[k].get('t') else '')
+    conf = lambda k: TEAMS[k]['div'].split()[0]
+    seeds = d.get('seedsNow') or {}
+
+    def seed_table(c):
+        sd = [k for k in seeds.get(c, []) if k in T]
+        hunt = sorted((k for k in T if conf(k) == c and k not in sd), key=lambda k: -T[k]['po'])[:4]
+        row = lambda i, k, why: (f'<tr><td class="r">{i}</td><td>{team_link(k)}<span class="sub">{rec(k)} · {esc(why)}</span></td>'
+                                 f'<td class="r">{odds_pct(T[k]["po"])}</td><td class="r">{odds_pct(T[k]["dv"])}</td></tr>')
+        body = ''.join(row(i, k, f"leads the {TEAMS[k]['div']}" if i <= 4 else 'wild card') for i, k in enumerate(sd, 1))
+        body += ''.join(row('–', k, 'in the hunt') for k in hunt)
+        return (f'<h3>{c}</h3><div class="scroll"><table><thead><tr><th class="r">Seed</th><th>Team</th><th class="r">Playoffs</th>'
+                f'<th class="r">Division</th></tr></thead><tbody>{body}</tbody></table></div>')
+
+    def gname(g):
+        return f"{tname(g[2])} at {tname(g[1])}"
+
+    top = sorted(G.values(), key=lambda g: -g[4])[:6]
+    moved = {}
+    for k, x in RT.items():
+        for gid, *_ in (x.get('own') or []):
+            moved.setdefault(gid, set()).add(k)
+        for gid, *_ in (x.get('root') or []):
+            moved.setdefault(gid, set()).add(k)
+
+    def game_li(g):
+        sg = SCHED_BY_ID.get(g[0])
+        name = f'<a href="{game_path(sg)}">{esc(gname(g))}</a>' if sg else esc(gname(g))
+        own = []
+        for side in (g[2], g[1]):
+            o = next((x for x in (RT.get(side) or {}).get('own') or [] if x[0] == g[0]), None)
+            if o and 0.05 <= T[side]['po'] < 99.95:
+                own.append(f"{tname(side)} {odds_pct(o[1])} with a win, {odds_pct(o[2])} with a loss")
+        also = sorted((k for k in moved.get(g[0], ()) if k not in (g[1], g[2])), key=lambda k: TEAMS[k]['name'])
+        pick = f"The model picks the {tname(g[1] if g[3] >= .5 else g[2])} ({round(max(g[3], 1 - g[3]) * 100)}%)."
+        return (f'<li>{name}. ' + (f'Playoff chances: {esc("; ".join(own))}. ' if own else '')
+                + (f'Also matters to the {esc(", ".join(tname(k) for k in also))}. ' if also else '') + f'<span class="note">{esc(pick)}</span></li>')
+
+    race = sorted((k for k in T if 0.05 <= T[k]['po'] < 99.95), key=lambda k: (conf(k), -T[k]['po']))
+    rows = ''
+    for k in race:
+        x = RT.get(k) or {}
+        o = (x.get('own') or [None])[0]
+        og = G.get(o[0]) if o else None
+        own = (f"{'vs.' if og[1] == k else 'at'} {tname(og[2] if og[1] == k else og[1])}: {odds_pct(o[1])} / {odds_pct(o[2])}" if og else 'Bye')
+        r = (x.get('root') or [None])[0]
+        rg = G.get(r[0]) if r else None
+        rf = f"{tname(r[1])} over {tname(rg[2] if rg[1] == r[1] else rg[1])} ({r[2] - r[3]:+.1f})" if rg else '–'
+        rows += (f'<tr><td>{team_link(k)}<span class="sub">{rec(k)} · {conf(k)}</span></td><td class="r">{odds_pct(T[k]["po"])}</td>'
+                 f'<td>{esc(own)}</td><td>{esc(rf)}</td></tr>')
+    guide = ('<div class="scroll"><table><thead><tr><th>Team</th><th class="r">Playoffs</th>'
+             '<th title="Playoff chance with a win / with a loss">Their game: win / loss</th><th title="The other game that helps most, and by how many points">Root for</th></tr></thead>'
+             f'<tbody>{rows}</tbody></table></div>') if rows else '<p>Every team\'s playoff fate is all but settled.</p>'
+
+    s1 = lambda c: ', '.join(f"{i}. {tname(k)}" for i, k in enumerate(seeds.get(c, []), 1))
+    big = top[0] if top else None
+    nbig = len(moved.get(big[0], ())) if big else 0
+    lede = (f"If the {SEASON_YEAR} season ended after week {w}, the AFC seeds would be {s1('AFC')}, and the NFC seeds {s1('NFC')}. "
+            + (f"The biggest game of {nxt} is {gname(big)}, which moves {nbig} teams' playoff chances by a point or more." if big else ''))
+    desc = clip(f"The NFL playoff picture after week {w}: seeds if the season ended today, every team's playoff chance and who to root for in {nxt}.", 158)
+    faq = [(f'What is the NFL playoff picture after week {w}?', f"If the season ended today: AFC {s1('AFC')}; NFC {s1('NFC')}. "
+            'Seeds 1 to 4 are the division leaders and 5 to 7 the wild cards, with simplified NFL tiebreakers.')]
+    if big:
+        faq.append((f'What is the biggest game of {nxt} for the playoff race?', f"{gname(big)}. In {sims} simulations of the rest of the season, it moves "
+                    f"{nbig} teams' playoff chances by a point or more, more than any other game of {nxt}."))
+    bub = sorted(race, key=lambda k: abs(T[k]['po'] - 50))[:2]
+    for k in bub:
+        x = RT.get(k) or {}
+        picks = [root_pick(k, r)[0] for r in (x.get('root') or [])[:3]]
+        if picks:
+            faq.append((f"Who should {tname(k)} fans root for in {nxt}?", f"The {TEAMS[k]['full']} have a {odds_pct(T[k]['po'])} playoff chance after week {w}. "
+                        f"Root for " + '; '.join(picks) + '.'))
+    faq.append(('How are these chances made?', f"From the PlainStats Elo model, built on nflverse game results. The rest of the schedule is played out {sims} times; "
+                "each chance is the share of those seasons in which the team made the playoffs, and the root-for numbers compare the seasons where a game went each way. "
+                "A simulated 100% is not a clinch, and no betting lines go in."))
+    title = brand(f'NFL playoff picture after week {w}, {SEASON_YEAR}: who to root for')
+    body = (f'<h1>NFL playoff picture after week {w}</h1><p class="lede">{esc(lede)}</p>'
+            f'<p>Seeds if the season ended today, every team\'s chance to make the playoffs from {sims} simulations of the remaining schedule, '
+            f'and the games in {esc(nxt)} that move the race. <a href="/projections/who-to-root-for">Open the live guide</a> to pick your team.</p>{wk_nav("picture", w, weeks)}'
+            f'<h2>If the season ended today</h2>{after_first_table(seed_table("AFC"), cap_line("Next week\'s playoff picture"))}{seed_table("NFC")}'
+            '<p class="note">Seeds 1 to 4 go to the division leaders by record, 5 to 7 to the best other records, with the main NFL tiebreakers in simplified form. '
+            'Playoffs and Division are the share of simulated seasons in which the team made the playoffs or won its division.</p>'
+            + (f'<h2>The games that matter most in {esc(nxt)}</h2><ol class="list">{"".join(game_li(g) for g in top)}</ol>' if top else '')
+            + f'<h2>Who to root for, team by team</h2><p>Every team still in the race (a playoff chance between 0.1% and 99.9%): its chance now, its chance with a win and with a loss in its own game, and the other game that helps it most, with the swing in points.</p>{guide}'
+            f'<p class="note">{esc(d.get("source") or "PlainStats Elo model.")} Through week {w}.</p>'
+            f'{faq_html(faq)}{wk_other(w, have, "picture")}'
+            + doors_html([('Who to root for, live', '/projections/who-to-root-for', 'Pick your team and see every game that matters'), ('Playoff odds', '/projections/playoff-odds', 'Every team\'s chances'),
+                          ('Standings', '/standings', 'Every division race'), ('Power rankings', '/power-rankings', 'Results, roster and efficiency together')])
+            + signup_html())
+    crumbs = [('PlainStats', '/'), ('Weekly', '/weekly'), (f'Playoff picture, week {w}', path)]
+    graph = [{'@type': 'Article', 'headline': f'NFL playoff picture after week {w}', 'description': desc, 'url': SITE + path, 'dateModified': LM_TOKEN,
+              'author': {'@type': 'Organization', 'name': 'PlainStats', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'PlainStats', 'url': SITE + '/'}},
+             faq_ld(faq), crumbs_ld(crumbs)]
+    card = og_add('pages', f'weekly-picture-{w}', m='brand', c=OG_BRAND, e=f'Week {w} · {SEASON_YEAR}', t=f'Playoff picture, week {w}', s=f'Who to root for in {nxt}',
+                  n=str(len(race)), l='teams still in the playoff race', x='PlainStats')
+    write(f'weekly/playoff-picture-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card))
+    URLS.append((path, '0.6' if w == weeks[-1] else '0.4', 'weekly' if w == weeks[-1] else 'monthly'))
+
+
 def build_weekly():
     for p in PAGES:
         if p.gid:
@@ -2354,18 +2541,20 @@ def build_weekly():
         build_weekly_power(w, d, have)
     for w, d in have['odds'].items():
         build_weekly_odds(w, d, have)
+    for w, d in have['picture'].items():
+        build_weekly_picture(w, d, have)
     weeks = sorted(set().union(*[set(v) for v in have.values()]), reverse=True)
     if not weeks:
         return
     path = '/weekly'
     title = brand(f'NFL weekly power rankings, tiers, odds and usage risers, {SEASON_YEAR}')
-    desc = f'Every week of the {SEASON_YEAR} NFL season: power rankings, team tiers by EPA, Super Bowl odds and the players whose target, carry and snap share jumped.'
+    desc = f'Every week of the {SEASON_YEAR} NFL season: power rankings, team tiers by EPA, Super Bowl odds, the playoff picture and the players whose target, carry and snap share jumped.'
     items = ''
     for w in weeks:
         links = [f'<li><a href="{wk_path(k, w)}"><b>{esc(n)}</b><span>Week {w}</span></a></li>' for k, _p, n, _a in WK_KINDS if w in have[k]]
         items += f'<h2>Week {w}</h2><ul class="doors">{"".join(links)}</ul>'
-    body = (f'<h1>Weekly rankings and usage</h1><p class="lede">Four tables each week of the {SEASON_YEAR} season, kept for every week so you can look back: '
-            f'power rankings, team tiers by EPA per play, every team\'s Super Bowl odds, and the players whose share of the work jumped or dropped.</p>'
+    body = (f'<h1>Weekly rankings and usage</h1><p class="lede">Five tables each week of the {SEASON_YEAR} season, kept for every week so you can look back: '
+            f'power rankings, team tiers by EPA per play, every team\'s Super Bowl odds, the playoff picture with who to root for next, and the players whose share of the work jumped or dropped.</p>'
             f'<p>New weeks are added each Tuesday once every game of the week is final. For this week\'s numbers as they change, open the live '
             f'<a href="/power-rankings">power rankings</a>, <a href="/team-tiers">team tiers</a> and <a href="/usage-risers">usage risers</a>.</p>{items}{signup_html()}')
     crumbs = [('PlainStats', '/'), ('Weekly', path)]
@@ -2405,6 +2594,7 @@ APP_URLS += [(u, '0.5', 'weekly') for u in [
     '/power-rankings/risers-and-fallers',
     '/power-rankings/how-it-works',
     '/standings/playoff-seeds',
+    '/projections/who-to-root-for',
     '/projections/playoff-odds',
     '/projections/all-teams',
     '/projections/how-it-works',
@@ -3045,6 +3235,19 @@ def build_app_summaries():
             '<li><a href="/weekly">Weekly rankings</a>: power rankings, team tiers and usage risers for every week</li></ul>')
     out['/search'] = hubs
     out.update(more_summaries())
+    R = PROJ.get('root') or {}
+    race = sorted((k for k, x in (R.get('teams') or {}).items() if k in TEAMS and 0.05 <= x['po'] < 99.95), key=lambda k: -R['teams'][k]['po'])
+    if race:   # /projections/who-to-root-for: every team still in the race, with its chance and the games that help it most
+        li = ''
+        for k in race:
+            x = R['teams'][k]
+            picks = [root_pick(k, r)[0] for r in (x.get('root') or [])[:3]]
+            li += (f'<li><a href="/teams/{TEAMS[k]["slug"]}">{esc(TEAMS[k]["full"])}</a>: {odds_pct(x["po"])} playoff chance'
+                   + (f'; root for {esc("; ".join(picks))}' if picks else '') + '</li>')
+        out['/projections/who-to-root-for'] = (f'<p>Who to root for in {esc(root_weeks(R))} of the {SEASON_YEAR} NFL season, for every team still in the playoff race. '
+            f'Each chance comes from {PROJ.get("sims") or 10000:,} simulations of the rest of the season with the PlainStats Elo model, built on nflverse game results, '
+            f'with no betting lines. Updated {esc(md(PROJ["asOf"]))}.</p><h2>Teams in the race</h2><ul>{li}</ul>'
+            '<p><a href="/projections/who-to-root-for">Open the guide</a> to pick a team and see its own game and its path by wins.</p>')
     (ROOT / 'data' / 'app_summaries.json').write_text(json.dumps(out, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 
 

@@ -1177,6 +1177,29 @@ tr.gm-div:hover{background:none}
 .pp-game.bye .pp-team{background:color-mix(in srgb,var(--brand) 9%,transparent)}
 .pp-hunt{display:grid;gap:0;border-top:1px dashed var(--line);padding-top:6px}
 .pp-hunt .pp-team{padding:5px 10px}
+/* Who to root for (rootHTML): the coming week's games that move one team's playoff chances most, its own game, and its path by wins left */
+.rf{display:grid;gap:14px;min-width:0}
+.rf-pick{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.rf-pick label{font:600 .86rem/1.2 var(--body);color:var(--muted)}
+.rf-pick select{font:inherit;font-size:1rem;padding:8px 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--fg);max-width:100%}
+.rf-head{display:flex;gap:12px;align-items:center;min-width:0}
+.rf-head b{display:block;font:650 1.15rem/1.25 var(--display);letter-spacing:-.01em}
+.rf-head small{color:var(--muted);font-size:.86rem}
+.rf-po{margin-left:auto;font:700 1.6rem/1 var(--display);letter-spacing:-.02em;white-space:nowrap}
+.rf-list{list-style:none;margin:0;padding:0;display:grid;border-radius:var(--r);background:var(--surface-2);overflow:hidden}
+.rf-list li+li{border-top:1px solid var(--line)}
+.rf-list a,.rf-list .rf-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;color:inherit;text-decoration:none;min-width:0}
+.rf-list a:hover{background:var(--brand-soft)}
+.rf-list a:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.rf-list b{display:block;font-size:.94rem;overflow-wrap:anywhere}
+.rf-list small{display:block;color:var(--muted);font-size:.8rem;line-height:1.35}
+.rf-d{font:600 .84rem/1 var(--mono);color:var(--good);white-space:nowrap}
+.rf-own .rf-d{color:var(--fg)}
+.rf-k{font:600 .8rem/1.2 var(--body);color:var(--muted)}
+.rf-path{display:grid;gap:4px}
+.rf-path .ob{cursor:default}
+.rf-path .ob:hover{background:none}
+.rf-more{font-weight:600;color:var(--brand)}
 .gm-cut{padding:4px;font-size:.72rem;color:var(--muted);border-top:1px dashed var(--line)}
 
 /* home: minimal hero search, popular pages, everything else */
@@ -1731,6 +1754,12 @@ tr[data-p]:focus-visible,tr[data-team]:focus-visible,td[data-team]:focus-visible
         <div class="seg" id="gm-pp-mode" role="group" aria-label="Playoff picture"><button type="button" data-pp="now" aria-pressed="true">Today</button><button type="button" data-pp="proj" aria-pressed="false">Projected</button></div></div>
       <div class="pp-confs" id="gm-pp"></div>
       <p class="note" id="gm-pp-note"></p>
+    </section>
+    <section data-sp="root" class="panel" aria-labelledby="h-root">
+      <div class="sechead"><div><span class="eyebrow" id="gm-root-eb">From the simulated seasons</span><h2 class="sec" id="h-root">Who to root for this week</h2></div></div>
+      <div class="rf-pick"><label for="gm-root-team">Your team</label><select id="gm-root-team"></select></div>
+      <div class="rf" id="gm-root"></div>
+      <p class="note" id="gm-root-note">Each game shows your team's playoff chance in the simulated seasons where that team won and where it lost. Other teams' games come first by how much they move your team; a swing under one point is left out.</p>
     </section>
     <div data-sp="odds" class="grid2">
       <div class="panel"><div><span class="eyebrow">Chance to make the playoffs</span><h2 class="sec">AFC playoff odds</h2></div><div class="obars" id="gm-odds-AFC"></div></div>
@@ -4059,7 +4088,7 @@ const SUBS = [
   ['aw-awards', 'top', [['board', 'Award races', 'awards', '/awards'], ['how', 'How the scores work', 'awards-how', '/awards/how-it-works']]],
   ['aw-power', 'top', [['rank', 'Rankings', 'rankings', '/power-rankings'], ['chart', 'Results vs. roster', 'rankings-chart', '/power-rankings/results-vs-roster'], ['movers', 'Risers and fallers', 'rankings-movers', '/power-rankings/risers-and-fallers'], ['how', 'How it works', 'rankings-how', '/power-rankings/how-it-works']]],
   ['gm-standings', 'top', [['div', 'Division standings', 'standings', '/standings'], ['seeds', 'Playoff seeds', 'standings-seeds', '/standings/playoff-seeds']]],
-  ['gm-proj', 'top', [['picture', 'Playoff picture', 'projections', '/projections'], ['odds', 'Playoff odds', 'proj-odds', '/projections/playoff-odds'], ['table', 'Every team', 'proj-table', '/projections/all-teams'], ['how', 'How the model works', 'proj-how', '/projections/how-it-works']]],
+  ['gm-proj', 'top', [['picture', 'Playoff picture', 'projections', '/projections'], ['root', 'Who to root for', 'proj-root', '/projections/who-to-root-for'], ['odds', 'Playoff odds', 'proj-odds', '/projections/playoff-odds'], ['table', 'Every team', 'proj-table', '/projections/all-teams'], ['how', 'How the model works', 'proj-how', '/projections/how-it-works']]],
   ['c-all', 'top', [['deals', 'Recent deals', 'contracts', '/contracts'], ['market', 'Position market', 'contracts-market', '/contracts/position-market'], ['all', 'All players', 'contracts-all', '/contracts/all-players']]],
   ['c-value', 'top', [['best', 'Best and worst', 'value', '/best-worst-contracts'], ['teams', 'Best-run cap sheets', 'value-teams', '/best-worst-contracts/teams'], ['all', 'Every rated contract', 'value-all', '/best-worst-contracts/all']]],
   ['c-rookies', 'top', [['options', 'Fifth-year options', 'rookies', '/rookie-contracts'], ['ext', 'Extension watch', 'rookies-ext', '/rookie-contracts/extension-watch'], ['all', 'All rookie deals', 'rookies-all', '/rookie-contracts/all']]],
@@ -4326,6 +4355,12 @@ function mineInjHTML(id) {
     return `<li>${q ? `<button type="button" data-p="${q.i}">${esc(n)}</button>` : `<b>${esc(n)}</b>`} <span class="note">${esc(pos)}</span><span class="st ${stt === 'Out' ? 'bad' : ''}">${esc(MINE_ST[stt] || (pr || 'Listed').replace(' Participation', '').replace('Did Not Participate', 'Did not practice').replace(/^Limited$/, 'Limited in practice').replace(/^Full$/, 'Full practice'))}${inj ? ' · ' + esc(inj.toLowerCase()) : ''}</span></li>`; }).join('');
   return `<span class="k">Injury report · week ${g[1]}</span><ul class="mine-inj">${li}</ul>${rows.length > 5 ? `<p class="note">${rows.length - 5} more on the <a href="/game/${g[0].toLowerCase().replace(/_/g, '-')}">game page</a>.</p>` : ''}`;
 }
+// One line under the next game: the other game this week that helps the favorite team's playoff chances most (rootBest).
+function mineRootHTML(id) {
+  const b = typeof rootBest === 'function' && GPROJ ? rootBest(id) : null; if (!b) return '';
+  const [gid, fav, yes, no] = b.r, g = rootGame(b.R, gid), other = fav === g[1] ? g[2] : g[1];
+  return `<p class="note">Root for the <b>${esc(TB[fav].name)}</b> over the ${esc(TB[other].name)}: playoff chances ${gPct(yes)} if they win, ${gPct(no)} if not. <a href="${pathOf('proj-root')}?team=${id.toLowerCase()}">Who else to root for</a></p>`;
+}
 function renderMine() {
   const box = $('#hm-mine'); if (!box || !TEAMS.length) return;
   const id = favTeam && TB[favTeam] ? favTeam : null;
@@ -4336,7 +4371,7 @@ function renderMine() {
     box.innerHTML = `<div class="mine" style="${teamVars(id)}">
       <div class="mine-head">${badge(id, true)}<div style="min-width:0"><span class="eyebrow">Your team${rec ? ` · ${rec.w}-${rec.l}${rec.t ? '-' + rec.t : ''}, ${esc(t.div)}` : ` · ${esc(t.div)}`}</span><h2 class="hm-sec" id="h-mine"><a href="${pathOf('team-' + id)}">${esc(t.city)} ${esc(t.name)}</a></h2></div>${teamPickerHTML(id)}</div>
       <div class="mine-grid">
-        <div class="mine-c">${mineGameHTML(id)}</div>
+        <div class="mine-c">${mineGameHTML(id)}${mineRootHTML(id)}</div>
         <div class="mine-c">${mineInjHTML(id) || '<p class="note">Loading the injury report…</p>'}</div>
         <div class="mine-c"><span class="k">Latest news</span>${news.length ? `<ul class="mine-news">${news.map(m => `<li><span class="note">${esc(m.date)} · ${esc(m.kind)}</span><a href="${pathOf('team-' + id)}/news">${esc(m.head)}</a></li>`).join('')}</ul>` : '<p class="note">No news on file yet this season.</p>'}</div>
         <a class="mine-c mine-cap" href="${pathOf('team-' + id)}/cap"><span class="k">Cap room</span><b class="num">${mon(t.space)}</b><small>${ord(t.r_space)} most in the NFL · dead money ${mon(t.dead)}</small></a>
@@ -4465,6 +4500,7 @@ function renderTeam(id) {
         ${t.topDead && t.topDead.length ? `<div><span class="eyebrow">Biggest dead money</span><div class="rows">${t.topDead.map(([n, v]) => `<div><span>${esc(n)}</span><b>${mon(v)}</b></div>`).join('')}</div></div>` : ''}
       </div>
     </div>
+    <section class="panel" id="tp-root" aria-labelledby="h-tp-root" hidden><div class="sechead"><div><span class="eyebrow">From the PlainStats game model</span><h2 class="sec" id="h-tp-root">Who to root for this week</h2></div></div><div class="rf" id="tp-root-body"></div></section>
     ${team_moves.length ? `<div class="panel" data-sp="news"><div class="sechead"><h2 class="sec">${esc(t.name)} news</h2>${team_moves.length > 5 ? `<button type="button" class="btn ghost" data-newsteam="${id}">All ${team_moves.length} stories</button>` : ''}</div><div class="feed">${team_moves.slice(0, 5).map(moveHTML).join('')}</div></div>` : ''}
     <div class="panel" id="tp-roster" data-sp="roster">
       <div class="sechead"><div><span class="eyebrow">${roster.length} players · tap one for the full breakdown</span><h2 class="sec">Roster contracts</h2></div></div>
@@ -4480,6 +4516,10 @@ function renderTeam(id) {
   $('#fav-btn').onclick = () => { favTeam = favTeam === id ? null : id; store.set('fav', favTeam); renderTeam(id); renderLeaderboard(); renderTeamGrid(); renderMine(); };
   $$('#roster-t th[data-k] button').forEach(b => b.onclick = () => { const k = b.parentElement.dataset.k; if (r.sort === k) r.dir *= -1; else { r.sort = k; r.dir = ['name', 'pos', 'role'].includes(k) ? 1 : -1; } renderTeam(id); });
   wireTeamField(t);
+  loadGames().then(() => { const b = $('#tp-root'), x = rootOf(id); if (!b || !x || $('#team-body').dataset.team !== id) return;
+    b.querySelector('#tp-root-body').innerHTML = rootHTML(id, false) + `<a class="rf-more" href="${pathOf('proj-root')}?team=${id.toLowerCase()}">See every game and the ${esc(t.name)}' path to the playoffs</a>`;
+    b.hidden = !!teamSub; }).catch(() => {});
+  $('#team-body').dataset.team = id;
   const tabs = TEAMSUBS.filter(([k]) => (k !== 'news' || team_moves.length) && (k !== 'playing-well' || SD));
   const cur = tabs.some(x => x[0] === teamSub) ? teamSub : '';
   $$('#team-body [data-sp]').forEach(x => (x.hidden = !x.dataset.sp.split(' ').includes(cur || 'overview')));
@@ -6928,6 +6968,7 @@ function renderGProj() {
     <div class="kpi fit"><span class="k">Closest division race</span><span class="v num">${esc(race.d)}</span><span class="s">${race.L.slice(0, 2).map(id => `${esc(TB[id].name)} ${gPct(T[id].dv)}`).join(' vs. ')}</span></div>
     <div class="kpi"><span class="k">Model picks this season</span><span class="v num">${pk.w}-${pk.l}</span><span class="s">${pk.w + pk.l ? Math.round(pk.w / (pk.w + pk.l) * 100) + '% right' : 'No games yet'}${bt.acc ? ` · ${Math.round(bt.acc * 100)}% in ${bt.from}-${bt.to} tests` : ''}</span></div>`;
   renderPlayoffPicture();
+  renderRoot();
   ['AFC', 'NFC'].forEach(c => { const L = ids.filter(id => TB[id].div.startsWith(c)).sort((a, b) => T[b].po - T[a].po);
     $('#gm-odds-' + c).innerHTML = L.map((id, i) => `<button type="button" class="ob" data-team="${id}"><span class="rk">${i + 1}</span><span class="nm">${crest(id, 18)}<span>${esc(TB[id].name)}</span></span><span class="track"><i style="width:${T[id].po.toFixed(1)}%"></i></span><span class="val">${gPct(T[id].po)}</span></button>`).join(''); });
   const V = { name: id => TB[id].city + TB[id].name, elo: id => T[id].elo, now: id => (T[id].w + T[id].t / 2) / Math.max(1, T[id].w + T[id].l + T[id].t), pw: id => T[id].pw, dv: id => T[id].dv, po: id => T[id].po, by: id => T[id].by, cf: id => T[id].cf, sb: id => T[id].sb };
@@ -6948,12 +6989,61 @@ function renderGProj() {
     </ul>
     <p class="note">Scores update every morning. Standings, ratings and projections update every Tuesday after Monday Night Football. The model knows nothing about injuries, trades or weather, so treat it as a starting point, not a forecast you can bank on.</p>`;
 }
+/* ===== who to root for: data/projections.json "root" (data/build_projections.py), from the same simulated seasons as the odds.
+   rootHTML(id, full) draws it for one team: its playoff chance, its own game this week (chance with a win and with a loss), the
+   other games that move it most (root for the side that helps), and, in full, its chance by wins in its remaining games. Shown on
+   /projections/who-to-root-for (team picker, ?team=chi), on the team page overview (top 3) and in the home page's Your team card. ===== */
+const rootOf = id => { const R = GPROJ && GPROJ.root; return R && R.teams && R.teams[id] ? R : null; };
+const rootGame = (R, gid) => R.games.find(g => g[0] === gid);
+const gameHref = gid => '/game/' + gid.toLowerCase().replace(/_/g, '-');
+function rootBest(id) { const R = rootOf(id), x = R && R.teams[id]; return x && x.root[0] ? { R, x, r: x.root[0] } : null; }
+function rootHTML(id, full) {
+  const R = rootOf(id); if (!R) return '<p class="note">The guide did not load.</p>';
+  const x = R.teams[id], t = TB[id], nm = esc(t.name), wk = R.weeks.length > 1 ? `weeks ${R.weeks.join(' and ')}` : `week ${R.weeks[0]}`;
+  const own = x.own.map(([gid, w, l]) => { const g = rootGame(R, gid), home = g[1] === id, opp = home ? g[2] : g[1];
+    return `<li class="rf-own"><a href="${gameHref(gid)}">${crest(opp, 22)}<span><b>Their own game: ${home ? 'vs.' : 'at'} the ${esc(TB[opp].name)}</b><small>${gPct(w)} with a win · ${gPct(l)} with a loss</small></span><span class="rf-d">${w - l >= 0.05 ? '+' + (w - l).toFixed(1) : '0'}</span></a></li>`; });
+  const n = full ? 5 : 3;
+  const root = x.root.slice(0, n).map(([gid, fav, yes, no]) => { const g = rootGame(R, gid), other = fav === g[1] ? g[2] : g[1];
+    return `<li><a href="${gameHref(gid)}">${crest(fav, 22)}<span><b>The ${esc(TB[fav].name)} over the ${esc(TB[other].name)}</b><small>${gPct(yes)} if the ${esc(TB[fav].name)} win · ${gPct(no)} if not</small></span><span class="rf-d">+${(yes - no).toFixed(1)}</span></a></li>`; });
+  let lead;
+  if (x.po >= 99.95) lead = `The ${nm} made the playoffs in every simulated season, so no game this week changes much for them.`;
+  else if (x.po < 0.05) lead = `The ${nm} missed the playoffs in nearly every simulated season, so no game this week changes much for them.`;
+  else if (!root.length) lead = `No other game this week moves the ${nm}' chances by a point or more.`;
+  else lead = '';
+  const path = full && x.left ? `<div class="rf-path"><span class="rf-k">Playoff chance by wins in their last ${x.left} game${x.left > 1 ? 's' : ''}</span><div class="obars">${x.path.map(([w, ns, po]) => {
+    const rare = ns < GPROJ.sims / 100;
+    return `<div class="ob" role="group" aria-label="Win ${w} of ${x.left}: ${rare ? 'too rare to say' : gPct(po)}"><span class="rk">${w}</span><span class="nm"><span>Win ${w} of ${x.left}</span></span><span class="track"><i style="width:${rare ? 0 : po.toFixed(1)}%"></i></span><span class="val">${rare ? 'rare' : gPct(po)}</span></div>`; }).join('')}</div>
+    <p class="note">"Rare" means fewer than 1 in 100 simulated seasons ended that way, too few to give a chance.</p></div>` : '';
+  return `<div class="rf-head">${crest(id, 34)}<span><b>${esc(t.city)} ${nm}</b><small>${x.left ? `${wk} · ${x.left} game${x.left > 1 ? 's' : ''} left` : 'Regular season over'}</small></span><span class="rf-po num">${gPct(x.po)}<small class="note" style="display:block;font:500 .72rem/1.3 var(--body);text-align:right">playoff chance</small></span></div>
+    ${own.length ? `<ul class="rf-list">${own.join('')}</ul>` : x.left ? `<p class="note">Bye in ${wk}.</p>` : ''}
+    ${lead ? `<p class="note">${lead}</p>` : ''}
+    ${root.length ? `<span class="rf-k">Root for</span><ul class="rf-list">${root.join('')}</ul>` : ''}
+    ${path}`;
+}
+function rootTeam() {
+  const q = (new URLSearchParams(location.search).get('team') || '').toUpperCase(), ids = TEAMS.map(t => t.id);
+  if (gm.root && TB[gm.root]) return gm.root;
+  if (TB[q]) return q;
+  if (favTeam && TB[favTeam]) return favTeam;
+  const T = GPROJ ? GPROJ.teams : {};
+  return [...ids].sort((a, b) => Math.abs((T[a] || {}).po - 50) - Math.abs((T[b] || {}).po - 50))[0];   // the closest race
+}
+function renderRoot() {
+  const sel = $('#gm-root-team'), box = $('#gm-root'); if (!sel || !box) return;
+  if (!rootOf(TEAMS[0].id)) { box.innerHTML = '<p class="empty">The guide did not load.</p>'; return; }
+  const id = rootTeam();
+  sel.innerHTML = [...TEAMS].sort((a, b) => (a.city + a.name).localeCompare(b.city + b.name)).map(t => `<option value="${t.id}"${t.id === id ? ' selected' : ''}>${esc(t.city)} ${esc(t.name)}</option>`).join('');
+  box.innerHTML = rootHTML(id, true);
+  const R = GPROJ.root;
+  $('#gm-root-eb').textContent = `${R.weeks.length > 1 ? 'Weeks ' + R.weeks.join(' and ') : 'Week ' + R.weeks[0]} · ${GPROJ.sims.toLocaleString()} simulated seasons · updated ${gShort(GPROJ.asOf)}`;
+}
 function wireGames() {
   gm.wired = true;
   $('#gm-tab').onclick = e => { const b = e.target.closest('[data-gt]'); if (b) go({ scores: 'scores', standings: 'standings', proj: 'projections' }[b.dataset.gt]); };
   $('#gm-days').addEventListener('click', pkClick); $('#gm-pk').addEventListener('click', pkClick);
   $('#gm-weeks').onclick = e => { const b = e.target.closest('[data-gw]'); if (b) { gm.week = +b.dataset.gw; renderScores(); } };
   $('#gm-conf').onclick = e => { const b = e.target.closest('[data-gc]'); if (b) { gm.conf = b.dataset.gc; store.set('gmConf', gm.conf); renderStandings(); } };
+  $('#gm-root-team').onchange = e => { gm.root = e.target.value; renderRoot(); psTrack('rooting_view', { team: gm.root, from_page: location.pathname }); };
   $('#gm-pp-mode').onclick = e => { const b = e.target.closest('[data-pp]'); if (b) { gm.pp = b.dataset.pp; renderPlayoffPicture(); } };
   $('#gm-pt').addEventListener('click', e => { const b = e.target.closest('[data-gps]'); if (!b) return; e.stopPropagation(); const k = b.dataset.gps; if (gm.ps === k) gm.pd *= -1; else { gm.ps = k; gm.pd = k === 'name' ? 1 : -1; } renderGProj(); });
   $('#gm-st-box').outerHTML = tfBox('gm-st', 'Filter teams by name, city or division');

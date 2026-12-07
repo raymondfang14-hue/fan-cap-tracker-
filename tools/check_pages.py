@@ -10,7 +10,7 @@ import argparse, asyncio, functools, http.server, json, os, re, sys, threading
 VIEWS = ['/', '/news', '/team-ratings', '/team-tiers', '/usage-risers', '/usage-risers/all-players', '/team/kc', '/contracts', '/power-rankings', '/awards', '/big-board', '/scores', '/standings',
          '/projections', '/roster-builder', '/#offseason', '/trade-checker', '/trade-deadline', '/compare', '/cap-101', '/player-ratings', '/player-ratings/roles', '/player-ratings/pay-vs-play', '/player-ratings/rankings', '/player-ratings/traits', '/stats', '/player/patrick-mahomes-kc',
          # one sub-page from each section tab, and team sub-pages
-         '/team-ratings/roster-ratings', '/team-tiers/offense-vs-defense', '/power-rankings/results-vs-roster', '/standings/playoff-seeds', '/projections/playoff-odds',
+         '/team-ratings/roster-ratings', '/team-tiers/offense-vs-defense', '/power-rankings/results-vs-roster', '/standings/playoff-seeds', '/projections/playoff-odds', '/projections/who-to-root-for',
          '/contracts/all-players', '/best-worst-contracts/all', '/rookie-contracts/all', '/cap-lab/spending-heatmap', '/free-agency/all', '/free-agency/franchise-tags',
          '/big-board/full', '/mock-draft/pick-owners', '/rookie-pay/savings', '/awards/how-it-works', '/team/kc/depth-chart', '/team/kc/roster',
          '/links/instagram']

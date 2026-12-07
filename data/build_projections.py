@@ -146,19 +146,42 @@ for g in final_cur:
 # ---------- simulate ----------
 left = [g for g in cur if g['home_score'] in ('', 'NA')]
 acc = {t: defaultdict(float) for t in TEAMS}
+# Root-for guide: the games of the coming week (the first week with games left, plus the next one when fewer than 8 are left,
+# as on a Monday with only the night game to play). For each of them, each team's playoff chance in the simulated seasons
+# where the home team won and where it lost; for each team, its playoff chance by how many of its remaining games it wins.
+# Counted from the same simulations, with no extra random draws, so the season odds do not change.
+_wk = min([int(g['week']) for g in left] or [0])
+_wks = {_wk, _wk + 1} if sum(1 for g in left if int(g['week']) == _wk) < 8 else {_wk}
+guide = [g for g in left if int(g['week']) in _wks]
+g_hw = defaultdict(int)                                    # game -> sims the home team won
+g_po = defaultdict(lambda: defaultdict(int))               # game -> team -> playoff sims when the home team won
+n_left = {t: sum(1 for g in left if t in (g['home_team'], g['away_team'])) for t in TEAMS}
+w_n = {t: defaultdict(int) for t in TEAMS}                 # team -> wins in the remaining games -> sims
+w_po = {t: defaultdict(int) for t in TEAMS}                # ... of which made the playoffs
 random.seed(SEASON * 7 + len(final_cur))
 for _ in range(SIMS):
     E = dict(elo)
     R = {t: dict(R0[t], res=[], beat=list(R0[t]['beat'])) for t in TEAMS}
     H2H = defaultdict(lambda: [0, 0, 0], {k: list(v) for k, v in H0.items()})
+    won = {}
     for g in left:
         h, a = g['home_team'], g['away_team']
         p = winp(E[h] + (0 if g['location'] == 'Neutral' else HFA) - E[a])
         hw = random.random() < p
+        won[g['game_id']] = hw
         tally(R, H2H, h, a, 1 if hw else 0, 0 if hw else 1)
         dl = K * ((1 if hw else 0) - p); E[h] += dl; E[a] -= dl
     coin = {t: random.random() for t in TEAMS}
     S = seeds(R, H2H, lambda t: coin[t])
+    inpo = {t for sd in S.values() for t in sd}
+    for g in guide:
+        k = g['game_id']
+        if won[k]:
+            g_hw[k] += 1
+            for t in inpo: g_po[k][t] += 1
+    for t in TEAMS:
+        kw = R[t]['w'] - R0[t]['w']; w_n[t][kw] += 1
+        if t in inpo: w_po[t][kw] += 1
     for t in TEAMS: acc[t]['w'] += R[t]['w']; acc[t]['l'] += R[t]['l']; acc[t]['t'] += R[t]['t']
     champs = {}
     for c, sd in S.items():
@@ -191,6 +214,40 @@ for t in TEAMS:
                 'strk': st, 'l5': ''.join(r['res'][-5:]), 'seed': now,
                 'pw': round(x['w'] / SIMS, 1), 'pl': round(x['l'] / SIMS, 1), 'pt': round(x['t'] / SIMS, 1),
                 'po': f('po'), 'dv': f('dv'), 'by': f('s1'), 'cf': f('cf'), 'sb': f('sb'), 'sd': [f('s%d' % i) for i in range(1, 8)]}
+def root_guide():
+    """root: the coming week's games and, per team, the games to root for. Chances are shares of the simulated seasons, in %.
+       games: [game_id, home, away, home team's win chance, swing in playoff chances summed over the teams it moves by a point or more]; teams[t]: po (playoff %), own [game_id, po if it wins, po if it
+       loses] for each of its guide games, root [[game_id, team to root for, po if that team wins, po if it loses], ...] (the
+       biggest swings first, at most 5, at least 1 point and 200 seasons each way), path [[wins, seasons, po %], ...] by
+       wins in its remaining games (n_left of them)."""
+    pc = lambda a, b: round(100 * a / b, 1) if b else None
+    imp = defaultdict(float)
+    for g in guide:   # how much each game matters: the playoff-chance swing it causes, summed over every team (points)
+        k, nh = g['game_id'], g_hw[g['game_id']]
+        if 0 < nh < SIMS:
+            sw = (abs(100 * g_po[k][t] / nh - 100 * (acc[t]['po'] - g_po[k][t]) / (SIMS - nh)) for t in TEAMS)
+            imp[k] = sum(x for x in sw if x >= 1)   # swings under a point are mostly simulation noise
+    out = {'games': [[g['game_id'], g['home_team'], g['away_team'], games[g['game_id']][0], round(imp[g['game_id']], 1)] for g in guide],
+           'weeks': sorted({int(g['week']) for g in guide}), 'teams': {}}
+    for t in TEAMS:
+        po_all = acc[t]['po']
+        own, root = [], []
+        for g in guide:
+            k, h, a = g['game_id'], g['home_team'], g['away_team']
+            nh, na = g_hw[k], SIMS - g_hw[k]
+            ph, pa = g_po[k][t], po_all - g_po[k][t]
+            if t in (h, a):
+                own.append([k] + ([pc(ph, nh), pc(pa, na)] if t == h else [pc(pa, na), pc(ph, nh)]))
+                continue
+            if nh < 200 or na < 200: continue
+            ih, ia = pc(ph, nh), pc(pa, na)
+            if abs(ih - ia) < 1: continue
+            root.append([k, h, ih, ia] if ih > ia else [k, a, ia, ih])
+        root.sort(key=lambda r: -(r[2] - r[3]))
+        path = [[w, w_n[t][w], pc(w_po[t][w], w_n[t][w])] for w in range(n_left[t] + 1) if w_n[t][w]]
+        out['teams'][t] = {'po': round(100 * po_all / SIMS, 1), 'left': n_left[t], 'own': own, 'root': root[:5], 'path': path}
+    return out
+
 weeks = {int(g['week']) for g in cur}
 thru = max([w for w in weeks if all(x['home_score'] not in ('', 'NA') for x in cur if int(x['week']) == w)] or [0])   # last week with every game final
 out = {'asOf': datetime.date.today().isoformat(), 'season': SEASON, 'thru': thru, 'games_final': len(final_cur), 'sims': SIMS,
@@ -198,7 +255,7 @@ out = {'asOf': datetime.date.today().isoformat(), 'season': SEASON, 'thru': thru
        'model': {'k': K, 'hfa': HFA, 'regress': REG, 'ptsPerElo': PTS_PER_ELO,
                  'backtest': {'from': BT_FROM, 'to': SEASON - 1, 'games': bt_n, 'acc': round(bt_c / bt_n, 3) if bt_n else None, 'brier': round(bt_b / bt_n, 4) if bt_n else None},
                  'picks': {'w': pk_w, 'l': pk_l}},
-       'seedsNow': SEED_NOW, 'teams': teams, 'games': games}
+       'seedsNow': SEED_NOW, 'teams': teams, 'games': games, 'root': root_guide()}
 json.dump(out, open(os.path.join(HERE, 'projections.json'), 'w'), separators=(',', ':'))
 top = sorted(TEAMS, key=lambda t: -teams[t]['sb'])[:3]
 print('projections: thru week', thru, '| picks', pk_w, '-', pk_l, '| backtest', out['model']['backtest'], '| SB favorites', [(t, teams[t]['sb']) for t in top])
