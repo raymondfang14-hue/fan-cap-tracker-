@@ -30,9 +30,9 @@ import json, re, sys, pathlib
 
 HERE = pathlib.Path(__file__).parent
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / 'draft.json'
-ASOF = '2026-12-01'
-STATS_THRU = '2026-11-28'
-BOARD_DATES = {'w': '2026-11-25', 'b': '2026-12-01'}
+ASOF = '2026-12-08'
+STATS_THRU = '2026-12-05'
+BOARD_DATES = {'w': '2026-12-01', 'b': '2026-12-01'}
 
 # key: (name, group, school code, class, height, weight, walter rank, buzz rank, buzz avg, cfbstats team id, cfbstats player id)
 P = [
@@ -53,22 +53,22 @@ P = [
  ('kjones', 'Kelley Jones', 'CB', 'MSST', 'SR', '6-4', 205, 15, 25, 33.2, 430, 2000009),
  ('tjohnson', 'Tae Johnson', 'S', 'ND', 'JR', '6-2', 200, 16, 30, 30.6, 513, 50310479),
  ('chambliss', 'Trinidad Chambliss', 'QB', 'MISS', 'SR', '6-0', 210, 17, 29, 22.1, 433, 1136057),
- ('manning', 'Arch Manning', 'QB', 'TEX', 'SR', '6-4', 222, 18, 8, 16.9, 703, 2001506),
- ('oyebadejo', 'Emmanuel Oyebadejo', 'DT', 'UF', 'SR', '6-6', 299, 19, None, None, 235, 1246555),
- ('pierre', 'Yhonzae Pierre', 'EDGE', 'BAMA', 'SR', '6-4', 251, 20, 21, 23.5, 8, 2000235),
- ('ccoleman', 'Cam Coleman', 'WR', 'TEX', 'JR', '6-3', 204, 21, 7, 13.1, 703, 50310429),
- ('rcw', 'Ryan Coleman-Williams', 'WR', 'BAMA', 'JR', '6-0', 184, 22, 50, 40.8, 8, 50312040),
+ ('manning', 'Arch Manning', 'QB', 'TEX', 'SR', '6-4', 222, 20, 8, 16.9, 703, 2001506),
+ ('oyebadejo', 'Emmanuel Oyebadejo', 'DT', 'UF', 'SR', '6-6', 299, 18, None, None, 235, 1246555),
+ ('pierre', 'Yhonzae Pierre', 'EDGE', 'BAMA', 'SR', '6-4', 251, 19, 21, 23.5, 8, 2000235),
+ ('ccoleman', 'Cam Coleman', 'WR', 'TEX', 'JR', '6-3', 204, 43, 7, 13.1, 703, 50310429),
+ ('rcw', 'Ryan Coleman-Williams', 'WR', 'BAMA', 'JR', '6-0', 184, 30, 50, 40.8, 8, 50312040),
  ('bolden', 'KJ Bolden', 'S', 'UGA', 'JR', '6-0', 195, 23, 13, 24.4, 257, 50311183),
  ('hampton', 'Ashton Hampton', 'CB', 'CLEM', 'JR', '6-2', 205, 24, 26, 22.0, 147, 50312065),
  ('berry', 'Zeke Berry', 'CB', 'MICH', 'SR', '5-11', 188, 25, None, None, 418, 1180019),
- ('zwilliams', 'Zereoue Williams', 'OT', 'UTAH', 'SR', '6-8', 305, 26, None, None, 732, None),
+ ('zwilliams', 'Zereoue Williams', 'OT', 'UTAH', 'SR', '6-8', 305, 33, None, None, 732, None),
  ('dmoore', 'Dante Moore', 'QB', 'ORE', 'SR', '6-3', 220, 27, 19, 17.4, 529, 2000295),
- ('marsh', 'Nick Marsh', 'WR', 'IND', 'JR', '6-3', 210, 28, 37, 31.8, 306, 50312177),
- ('gjohnson', 'Greg Johnson', 'IOL', 'MINN', 'SR', '6-6', 325, 29, 43, 26.5, 428, None),
- ('rharris', 'Reed Harris', 'WR', 'ASU', 'SR', '6-5', 220, 30, None, None, 28, 2000413),
- ('heldt', 'Will Heldt', 'EDGE', 'CLEM', 'SR', '6-6', 260, 31, 44, 38.4, 147, 2000036),
- ('mestemaker', 'Drew Mestemaker', 'QB', 'OKST', 'SO', '6-3', 215, 32, 5, 13.2, 521, 50259623),
- ('benefield', 'Ty Benefield', 'S', 'LSU', 'SR', '6-3', 216, 33, None, None, 365, 2000753),
+ ('marsh', 'Nick Marsh', 'WR', 'IND', 'JR', '6-3', 210, 31, 37, 31.8, 306, 50312177),
+ ('gjohnson', 'Greg Johnson', 'IOL', 'MINN', 'SR', '6-6', 325, 26, 43, 26.5, 428, None),
+ ('rharris', 'Reed Harris', 'WR', 'ASU', 'SR', '6-5', 220, 21, None, None, 28, 2000413),
+ ('heldt', 'Will Heldt', 'EDGE', 'CLEM', 'SR', '6-6', 260, 32, 44, 38.4, 147, 2000036),
+ ('mestemaker', 'Drew Mestemaker', 'QB', 'OKST', 'SO', '6-3', 215, 28, 5, 13.2, 521, 50259623),
+ ('benefield', 'Ty Benefield', 'S', 'LSU', 'SR', '6-3', 216, 22, None, None, 365, 2000753),
  ('jharris', 'Jackson Harris', 'WR', 'LSU', 'JR', '6-2', 205, 34, None, None, 365, 2000690),
  ('jamjohnson', 'Jamari Johnson', 'TE', 'ORE', 'SR', '6-5', 255, 35, 36, 27.3, 529, 2002973),
  ('viliamu', 'Kyngstonn Viliamu-Asa', 'LB', 'ND', 'JR', '6-3', 234, 36, 16, 35.5, 513, 50311235),
@@ -78,7 +78,7 @@ P = [
  ('moten', 'Ahmad Moten Sr.', 'DT', 'MIA', 'SR', '6-3', 300, 40, None, None, 415, 1179981),
  ('lacy', 'Kewan Lacy', 'RB', 'MISS', 'JR', '5-11', 205, 41, 49, 33.5, 433, 50312188),
  ('mcdonald', 'Jelani McDonald', 'S', 'TEX', 'SR', '6-2', 201, 42, None, None, 703, 2002969),
- ('dwilson', 'Damon Wilson II', 'EDGE', 'MIA', 'SR', '6-4', 250, 43, 45, 60.8, 415, 2002195),
+ ('dwilson', 'Damon Wilson II', 'EDGE', 'MIA', 'SR', '6-4', 250, 55, 45, 60.8, 415, 2002195),
  ('swain', 'Vicari Swain', 'CB', 'SC', 'SR', '6-0', 193, 44, None, None, 648, 2001556),
  ('csmith', 'Carter Smith', 'OT', 'IND', 'SR', '6-5', 310, 45, 22, 57.8, 306, None),
  ('talich', 'Luke Talich', 'S', 'ND', 'SR', '6-4', 222, 46, None, None, 513, 1205332),
@@ -90,7 +90,7 @@ P = [
  ('thompkins', 'Devan Thompkins', 'DT', 'BAMA', 'SR', '6-5', 300, 52, None, None, 8, 1180295),
  ('fjohnson', 'Fred Johnson', 'LB', 'SC', 'JR', '6-3', 241, 53, None, None, 648, 50310492),
  ('dstone', 'David Stone', 'DT', 'OU', 'JR', '6-3', 315, 54, 23, 27.7, 522, 50312233),
- ('daley', 'John Henry Daley', 'EDGE', 'MICH', 'SR', '6-5', 252, 55, 46, 66.9, 418, 1207835),
+ ('daley', 'John Henry Daley', 'EDGE', 'MICH', 'SR', '6-5', 252, 68, 46, 66.9, 418, 1207835),
  ('jefferson', 'Jett Jefferson', 'CB', 'MSST', 'JR', '6-1', 200, 56, None, None, 430, 1239770),
  ('rojas', 'Tony Rojas', 'LB', 'PSU', 'JR', '6-2', 236, 57, None, None, 539, 2001180),
  ('hubbard', 'Bray Hubbard', 'S', 'BAMA', 'SR', '6-2', 215, 58, None, None, 8, 2000357),
@@ -104,9 +104,9 @@ P = [
  ('sayin', 'Julian Sayin', 'QB', 'OSU', 'JR', '6-1', 214, None, 34, 28.8, 518, 50310418),
  ('hardy', 'Ahmad Hardy', 'RB', 'MIZ', 'JR', '5-10', 210, None, 35, 44.6, 434, None),
  ('uiagalelei', 'Matayo Uiagalelei', 'EDGE', 'ORE', 'SR', '6-5', 265, 63, 38, 45.0, 529, 2002224),
- ('siereveld', 'Austin Siereveld', 'OT', 'OSU', 'SR', '6-5', 327, 77, 39, 52.8, 518, None),
+ ('siereveld', 'Austin Siereveld', 'OT', 'OSU', 'SR', '6-5', 327, 91, 39, 52.8, 518, None),
  ('pieper', 'Kade Pieper', 'IOL', 'IOWA', 'SR', '6-3', 298, 74, 40, 30.2, 312, None),
- ('holmes', 'A.J. Holmes Jr.', 'DT', 'TTU', 'SR', '6-3', 300, None, 41, 49.1, 700, 1177461),
+ ('holmes', 'A.J. Holmes Jr.', 'DT', 'TTU', 'SR', '6-3', 300, 29, 41, 49.1, 700, 1177461),
  ('asimmons', 'Austin Simmons', 'QB', 'MIZ', 'SR', '6-4', 220, None, 42, 40.8, 434, 1211842),
  ('zbrown', 'Zabien Brown', 'CB', 'BAMA', 'JR', '6-2', 196, 76, 47, 47.6, 8, 50310416),
  ('lubin', 'Clev Lubin', 'EDGE', 'LOU', 'SR', '6-3', 260, None, 48, 53.5, 367, 1178133),
