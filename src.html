@@ -2490,7 +2490,7 @@ function enhanceTables() {
     const tr = document.createElement('tr'); tr.className = 'cf-row';
     Array.from(hr.cells).forEach(c => { const h = c.textContent.trim(), td = document.createElement('td');
       td.dataset.h = h; td.className = 'cf' + (c.classList.contains('r') ? ' r' : '');
-      if (h) { const i = document.createElement('input'); i.type = 'text'; i.className = 'cfi'; i.placeholder = 'Filter'; i.setAttribute('aria-label', 'Filter ' + h); i.title = 'Text, or numbers like >80, <=5, 10-20. Start with ! to exclude.'; i.autocomplete = 'off'; i.value = saved[h] || ''; i.dataset.cf = h; td.appendChild(i); }
+      if (h) { const i = document.createElement('input'); i.type = 'text'; i.className = 'cfi'; i.placeholder = 'Filter'; i.setAttribute('aria-label', 'Filter ' + (h === '#' ? 'rank' : h)); i.title = 'Text, or numbers like >80, <=5, 10-20. Start with ! to exclude.'; i.autocomplete = 'off'; i.value = saved[h] || ''; i.dataset.cf = h; td.appendChild(i); }
       tr.appendChild(td); });
     th.appendChild(tr);
     if (Object.values(saved).some(v => v)) applyTF(table);
@@ -4529,10 +4529,10 @@ function renderTeam(id) {
   $('#fav-btn').onclick = () => { favTeam = favTeam === id ? null : id; store.set('fav', favTeam); renderTeam(id); renderLeaderboard(); renderTeamGrid(); renderMine(); };
   $$('#roster-t th[data-k] button').forEach(b => b.onclick = () => { const k = b.parentElement.dataset.k; if (r.sort === k) r.dir *= -1; else { r.sort = k; r.dir = ['name', 'pos', 'role'].includes(k) ? 1 : -1; } renderTeam(id); });
   wireTeamField(t);
-  loadGames().then(() => { const b = $('#tp-root'), x = rootOf(id); if (!b || !x || $('#team-body').dataset.team !== id) return;
+  loadGames().then(() => { const b = $('#tp-root'), x = rootOf(id); if (!b || !x || $('#team-body').dataset.shown !== id) return;
     b.querySelector('#tp-root-body').innerHTML = rootHTML(id, false) + `<a class="rf-more" href="${pathOf('proj-root')}?team=${id.toLowerCase()}">See every game and the ${esc(t.name)}' path to the playoffs</a>`;
     b.hidden = !!teamSub; }).catch(() => {});
-  $('#team-body').dataset.team = id;
+  $('#team-body').dataset.shown = id;
   const tabs = TEAMSUBS.filter(([k]) => (k !== 'news' || team_moves.length) && (k !== 'playing-well' || SD));
   const cur = tabs.some(x => x[0] === teamSub) ? teamSub : '';
   $$('#team-body [data-sp]').forEach(x => (x.hidden = !x.dataset.sp.split(' ').includes(cur || 'overview')));
