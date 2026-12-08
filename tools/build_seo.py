@@ -1217,6 +1217,26 @@ def usage_trend(p, weeks):
     return (f"Over his last three games {p.name} has had {round(late * 100)}% of his team's {word}, {how} {round(early * 100)}% in his games before that.")
 
 
+_WK_USAGE = []
+
+
+def weekly_usage_line(p):
+    """One line linking the newest static usage risers page (/weekly/usage-risers-week-<n>) when its lists name this player
+    (by gsis id). Player pages are most of what Google has indexed, so this is how it finds the weekly pages."""
+    if not _WK_USAGE:
+        snaps = weekly_snaps()['usage']
+        _WK_USAGE.append((max(snaps), snaps[max(snaps)]) if snaps else (None, {}))
+    w, d = _WK_USAGE[0]
+    if not w or not p.gid:
+        return ''
+    on = [f"{USAGE_KIND[key[0]][0].lower()} {'risers' if key.endswith('Up') else 'fallers'}"
+          for key in ('tUp', 'cUp', 'sUp', 'tDn', 'cDn', 'sDn') if any(r.get('gid') == p.gid for r in d.get(key) or [])]
+    if not on:
+        return ''
+    return (f'{esc(p.name)} is on the week {w} {esc(" and ".join(on))} list: '
+            f'<a href="{wk_path("usage", w)}">usage risers and fallers, week {w}</a>.')
+
+
 def gamelog_html(p):
     w = [x for x in (p.hist or {}).get('w') or [] if x[0] <= (HIST.get('thru') or 99)]
     cols = LOG_COLS.get(LOG_GROUP.get(p.pos))
@@ -1242,8 +1262,10 @@ def gamelog_html(p):
     th = ''.join(f'<th class="r">{esc(cols[j][0])}</th>' for j in keep)
     shares = any(cols[j][0].endswith('share') for j in keep)
     trend = usage_trend(p, [x[0] for x in w])
+    wk_line = weekly_usage_line(p)
     return (f'<h2>{esc(p.name)} game log, {SEASON_YEAR}</h2><div class="card scroll"><table><thead><tr><th>Week</th><th>Opponent</th><th>Result</th>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
-            + (f'<p>{esc(trend)} <a href="/usage-risers">This week\'s usage risers</a></p>' if trend else '')
+            + (f'<p>{esc(trend)} {wk_line}</p>' if trend and wk_line else f'<p>{esc(trend)} <a href="/usage-risers">This week\'s usage risers</a></p>' if trend
+               else f'<p>{wk_line}</p>' if wk_line else '')
             + (f'<p>{esc(p.name)} has no {"catches or carries" if LOG_GROUP.get(p.pos) in ("catch", "run") else "box-score stats at his position"} '
                f'this season: his games were on special teams or a few snaps.' + (' The table shows his tackles.' if keep else '') + '</p>' if quiet else '')
             + f'<p class="note">Every game he has a box score for, through week {HIST.get("thru")}. Source: nflverse.'
@@ -2591,6 +2613,7 @@ APP_URLS = [('/scores', '0.9', 'daily'), ('/standings', '0.9', 'weekly'), ('/pro
             ('/rookie-contracts', '0.6', 'weekly'), ('/rookie-pay', '0.5', 'monthly'), ('/draft-guide', '0.4', 'monthly'), ('/cap-lab', '0.5', 'weekly'),
             ('/roster-builder', '0.6', 'weekly'), ('/trade-checker', '0.5', 'weekly'), ('/trade-deadline', '0.8', 'daily'), ('/compare', '0.5', 'weekly'), ('/cap-101', '0.6', 'monthly'),
             ('/about', '0.3', 'monthly'), ('/links', '0.3', 'weekly')]
+APP_ROOTS = {u for u, _, _ in APP_URLS}   # section roots: always in the sitemap (but /trade-checker only in trade season)
 # One page per panel inside a section tab (SUBS in src.html)
 APP_URLS += [(u, '0.5', 'weekly') for u in [
     '/team-ratings/best',
@@ -2942,7 +2965,11 @@ def build_sitemap():
     date = lambda path: LM[path][1] if path in LM else ASOF
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
              f'  <url><loc>{SITE}/</loc><lastmod>{ASOF}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>']
-    for path, pri, freq in sorted(URLS + APP_URLS, key=lambda u: (-float(u[1]), u[0])):
+    # App pages: Google reads only a little of the site (Dec 8 audit: 411 of 1,500 sitemap pages unknown to it, every page
+    # built since Nov 16 among them), so the sitemap lists section roots and only the tabs that carry crawler text
+    # (data/app_summaries.json). The other tabs still load; they are just not asked for.
+    app = [u for u in APP_URLS if (u[0] in APP_ROOTS or u[0] in APP_SUMMARY_PATHS) and (TRADE_TOOLS or u[0] != '/trade-checker')]
+    for path, pri, freq in sorted(URLS + app, key=lambda u: (-float(u[1]), u[0])):
         lines.append(f'  <url><loc>{SITE}{esc(path)}</loc><lastmod>{date(path)}</lastmod><changefreq>{freq}</changefreq><priority>{pri}</priority></url>')
     for path in ('/privacy', '/terms'):
         lines.append(f'  <url><loc>{SITE}{path}</loc><lastmod>{date(path)}</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>')
@@ -3190,6 +3217,9 @@ def deadline_awards_rookie_summaries():
     return out
 
 
+APP_SUMMARY_PATHS = set()   # filled by build_app_summaries(); build_sitemap() lists the app tabs that have one
+
+
 def build_app_summaries():
     rated = []
     for p in PLAYERS:
@@ -3260,6 +3290,7 @@ def build_app_summaries():
             f'with no betting lines. Updated {esc(md(PROJ["asOf"]))}.</p><h2>Teams in the race</h2><ul>{li}</ul>'
             '<p><a href="/projections/who-to-root-for">Open the guide</a> to pick a team and see its own game and its path by wins.</p>')
     (ROOT / 'data' / 'app_summaries.json').write_text(json.dumps(out, separators=(',', ':'), sort_keys=True), encoding='utf-8')
+    APP_SUMMARY_PATHS.update(out)
 
 
 def main():
@@ -3275,10 +3306,10 @@ def main():
     build_hubs()
     build_learn()
     build_weekly()
+    build_app_summaries()   # before the sitemap: it lists only the app tabs that carry crawler text
     build_sitemap()
     build_nav()
     build_og_data()
-    build_app_summaries()
     (ROOT / 'data' / 'pageslugs.json').write_text(json.dumps(PAGEMAP, separators=(',', ':'), sort_keys=True), encoding='utf-8')
     print(f'social cards {sum(len(c) for c in OG.values())}', end=' | ')
     print(f'players {len(PAGES)} of {len(PLAYERS)} | teams {len(TEAMS)} x3 | draft {len(PROS)} | sitemap urls {len(URLS) + 3}')
