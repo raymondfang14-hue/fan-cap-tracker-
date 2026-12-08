@@ -1,6 +1,354 @@
 {
- "asOf": "2026-12-07",
+ "asOf": "2026-12-08",
  "moves": [
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Coaching",
+   "teams": [
+    "LAC"
+   ],
+   "players": [
+    "Mike McDaniel",
+    "Shane Day"
+   ],
+   "head": "Chargers fire offensive coordinator Mike McDaniel after 12 games",
+   "plain": "The team announced the move Monday, a day after reports said McDaniel was likely out after the season. Los Angeles is out of the playoff race and ranked 31st in scoring through Week 13. ESPN's Jeremy Fowler reports pass-game coordinator and quarterbacks coach Shane Day is expected to take over as interim coordinator for the last five games.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/chargers-fire-oc-mike-mcdaniel",
+   "gids": [
+    "",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Signing",
+   "teams": [
+    "JAX"
+   ],
+   "players": [
+    "J.K. Dobbins"
+   ],
+   "head": "Jaguars sign RB J.K. Dobbins to a one-year deal",
+   "plain": "Dobbins was let go by Denver on Dec. 2 after a one-game team suspension and cleared waivers, so he could pick his next team. Jacksonville's lead back Bhayshul Tuten has missed two games with an ankle injury, so Dobbins adds depth behind him; he has 324 yards and three touchdowns on 99 carries this season. Money terms were not reported, so his contract shows as being verified.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-7",
+   "gids": [
+    "00-0036158"
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Game",
+   "teams": [
+    "SEA",
+    "DAL"
+   ],
+   "players": [
+    "Zach Charbonnet",
+    "Dak Prescott",
+    "AJ Barner"
+   ],
+   "head": "Seahawks run over the Cowboys 36-10 on Monday night",
+   "plain": "Zach Charbonnet ran 23 times for 111 yards and two touchdowns, and tight end AJ Barner added two short rushing scores as Seattle built a 20-point halftime lead. Dak Prescott threw two interceptions early in the second half. Seattle moves to 6-5 in the playoff race, while Dallas falls to 5-8 heading into its bye.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/cowboys-seahawks-on-monday-night-football-what-we-learned-from-seattle-s-36-10-win-over-dallas",
+   "gids": [
+    "00-0039165",
+    "00-0033077",
+    "00-0039793"
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Coaching",
+   "teams": [
+    "DAL"
+   ],
+   "players": [
+    "Brian Schottenheimer",
+    "Jerry Jones"
+   ],
+   "head": "Jerry Jones says he will not fire Cowboys coach Brian Schottenheimer during the bye",
+   "plain": "Asked after the 36-10 loss in Seattle whether he would make a change during the Week 14 bye, Jones said \"No\" and added that he did not owe an explanation. He called the loss \"terrible.\" Schottenheimer will coach the last four games.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/cowboys-owner-jerry-jones-says-he-won-t-make-coaching-change-after-loss-to-seahawks",
+   "gids": [
+    "",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Injury",
+   "teams": [
+    "LAR"
+   ],
+   "players": [
+    "Ethan Evans",
+    "Davante Adams"
+   ],
+   "head": "Rams put P Ethan Evans on injured reserve, and WR Davante Adams will miss Week 14",
+   "plain": "Evans partially dislocated his kneecap in Week 13, per the Los Angeles Times; the only other punter in the building is practice-squad player Jack Bouwmeester. Adams, out since rupturing his hamstring in Week 6, will not have his return window opened this week, so he misses a seventh straight game, against San Francisco.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/rams-to-place-p-ethan-evans-on-ir-wr-davante-adams-to-miss-week-14",
+   "gids": [
+    "00-0039059",
+    "00-0031381"
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Injury",
+   "teams": [
+    "DAL",
+    "JAX"
+   ],
+   "players": [
+    "T.J. Bass",
+    "L.T. Overton",
+    "Malachi Lawrence",
+    "Matt Dickerson"
+   ],
+   "head": "Cowboys put G T.J. Bass and DT L.T. Overton on injured reserve; Jaguars put DT Matt Dickerson on IR",
+   "plain": "Bass had already been expected to miss the rest of the regular season after knee surgery. Dallas filled one spot by activating OLB Malachi Lawrence from injured reserve. Jacksonville's move with Dickerson made room for RB J.K. Dobbins.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-7",
+   "gids": [
+    "00-0038731",
+    "00-0040880",
+    "00-0041537",
+    "00-0034657"
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Injury",
+   "teams": [
+    "SF"
+   ],
+   "players": [
+    "C.J. West"
+   ],
+   "head": "49ers DT C.J. West has an MCL sprain and will miss about three to four weeks",
+   "plain": "Kyle Shanahan said West will not need surgery. San Francisco is also without S Malik Mustapha, who will have surgery on a broken forearm.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-7",
+   "gids": [
+    "00-0040711"
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Injury",
+   "teams": [
+    "WAS"
+   ],
+   "players": [
+    "Jayden Daniels"
+   ],
+   "head": "Commanders QB Jayden Daniels' ankle MRI is clean, and he is expected to play against Houston",
+   "plain": "Dan Quinn said Daniels has a sprained ankle, but the MRI came back clean. He is expected to practice this week and start Sunday against the Texans, a big game for a 5-6-1 Washington team still chasing the NFC East.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/jayden-daniels-avoids-major-injury-on-track-for-week-14",
+   "gids": [
+    "00-0039910"
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Injury",
+   "teams": [
+    "MIA"
+   ],
+   "players": [
+    "Malik Willis",
+    "Kyle McCord"
+   ],
+   "head": "Dolphins open QB Malik Willis' return window, and he could start against the Bears",
+   "plain": "Willis has been on injured reserve since Nov. 10 with a core muscle injury, per Ian Rapoport. Kyle McCord started the four games since and Miami lost all four, falling to 1-11. The Miami Herald reports Willis has a chance to start Sunday against 10-2 Chicago.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/dolphins-to-designate-malik-willis-for-return-qb-could-start-in-week-14",
+   "gids": [
+    "00-0038128",
+    "00-0040014"
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Signing",
+   "teams": [
+    "NO",
+    "PHI"
+   ],
+   "players": [
+    "Christian Braswell"
+   ],
+   "head": "Saints sign CB Christian Braswell off the Eagles' practice squad",
+   "plain": "New Orleans added Braswell to its active roster. Contract terms were not reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-7-26",
+   "gids": [
+    "00-0038616"
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Release",
+   "teams": [
+    "NO"
+   ],
+   "players": [
+    "Easton Kilty"
+   ],
+   "head": "Saints waive T Easton Kilty",
+   "plain": "New Orleans let Kilty go on the same day it signed CB Christian Braswell to the active roster. Any other team can claim him off waivers.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-7-26",
+   "gids": [
+    "00-0040539"
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Release",
+   "teams": [
+    "TB"
+   ],
+   "players": [
+    "JJ Roberts"
+   ],
+   "head": "Buccaneers waive S JJ Roberts",
+   "plain": "Roberts had been promoted to the active roster on Dec. 2. Tampa Bay also activated CB Josh Hayes from injured reserve the same day.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-7-26",
+   "gids": [
+    "00-0040425"
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Coaching",
+   "teams": [
+    "NO"
+   ],
+   "players": [
+    "Mickey Loomis",
+    "Kellen Moore"
+   ],
+   "head": "Saints GM Mickey Loomis is more likely to get a new role than be fired, per The Athletic",
+   "plain": "Owner Gayle Benson is \"not happy\" with the season, Josina Anderson reports, and Loomis and coach Kellen Moore stay in place through 2026. The Athletic's Jonathan Jones says Loomis, GM since 2002, is likelier to be moved to another job in the team than let go. New Orleans is headed for a fifth straight losing season.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/mickey-loomis-likely-to-remain-with-saints-regardless-of-2027-title",
+   "gids": [
+    "",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "Game",
+   "teams": [
+    "PIT",
+    "HOU"
+   ],
+   "players": [
+    "Chris Boswell",
+    "Mason Rudolph",
+    "T.J. Watt"
+   ],
+   "head": "Chris Boswell's late field goal gives the Steelers a 13-10 win over the Texans on Sunday night",
+   "plain": "Boswell made a 32-yard kick for the win after Houston's Ka'imi Fairbairn missed from 56. Mason Rudolph threw for 286 yards and a touchdown to Pat Freiermuth. Pittsburgh is 8-4 and tied with Cincinnati atop the AFC North; Houston falls to 5-7.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-13-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0031136",
+    "00-0034771",
+    "00-0033886"
+   ]
+  },
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "Game",
+   "teams": [
+    "ARI",
+    "PHI"
+   ],
+   "players": [
+    "Kedon Slovis",
+    "Mack Wilson",
+    "Joe Milton III"
+   ],
+   "head": "Cardinals come back to beat the Eagles 39-38 in Kedon Slovis' first NFL start",
+   "plain": "Slovis went 17 of 23 for 309 yards and three touchdowns, and Arizona rallied after Philadelphia led by 15 in the third quarter. Mack Wilson intercepted Joe Milton III on each of the Eagles' last two drives. Philadelphia drops to 4-8, and Arizona gets its first home win of the season.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-13-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0039577",
+    "00-0035144",
+    "00-0039398"
+   ]
+  },
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "Game",
+   "teams": [
+    "TB",
+    "LAC"
+   ],
+   "players": [
+    "Baker Mayfield",
+    "Bucky Irving",
+    "Justin Herbert"
+   ],
+   "head": "Buccaneers beat the Chargers 20-12, and Los Angeles is eliminated at 1-11",
+   "plain": "Bucky Irving carried 30 times for 85 yards and caught a touchdown from Baker Mayfield, ending Tampa Bay's three-game skid at 4-8. Justin Herbert threw two interceptions. The Chargers are out of the playoff race, and the Bucs' Week 14 trip to Baltimore is close to a must-win.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-13-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0034855",
+    "00-0039361",
+    "00-0036355"
+   ]
+  },
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "League",
+   "teams": [
+    "NYG"
+   ],
+   "players": [
+    "Deonte Banks",
+    "J.J. McCarthy",
+    "Jaxson Dart"
+   ],
+   "head": "Giants open extension talks with CB Deonte Banks and are unlikely to pick up J.J. McCarthy's fifth-year option",
+   "plain": "The Giants have talked with Banks' camp about an extension; no deal or figures have been agreed. ESPN's Dan Graziano expects the Giants to pass on McCarthy's 2028 option and turn back to Jaxson Dart, out since a season-ending knee injury in Week 2, as the starter in 2027. McCarthy is 4-2 as a starter since arriving in a September trade.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/giants-still-view-jaxson-dart-as-long-term-qb1-latest-on-qb-j-j-mccarthy-cb-deonte-banks",
+   "gids": [
+    "00-0039000",
+    "00-0039923",
+    "00-0040691"
+   ]
+  },
   {
    "iso": "2026-12-06",
    "date": "Dec 6",
@@ -219,6 +567,48 @@
    "gids": [
     "00-0035710",
     "00-0033319"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "League",
+   "teams": [
+    "NYG"
+   ],
+   "players": [
+    "Cam Skattebo"
+   ],
+   "head": "NFL fines Giants RB Cam Skattebo $47,762 for using his helmet against the Colts",
+   "plain": "The fine, reported by NFL Network's Mike Garafolo, is for a play in Week 12. Skattebo is dealing with a calf injury but could play in Week 14 against Seattle.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-saturday-dec-5",
+   "gids": [
+    "00-0040715"
+   ]
+  },
+  {
+   "iso": "2026-12-05",
+   "date": "Dec 5",
+   "kind": "Signing",
+   "teams": [
+    "LAC",
+    "TEN",
+    "WAS"
+   ],
+   "players": [
+    "Theo Wease Jr.",
+    "Erick Hallett",
+    "Esa Pole"
+   ],
+   "head": "Chargers, Titans and Commanders promote WR Theo Wease Jr., S Erick Hallett and T Esa Pole to their active rosters",
+   "plain": "All three moved up from their teams' practice squads before Week 13. Contract terms were not reported.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-saturday-dec-5",
+   "gids": [
+    "00-0040311",
+    "00-0038620",
+    "00-0040092"
    ]
   },
   {
