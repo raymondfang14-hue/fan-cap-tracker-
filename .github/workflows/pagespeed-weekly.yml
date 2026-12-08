@@ -46,3 +46,8 @@ jobs:
         run: |
           gh label create pagespeed --color FBCA04 --description 'Weekly PageSpeed Insights report' 2>/dev/null || true
           gh issue create --title "PageSpeed: weekly report, week of $(date -u +%Y-%m-%d)" --label pagespeed --body-file "$RUNNER_TEMP/psi.md"
+          # Close the older reports, so only this week's stays open (readers use --state all, so the trend still works)
+          new=$(gh issue list --label pagespeed --state open --limit 1 --json number --jq '.[0].number')
+          for n in $(gh issue list --label pagespeed --state open --limit 50 --json number --jq '.[].number'); do
+            [ "$n" = "$new" ] || gh issue close "$n" --reason completed --comment "Superseded by #$new." || true
+          done

@@ -109,3 +109,8 @@ jobs:
           gh label create search-console --color 0E8A16 --description 'Weekly Search Console report' 2>/dev/null || true
           gh issue create --title "Search Console: weekly report, week of $(date -u +%Y-%m-%d)" \
             --label search-console --body-file "$RUNNER_TEMP/gsc.md"
+          # Close the older reports, so only this week's stays open (readers use --state all, so the trend still works)
+          new=$(gh issue list --label search-console --state open --limit 1 --json number --jq '.[0].number')
+          for n in $(gh issue list --label search-console --state open --limit 50 --json number --jq '.[].number'); do
+            [ "$n" = "$new" ] || gh issue close "$n" --reason completed --comment "Superseded by #$new." || true
+          done
