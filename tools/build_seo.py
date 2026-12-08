@@ -3200,7 +3200,8 @@ def deadline_awards_rookie_summaries():
                                   'newest first, with what each team got as the named report states it. Draft picks are listed '
                                   'only as reported. The page also shows what each deal does to both teams\' salary caps.</p><ol>'
                                   + ''.join(li) + '</ol><p><a href="/trade-deadline">Open the trade deadline tracker</a> for the '
-                                  'cap effect of each deal, or try a deal of your own in the <a href="/trade-checker">trade checker</a>.</p>')
+                                  'cap effect of each deal' + (', or try a deal of your own in the <a href="/trade-checker">trade checker</a>'
+                                  if TRADE_TOOLS else '') + '.</p>')
 
     rp = (f'<p>How NFL rookie contracts are paid. Under the collective bargaining agreement every drafted player signs a four-year '
           'deal, and each draft slot comes with a set total: the first pick gets the most, and the amount falls pick by pick through '
@@ -3312,7 +3313,7 @@ def main():
     build_og_data()
     (ROOT / 'data' / 'pageslugs.json').write_text(json.dumps(PAGEMAP, separators=(',', ':'), sort_keys=True), encoding='utf-8')
     print(f'social cards {sum(len(c) for c in OG.values())}', end=' | ')
-    print(f'players {len(PAGES)} of {len(PLAYERS)} | teams {len(TEAMS)} x3 | draft {len(PROS)} | sitemap urls {len(URLS) + 3}')
+    print(f'players {len(PAGES)} of {len(PLAYERS)} | teams {len(TEAMS)} x3 | draft {len(PROS)} | sitemap urls {(ROOT / 'sitemap.xml').read_text(encoding='utf-8').count('<url>')}')
 
 
 if __name__ == '__main__':
