@@ -98,7 +98,7 @@ jobs:
           fi
           [ -f "$RUNNER_TEMP/prev.md" ] || gh issue list --label search-console --state all --limit 1 --json body --jq '.[0].body // ""' > "$RUNNER_TEMP/prev.md" 2>/dev/null || true
           python3 -I tools/cf_report.py --prev "$RUNNER_TEMP/prev.md" --out "$RUNNER_TEMP/cf.md" || { echo "cf_report.py failed; posting without it." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
-          cat "$RUNNER_TEMP/cf.md" >> "$GITHUB_STEP_SUMMARY"
+          tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/cf.md"
           if [ -f "$RUNNER_TEMP/gsc.md" ]; then printf '\n' >> "$RUNNER_TEMP/gsc.md"; cat "$RUNNER_TEMP/cf.md" >> "$RUNNER_TEMP/gsc.md"; fi
 
       - name: Post it as an issue
