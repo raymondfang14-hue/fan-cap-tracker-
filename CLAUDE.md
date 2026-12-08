@@ -57,7 +57,7 @@ Simple, analytical NFL contracts and stats site for everyday fans. Live at plain
 
 - Weekly team tiers (`/team-tiers`, `data/tiers.json`, `data/build_tiers.py`, weekly): ranks and tiers use schedule-adjusted net EPA per play (`aNet`, ridge over opponents, `LAMBDA = 300`, chosen with `tools/backtest_tiers.py`); the raw `off` / `def` / `net` stay in the file and behind the page's Raw switch. Keep `rank`, `tier` and `move` on the adjusted numbers, quote them with `tier_keys()` in `build_seo.py`, and keep the page working with an older file that has no `adjusted` flag (saved weeks 10 and 11). Social posts: the `weekly-tiers-post` skill.
 
-- Analytics: GA4 events go through `psTrack()` in src.html (static pages: the `GA` snippet in build_seo.py). Every new feature gets an event, listed in README "Analytics events". Search Console is read weekly by `.github/workflows/search-console-weekly.yml` (`tools/gsc_report.py`).
+- Analytics: GA4 events go through `psTrack()` in src.html (static pages: the `GA` snippet in build_seo.py). Every new feature gets an event, listed in README "Analytics events". Search Console is read weekly by `.github/workflows/search-console-weekly.yml` (`tools/gsc_report.py`); the same issue ends with Cloudflare visitors and crawlers by user agent (`tools/cf_report.py`, read-only secret `CF_ANALYTICS_TOKEN`; run the workflow by hand with `cf_only` to see just that part in the run log).
 
 ## Checks
 - `python3 -I tools/check_pages.py` opens every view at phone and desktop size, light and dark, and fails on JS errors, failed data loads or sideways scroll. Run it before pushing page changes (`--shots DIR` saves screenshots).

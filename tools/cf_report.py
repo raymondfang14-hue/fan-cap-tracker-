@@ -99,7 +99,8 @@ def rum_section(token, acct, start, end):
     out += [f"| {label(r['dimensions']['date'])} | {r['sum']['visits']:,} | {r['count']:,} |" for r in week['days']]
     def table(title, col, key, rows, blank):
         t = ['', f'**{title}**', '', f'| {col} | Visits | Page views |', '|---|---:|---:|']
-        t += [f"| {r['dimensions'][key] or blank} | {r['sum']['visits']:,} | {r['count']:,} |" for r in rows]
+        name = lambda v: '(inside the site: clicks between pages)' if v and v.endswith(ZONE) else (v or blank)
+        t += [f"| {name(r['dimensions'][key])} | {r['sum']['visits']:,} | {r['count']:,} |" for r in rows]
         return t if rows else ['', f'**{title}**: none']
     out += table('Top pages, by visits', 'Page', 'requestPath', week['pages'], '–')
     out += table('Referrers, by visits', 'Referrer', 'refererHost', week['refs'], '(none: typed, app or bookmark)')
