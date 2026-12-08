@@ -152,7 +152,18 @@ PAGEMAP = {'p': {}, 'd': {}}
 
 # Google Analytics 4, same rules as the app (src.html): live domain only, nothing loads until the visitor clicks Accept,
 # and the choice is shared through the same localStorage key (pc.consent) so a visitor is asked once across the whole site.
-GA = ("<script>(function(){if(!/(^|\\.)plainstatsnfl\\.com$/.test(location.hostname))return;var ID='G-PLKGBKTLC3',K='pc.consent',c=null;"
+# "Don't count me": ?notrack=1 once per browser (localStorage pc.notrack, shared with the app) stops GA4 and the Cloudflare
+# Web Analytics beacon, which the snippet adds itself (token CFB, equal to ANALYTICS.cfBeacon in src.html) unless
+# Cloudflare already injected one; ?notrack=0 undoes it.
+GA = ("<script>(function(){if(!/(^|\\.)plainstatsnfl\\.com$/.test(location.hostname))return;var ID='G-PLKGBKTLC3',CFB='1b1fecc807704d70ab51a8d78f8838ec',K='pc.consent',c=null,nt=false;"
+      "var q=/[?&]notrack=([01])/.exec(location.search);if(q){try{localStorage.setItem('pc.notrack',q[1]=='1'?'true':'false')}catch(e){}"
+      "history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])notrack=[01]&?/,'$1').replace(/[?&]$/,'')+location.hash);"
+      "document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.className='consent';b.setAttribute('role','status');"
+      "b.innerHTML='<p>'+(q[1]=='1'?'This browser is no longer counted in Google Analytics or Cloudflare.':'This browser is counted again.')+'</p><div class=\"row\"><button type=\"button\">OK</button></div>';"
+      "b.querySelector('button').addEventListener('click',function(){b.remove()});document.body.appendChild(b)})}"
+      "try{nt=JSON.parse(localStorage.getItem('pc.notrack'))===true}catch(e){}if(nt)return;"
+      "document.addEventListener('DOMContentLoaded',function(){if(document.querySelector('script[data-cf-beacon]'))return;var s=document.createElement('script');s.defer=true;"
+      "s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon',JSON.stringify({token:CFB}));document.body.appendChild(s)});"
       "try{c=JSON.parse(localStorage.getItem(K))}catch(e){}"
       "function load(){if(window.__ga)return;window.__ga=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);"
       "window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID,{anonymize_ip:true})}"

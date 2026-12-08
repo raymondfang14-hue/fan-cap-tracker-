@@ -7283,7 +7283,12 @@ function buildMenus() {
    waitlist.beehiivForm: the beehiiv embedded form ID. waitlist.action: a plain form URL from another email tool, if you switch.
    ads.client: AdSense publisher ID (ca-pub-...), plus optional slot IDs. */
 const LIVE_HOSTS = ['plainstatsnfl.com', 'www.plainstatsnfl.com', 'fan-cap-tracker.vercel.app'];
-const ANALYTICS = { ga4: 'G-PLKGBKTLC3' };
+/* cfBeacon: Cloudflare Web Analytics site token. The page adds the beacon itself (Web Analytics set to manual in the
+   Cloudflare dashboard) so the owner's "don't count me" switch can leave it out; if Cloudflare still injects its own
+   beacon (automatic setup), the page adds nothing, so a visit is never counted twice.
+   Don't count me: open any page with ?notrack=1 once per browser and neither GA4 nor the Cloudflare beacon loads there
+   again (localStorage pc.notrack, shared with the static pages' GA snippet in build_seo.py); ?notrack=0 undoes it. */
+const ANALYTICS = { ga4: 'G-PLKGBKTLC3', cfBeacon: '1b1fecc807704d70ab51a8d78f8838ec' };
 /* GA4 events. psTrack sends one only after the visitor has accepted cookies (gtag exists only then); otherwise it does nothing.
    Event names and parameters are listed in README ("Analytics events"); register the custom parameters in GA4 as custom dimensions. */
 function psTrack(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
@@ -7317,9 +7322,32 @@ const ADS = {
   const onLive = LIVE_HOSTS.includes(location.hostname);
   const needsConsent = onLive && (ANALYTICS.ga4 || ADS.client);
   let consent = store.get('consent', null);
+  // "Don't count me" switch for the owner's own devices (see ANALYTICS above)
+  const nt = new URLSearchParams(location.search).get('notrack');
+  if (nt === '1' || nt === '0') {
+    store.set('notrack', nt === '1');
+    const u = new URL(location.href); u.searchParams.delete('notrack'); history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    const show = () => {
+      const b = document.createElement('div'); b.className = 'consent'; b.setAttribute('role', 'status');
+      b.innerHTML = '<p>' + (nt === '1' ? 'This browser is no longer counted in Google Analytics or Cloudflare.' : 'This browser is counted again.') + '</p><div class="row"><button class="btn" type="button">OK</button></div>';
+      b.querySelector('button').addEventListener('click', () => b.remove()); document.body.appendChild(b);
+    };
+    if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+  }
+  const notrack = store.get('notrack', false) === true;
+  const loadCF = () => {
+    if (!ANALYTICS.cfBeacon || notrack || !/(^|\.)plainstatsnfl\.com$/.test(location.hostname)) return;
+    const go = () => {
+      if (document.querySelector('script[data-cf-beacon]')) return;
+      const s = document.createElement('script'); s.defer = true; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      s.setAttribute('data-cf-beacon', JSON.stringify({ token: ANALYTICS.cfBeacon, spa: true })); document.body.appendChild(s);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  };
+  loadCF();
 
   const loadGA = () => {
-    if (!ANALYTICS.ga4 || window.__ga) return; window.__ga = 1;
+    if (!ANALYTICS.ga4 || window.__ga || notrack) return; window.__ga = 1;
     const s = document.createElement('script'); s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ANALYTICS.ga4); document.head.appendChild(s);
     window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
@@ -7328,7 +7356,7 @@ const ADS = {
   const decide = v => { consent = v; store.set('consent', v); const b = $('#consent'); if (b) b.remove(); if (v === 'yes') loadGA(); };
   if (needsConsent) {
     if (consent === 'yes') loadGA();
-    else if (consent === null) {
+    else if (consent === null && !notrack) {
       const b = document.createElement('div'); b.className = 'consent'; b.id = 'consent'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookie choices');
       b.innerHTML = '<p>PlainStats uses cookies for visit counts and ads. You can accept, or decline and still use everything. <a href="/privacy">Details</a></p><div class="row"><button class="btn ghost" type="button" data-c="no">Decline</button><button class="btn" type="button" data-c="yes">Accept</button></div>';
       b.addEventListener('click', e => { const c = e.target.closest('[data-c]'); if (c) decide(c.dataset.c); });
