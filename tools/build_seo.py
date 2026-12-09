@@ -2592,7 +2592,7 @@ def build_weekly():
         return
     path = '/weekly'
     title = brand(f'NFL weekly power rankings, tiers, odds and usage risers, {SEASON_YEAR}')
-    desc = f'Every week of the {SEASON_YEAR} NFL season: power rankings, team tiers by EPA, Super Bowl odds, the playoff picture and the players whose target, carry and snap share jumped.'
+    desc = f'Every week of the {SEASON_YEAR} NFL season: power rankings, team tiers by EPA, Super Bowl odds, the playoff picture and usage risers.'
     items = ''
     for w in weeks:
         links = [f'<li><a href="{wk_path(k, w)}"><b>{esc(n)}</b><span>Week {w}</span></a></li>' for k, _p, n, _a in WK_KINDS if w in have[k]]
