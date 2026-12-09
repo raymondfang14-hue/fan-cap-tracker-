@@ -1,6 +1,306 @@
 {
- "asOf": "2026-12-08",
+ "asOf": "2026-12-09",
  "moves": [
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Release",
+   "teams": [
+    "CHI"
+   ],
+   "players": [
+    "Tyrique Stevenson"
+   ],
+   "head": "Bears waive CB Tyrique Stevenson",
+   "plain": "The fourth-year cornerback, the 56th pick in the 2023 draft with 47 starts for Chicago, lost his job to rookie Malik Muhammad and did not play on defense in Week 13. Pro Football Rumors says he has a $3.67 million base salary and is owed about $1.1 million for the rest of the season; if no team claims him by Wednesday afternoon he becomes a free agent. To fill the spot, the Bears promoted CB Isaac Yiadom from the practice squad.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/bears-to-waive-cb-tyrique-stevenson",
+   "gids": [
+    "00-0039071"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Release",
+   "teams": [
+    "GB"
+   ],
+   "players": [
+    "Mekhi Becton"
+   ],
+   "head": "Packers waive G Mekhi Becton",
+   "plain": "Becton played just 11 offensive snaps for Green Bay and never started after joining on a practice squad deal and moving up to the active roster in October. It is his second release this year: the Chargers let him go in March. If no team claims him by Wednesday afternoon, he is a free agent again.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/packers-waive-g-mekhi-becton",
+   "gids": [
+    "00-0036284"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Signing",
+   "teams": [
+    "IND",
+    "NO"
+   ],
+   "players": [
+    "Easton Kilty"
+   ],
+   "head": "Colts claim T Easton Kilty off waivers from the Saints",
+   "plain": "New Orleans waived the offensive tackle a day earlier, and Indianapolis put in a claim. A waiver claim means the Colts take over the rest of his current contract.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-8-26",
+   "gids": [
+    "00-0040539"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Release",
+   "teams": [
+    "IND"
+   ],
+   "players": [
+    "Nick Westbrook-Ikhine"
+   ],
+   "head": "Colts waive WR Nick Westbrook-Ikhine",
+   "plain": "Indianapolis let the veteran receiver go on the same day it claimed T Easton Kilty off waivers. Any team can now claim him.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-8-26",
+   "gids": [
+    "00-0036182"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Release",
+   "teams": [
+    "TB"
+   ],
+   "players": [
+    "Josh Hayes"
+   ],
+   "head": "Buccaneers waive CB Josh Hayes",
+   "plain": "Tampa Bay had moved Hayes back onto the 53-man roster from injured reserve on Monday and let him go a day later. Pro Football Rumors says that points to a possible return on the practice squad if he clears waivers.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-8-26",
+   "gids": [
+    "00-0039051"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Release",
+   "teams": [
+    "PIT"
+   ],
+   "players": [
+    "K.J. Henry"
+   ],
+   "head": "Steelers waive LB K.J. Henry",
+   "plain": "Pittsburgh let the linebacker go in a list of Tuesday roster moves. Any team can claim him off waivers.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-8-26",
+   "gids": [
+    "00-0038581"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Release",
+   "teams": [
+    "ATL",
+    "DET",
+    "PHI"
+   ],
+   "players": [
+    "Charles Snowden",
+    "Nick Whiteside",
+    "Gabe Hall"
+   ],
+   "head": "Falcons waive EDGE Charles Snowden, Lions waive CB Nick Whiteside and Eagles waive DT Gabe Hall",
+   "plain": "Snowden had started two games for Atlanta after signing in late October while EDGE James Pearce was suspended. The report gives no details on Whiteside or Hall. All three can be claimed by any team.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-8-26",
+   "gids": [
+    "00-0036711",
+    "00-0038841",
+    "00-0039265"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Injury",
+   "teams": [
+    "MIN"
+   ],
+   "players": [
+    "Andrew Van Ginkel",
+    "Dallas Turner",
+    "Jake Golday"
+   ],
+   "head": "Vikings OLB Andrew Van Ginkel will have season-ending shoulder surgery",
+   "plain": "Van Ginkel hurt his shoulder in Sunday's win over Carolina, and the team decided surgery was needed after trying other options. He leads Minnesota with 10 sacks in 12 games. Dallas Turner, who has eight sacks, should take on more, with rookie Jake Golday and Kyle Van Noy also seeing more snaps for the 9-3 Vikings. Van Ginkel is headed for free agency after the season.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/vikings-andrew-van-ginkel-to-undergo-season-ending-shoulder-surgery",
+   "gids": [
+    "00-0035272",
+    "00-0039924",
+    "00-0041495"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Injury",
+   "teams": [
+    "MIA"
+   ],
+   "players": [
+    "Chris Johnson",
+    "Bradley Pinion",
+    "Seydou Traore",
+    "Rodney McGraw",
+    "Liam Anderson",
+    "Max Llewellyn"
+   ],
+   "head": "Dolphins put rookie CB Chris Johnson, P Bradley Pinion, TE Seydou Traore and EDGE Rodney McGraw on injured reserve",
+   "plain": "Johnson, a first-round rookie, needs shoulder surgery and is out for the season; he had started all 12 games and had two interceptions, one returned for a touchdown. To fill the spots, 1-11 Miami promoted LB Liam Anderson and EDGE Max Llewellyn from the practice squad.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/dolphins-place-cb-chris-johnson-p-bradley-pinion-on-ir",
+   "gids": [
+    "00-0041533",
+    "00-0032065",
+    "00-0041579",
+    "00-0041159",
+    "00-0038429",
+    "00-0041531"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Signing",
+   "teams": [
+    "LAR",
+    "NYG"
+   ],
+   "players": [
+    "Bryce Baringer",
+    "Ethan Evans"
+   ],
+   "head": "Rams sign P Bryce Baringer off the Giants' practice squad",
+   "plain": "Los Angeles needed a punter after Ethan Evans partially dislocated his kneecap in Week 13. Baringer spent his first three seasons with the Patriots and has not punted in a regular-season game this year; he averages 47.9 yards a punt for his career. Practice-squad punter Jack Bouwmeester is expected to stay on the practice squad.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/rams-to-sign-p-bryce-baringer-off-giants-practice-squad",
+   "gids": [
+    "00-0038610",
+    "00-0039059"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Signing",
+   "teams": [
+    "SEA"
+   ],
+   "players": [
+    "Joe Mixon"
+   ],
+   "head": "Seahawks sign RB Joe Mixon to the practice squad",
+   "plain": "Mixon passed his physical this time, after an October deal fell through when he failed one. The 30-year-old has not played since 2024, when he ran for 1,016 yards and 12 touchdowns for Houston, because of a foot injury and surgery. Seattle lost Jadarian Price to a torn ACL and has George Holani on injured reserve, so Mixon is insurance behind Zach Charbonnet and Emanuel Wilson.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/seahawks-to-sign-rb-joe-mixon-2",
+   "gids": [
+    "00-0033897"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Injury",
+   "teams": [
+    "KC"
+   ],
+   "players": [
+    "L'Jarius Sneed"
+   ],
+   "head": "Chiefs open the return window for CB L'Jarius Sneed",
+   "plain": "Sneed has been on injured reserve with a knee injury since Week 8, and he can now practice again; Kansas City has 21 days to put him back on the active roster. He started the first four games, but rookie Mansoor Delane and Nohl Williams now start outside, so he is expected to return as a backup.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/chiefs-designate-cb-ljarius-sneed-for-return",
+   "gids": [
+    "00-0036374"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Signing",
+   "teams": [
+    "NE"
+   ],
+   "players": [
+    "Brandon Allen",
+    "Greg Van Roten",
+    "Arron Mosby"
+   ],
+   "head": "Patriots sign QB Brandon Allen, OL Greg Van Roten and LB Arron Mosby to the practice squad",
+   "plain": "The veteran quarterback adds depth in New England's quarterback room, and Van Roten returns three days after the Patriots waived him from the active roster.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-tuesday-dec-8",
+   "gids": [
+    "00-0032434",
+    "00-0029685",
+    "00-0037364"
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Signing",
+   "teams": [
+    "BAL"
+   ],
+   "players": [
+    "Devin Duvernay",
+    "Austin Reed"
+   ],
+   "head": "Ravens sign WR Devin Duvernay and QB Austin Reed to the practice squad",
+   "plain": "Duvernay comes back to the team that drafted him in 2020, where he was a two-time Pro Bowl and first-team All-Pro return man; Arizona cut him last week after 12 games. Baltimore has needed another returner since waiving LaJohntay Wester in November. Reed, back for a second stint, adds depth behind Jacoby Brissett and Joe Fagnano.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/ravens-sign-wr-kr-devin-duvernay",
+   "gids": [
+    "00-0036331",
+    "00-0039464"
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Coaching",
+   "teams": [
+    "DAL"
+   ],
+   "players": [
+    "Chidera Uzo-Diribe"
+   ],
+   "head": "Cowboys OLB coach Chidera Uzo-Diribe is expected to become Florida State's defensive coordinator after the season",
+   "plain": "Calvin Watkins of the Dallas Morning News reports that new Florida State coach Glenn Schumann plans to hire him. Uzo-Diribe is expected to finish the season in Dallas and start at Florida State in 2027, which would make this his only year with the Cowboys.",
+   "source": "Pro Football Rumors (Dallas Morning News)",
+   "url": "https://www.profootballrumors.com/2026/12/nfc-coaching-notes-mcdaniel-49ers-giants-eagles-cowboys",
+   "gids": [
+    ""
+   ]
+  },
   {
    "iso": "2026-12-07",
    "date": "Dec 7",
@@ -256,6 +556,28 @@
    "gids": [
     "",
     ""
+   ]
+  },
+  {
+   "iso": "2026-12-06",
+   "date": "Dec 6",
+   "kind": "League",
+   "teams": [
+    "BAL"
+   ],
+   "players": [
+    "Lamar Jackson",
+    "Jesse Minter",
+    "Marlon Humphrey"
+   ],
+   "head": "Ravens GM Eric DeCosta has no timeline for Lamar Jackson's return and backs coach Jesse Minter",
+   "plain": "Jackson is early in his rehab from surgery, and DeCosta says the team should know more in about three weeks; there has been no talk yet about whether he plays again this season. Extension talks are expected to pick up again in the offseason. DeCosta said he has a lot of faith in the first-year coach, though owner Steve Bisciotti has the final say. CB Marlon Humphrey has not started since returning from a one-week benching in Week 11.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/ravens-rumors-jackson-minter-humphrey",
+   "gids": [
+    "00-0034796",
+    "",
+    "00-0033281"
    ]
   },
   {
