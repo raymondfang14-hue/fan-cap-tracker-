@@ -295,8 +295,8 @@ def main():
                      f'{logo(fav)}<div class="net" style="width:96px"><b style="font-size:{nt}px;color:{a_}">{yes - no:+.1f}</b><i>points</i></div></div>')
         return f'<div class=rows style="--gap:8px;margin-top:24px">{rows}</div>'
 
-    def foot():
-        return f'<div class="foot"><span><b>PlainStats</b> · {E(URL)}</span><span>{E(FOOT_R)}</span></div>'
+    def foot(url=None):   # a slide may name its own page ("url"), e.g. a root slide's /teams/<team> page
+        return f'<div class="foot"><span><b>PlainStats</b> · {E(url or URL)}</span><span>{E(FOOT_R)}</span></div>'
 
     G = 'linear-gradient(to bottom,rgba(11,13,18,.05) 0%,rgba(11,13,18,.20) 25%,rgba(11,13,18,.62) 45%,rgba(11,13,18,.9) 70%,#0b0d12 100%)'
 
@@ -462,7 +462,7 @@ def main():
                         + f'<div class=score style="--a:{a_};margin-bottom:6px"><div class=n>{pc(p["po"])}</div><div class=s><b>{E(nick(k))} {rec(k)}</b>'
                           f'chance to make the playoffs<br>{PJ["sims"]:,} simulations · thru Week {PJ["thru"]}</div></div>'
                         + ownbox + f'<div class=sec style="color:{a_}">Root for</div><div class=rows style="--gap:9px">{rows}</div>'
-                        + (f'<div class=note>{E(s["note"])}</div>' if s.get('note') else '') + foot())
+                        + (f'<div class=note>{E(s["note"])}</div>' if s.get('note') else '') + foot(s.get('url')))
                 res.append((s.get('slug', 'root-' + k.lower()), s['photo'], True, G, body))
             elif s['type'] == 'rootgames':   # the week's biggest games for the playoff race, by the model's weight (as the playoff picture page)
                 gids = s.get('games') or [g[0] for g in sorted(RG.values(), key=lambda g: -g[4])[:s.get('n', 5)]]
