@@ -16,6 +16,8 @@ Goal: more users and more engagement on plainstatsnfl.com. The audit finds what 
 | Google search | The Monday GitHub issue labelled `search-console` (built by `tools/gsc_report.py` via `.github/workflows/search-console-weekly.yml`): the whole site by section, the searches to win next (positions 4 to 20, with each page's title), top searches, and impressions, clicks and position per player page, week over week. Issues before Nov 16, 2026 cover player pages only. Data trails by about 3 days |
 | Google Analytics 4 | Not readable from a session. Events are listed in README ("Analytics"). Ask the owner for numbers you need |
 | Newsletter (beehiiv), social accounts | Not readable. Ask the owner |
+| Bing Webmaster Tools | Set up Dec 9, 2026. Not readable from a session: ask the owner for clicks, impressions and indexed pages |
+| Cadence | Weekly, every Monday after the Search Console issue (scheduled task "PlainStats weekly growth audit"). The owner does not do Reddit posts (Dec 9, 2026): never put Reddit in a plan |
 | Site health | `tools/check_pages.py`, the GitHub Actions runs of `nflverse-refresh.yml`, `mcp__Vercel__get_runtime_errors` |
 | What shipped | `git log origin/main --since=<last audit date>` |
 
