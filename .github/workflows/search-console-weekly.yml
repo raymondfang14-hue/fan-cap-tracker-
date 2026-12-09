@@ -11,6 +11,9 @@
 # The issue ends with this week's Cloudflare traffic (tools/cf_report.py: visitors from Web Analytics, crawlers by user
 # agent), when the secret CF_ANALYTICS_TOKEN (a read-only Analytics token) is set. A manual run with cf_only builds just
 # that part into the run summary and posts no issue, to test the token.
+# After it comes Bing (tools/bing_report.py: Bing search clicks, impressions, top searches and pages, crawl and index),
+# when the secret BING_WEBMASTER_API_KEY (Bing Webmaster Tools > Settings > API access) is set. A manual run with
+# bing_only builds just that part into the run summary and posts no issue.
 name: Search Console weekly
 
 on:
@@ -22,6 +25,10 @@ on:
     inputs:
       cf_only:
         description: 'Only the Cloudflare traffic part, into the run summary (no issue, no Search Console calls)'
+        type: boolean
+        default: false
+      bing_only:
+        description: 'Only the Bing Webmaster Tools part, into the run summary (no issue, no Search Console calls)'
         type: boolean
         default: false
 
@@ -46,7 +53,7 @@ jobs:
         run: |
           # Scheduled runs only: a manual run always posts.
           title="Search Console: weekly report, week of $(date -u +%Y-%m-%d)"
-          if [ "${{ inputs.cf_only }}" = "true" ]; then
+          if [ "${{ inputs.cf_only }}" = "true" ] || [ "${{ inputs.bing_only }}" = "true" ]; then
             echo "skip=0" >> "$GITHUB_OUTPUT"; exit 0
           fi
           if [ "${{ github.event_name }}" = "schedule" ] && \
@@ -69,7 +76,7 @@ jobs:
 
       - name: Build the report
         id: gsc
-        if: steps.dup.outputs.skip != '1' && inputs.cf_only != true
+        if: steps.dup.outputs.skip != '1' && inputs.cf_only != true && inputs.bing_only != true
         env:
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
           GSC_SITE: ${{ secrets.GSC_SITE }}
@@ -100,6 +107,19 @@ jobs:
           python3 -I tools/cf_report.py --prev "$RUNNER_TEMP/prev.md" --out "$RUNNER_TEMP/cf.md" || { echo "cf_report.py failed; posting without it." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
           tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/cf.md"
           if [ -f "$RUNNER_TEMP/gsc.md" ]; then printf '\n' >> "$RUNNER_TEMP/gsc.md"; cat "$RUNNER_TEMP/cf.md" >> "$RUNNER_TEMP/gsc.md"; fi
+
+      - name: Add Bing Webmaster Tools
+        if: steps.dup.outputs.skip != '1' && (steps.gsc.outputs.ready == '1' || inputs.bing_only == true)
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          BING_SITE: ${{ secrets.BING_SITE }}
+        run: |
+          if [ -z "$BING_WEBMASTER_API_KEY" ]; then
+            echo "BING_WEBMASTER_API_KEY is not set; the issue has no Bing part." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          python3 -I tools/bing_report.py --out "$RUNNER_TEMP/bing.md" || { echo "bing_report.py failed; posting without it." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
+          tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/bing.md"
+          if [ -f "$RUNNER_TEMP/gsc.md" ]; then printf '\n' >> "$RUNNER_TEMP/gsc.md"; cat "$RUNNER_TEMP/bing.md" >> "$RUNNER_TEMP/gsc.md"; fi
 
       - name: Post it as an issue
         if: steps.gsc.outputs.ready == '1'
