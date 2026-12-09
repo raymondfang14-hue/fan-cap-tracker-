@@ -282,6 +282,19 @@ def main():
     def nick(k):
         return _NT[k]['name'] if k in _NT else N[k].split()[-1]
 
+    def cover_root(ks, F):   # cover rows for a who-to-root-for post: each team's top outside game (data/projections.json root)
+        rh, av, nm, wy, rk, nt, _ = F['mid']; rows = ''
+        for k in ks:
+            r = ((RT.get(k) or {}).get('root') or [None])[0]
+            if not r:
+                warn.append(f'cover root: {k} has no outside game to root for'); continue
+            gid, fav, yes, no = r; g = RG[gid]; other = g[2] if g[1] == fav else g[1]; a_ = ACCENT.get(k, ACC)
+            rows += (f'<div class="row" style="--rh:{rh - 14}px;--av:{av - 10}px">{logo(k)}'
+                     f'<div class="mid"><div class="nm" style="font-size:{nm}px">{E(nick(k))} fans: <span style="color:{a_}">go {E(nick(fav))}</span></div>'
+                     f'<div class="why" style="font-size:{wy}px">over {E(nick(other))} · {pc(yes)} if they win, {pc(no)} if not</div></div>'
+                     f'{logo(fav)}<div class="net" style="width:96px"><b style="font-size:{nt}px;color:{a_}">{yes - no:+.1f}</b><i>points</i></div></div>')
+        return f'<div class=rows style="--gap:8px;margin-top:24px">{rows}</div>'
+
     def foot():
         return f'<div class="foot"><span><b>PlainStats</b> · {E(URL)}</span><span>{E(FOOT_R)}</span></div>'
 
@@ -305,6 +318,7 @@ def main():
                     f'<h1 style="font-size:{F["cover_px"]}px;letter-spacing:-3px;margin-top:14px">{E(c["line1"])}</h1>'
                     f'<h1 style="font-size:{F["cover_px"]}px;letter-spacing:-3px;margin-top:16px;color:{ACC}">{E(c["line2"])}</h1>'
                     + (f'<div style="font-size:40px;font-weight:800;margin-top:20px;color:#e3e6ee">{E(c["sub"])}</div>' if c.get('sub') else '')
+                    + (cover_root(c['root'], F) if c.get('root') else '')
                     + (f'<div style="display:flex;gap:14px;margin-top:30px;font-size:28px">{"".join(pill(p) for p in c["pills"])}</div>' if c.get('pills') else '')
                     + f'<div style="margin:30px 0 30px;font-size:30px;color:#d3d7e2">{E(c.get("swipe", "Swipe for every team, and why →"))}</div></div>'))
         for s in C['slides']:
