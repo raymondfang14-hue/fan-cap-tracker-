@@ -52,6 +52,7 @@ Output: `out/ig/01..05` (Instagram carousel), `out/tt/01..05` (TikTok photo post
 Write `out/caption_instagram.txt`, `out/caption_tiktok.txt` and `out/links_and_how_to_post.txt` (templates: `examples/` in this folder, the Purdy post: hook, the ranked list with pay, two data takes, a comment question, "link in bio" + the page address, the source line, "Photos: <credits>", hashtags; TikTok adds a title of about 90 characters and a pinned comment).
 - **Story link sticker** (tracked): `https://plainstatsnfl.com/players/<slug>?utm_source=instagram&utm_medium=social&utm_campaign=<player>-plainscore&utm_content=story`
 - **Captions / comments**: `plainstatsnfl.com/ig/players/<slug>` (Instagram), `plainstatsnfl.com/tt/players/<slug>` (TikTok pinned comment). Both redirect with UTM tags (vercel.json).
+- **Facebook** (tracked): `https://plainstatsnfl.com/players/<slug>?utm_source=facebook&utm_medium=social&utm_campaign=<player>-plainscore`, labelled "Facebook". Tag every link with the platform it is posted on. No Reddit link, label or `utm_source=reddit` (the owner does not post to Reddit, Dec 9, 2026).
 - **Bio link page**: add the post at the top of `posts` in `data/links.json` (`{"date": "YYYY-MM-DD", "title": "...", "path": "/players/<slug>", "platform": "both"}`), commit and push that line only. It goes live on plainstatsnfl.com/links when the branch reaches `main` (Vercel deploys main).
 
 ## 8. Deliver
