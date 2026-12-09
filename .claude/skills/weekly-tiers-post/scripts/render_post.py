@@ -18,6 +18,11 @@ Data comes from the repo root; only the words in content.json are hand-written:
 - odds, oddslist slides (Super Bowl / playoff odds): data/projections.json, the PlainStats Elo model's season simulations
   (po = make playoffs, dv = win division, by = No. 1 seed, the only bye; cf = win the conference, i.e. reach the Super Bowl;
   sb = win it; all in %), plus the team's tiers rank and schedule rank from tiers.json. No betting lines anywhere.
+- root, rootgames, rootlist slides (who to root for): data/projections.json "root" (the same numbers as the app's
+  /projections/who-to-root-for and /weekly/playoff-picture-week-<n>): a team's playoff chance, its own game (win / loss) and
+  the outside games that help it most (chance if that team wins / if not, swing in points); the week's games by total swing
+  (points summed over every team a game moves); one conference's race with each team's best outside game. Team names and
+  conferences from data/nfl.json teams.
 - usage, targets, weeks slides (usage posts, for players with no PlainScore): data/weekly/usage-<week>.json (target and snap
   share that week vs before, from tools/refresh_helpers.py weekly), the data/hist shards (targets, catches, yards per game)
   and data/schedule.json (opponents), all by gsis id. No pay on these slides.
@@ -45,6 +50,11 @@ content.json:
     {"type": "oddslist", "photo": "o1", "tag": "...", "title": "...", "hook": "...", "teams": ["BUF", "SF", ...], "star": ["BUF"],
      "why": {"BUF": "optional sub line"}},
     {"type": "odds", "photo": "o2", "team": "BUF", "tag": "...", "title": "...", "hook": "...", "note": "..."},
+    {"type": "root", "photo": "r1", "team": "SEA", "tag": "...", "title": "...", "hook": "...", "n": 3},
+    {"type": "rootgames", "photo": "r2", "tag": "...", "title": "...", "hook": "...", "n": 5, "star": ["2026_14_LA_SF"],
+     "why": {"2026_14_LA_SF": "optional sub line"}},
+    {"type": "rootlist", "photo": "r3", "conf": "NFC", "min": 5, "max": 99, "tag": "...", "title": "...", "hook": "...",
+     "star": ["SEA"], "note": "..."},
     {"type": "cta", "photo": "cta", "title": "Tiers update<br>every Tuesday.", "text": "...", "source": "..."}
   ],
   "story": {"photo": "cover", "kicker": "...", "title": "...", "text": "...", "sticker": "Tap the link"},
@@ -259,8 +269,34 @@ def main():
     def rec(k):
         p = P[k]; return f'{p["w"]}-{p["l"]}' + (f'-{p["t"]}' if p['t'] else '')
 
-    def foot():
-        return f'<div class="foot"><span><b>PlainStats</b> · {E(URL)}</span><span>{E(FOOT_R)}</span></div>'
+    # ---- who-to-root-for helpers: data/projections.json "root" (the same numbers as /projections/who-to-root-for and the
+    # /weekly/playoff-picture-week-<n> page). own = [game, chance with a win, with a loss]; root = [game, team to root for,
+    # chance if it wins, chance if not]; games = [game, home, away, model's home win chance, weight].
+    RR = PJ.get('root') or {}; RT = RR.get('teams') or {}; RG = {g[0]: g for g in RR.get('games') or []}
+    RW = '/'.join(map(str, RR.get('weeks') or [])) or '?'
+    RMOVED = {}
+    for _k, _x in RT.items():
+        for _r in (_x.get('own') or []) + (_x.get('root') or []): RMOVED.setdefault(_r[0], set()).add(_k)
+    _NT = {t['id']: t for t in jl('nfl.json')['teams']}
+    TEAMCONF = {k: t['div'].split()[0] for k, t in _NT.items()}
+    def nick(k):
+        return _NT[k]['name'] if k in _NT else N[k].split()[-1]
+
+    def cover_root(ks, F):   # cover rows for a who-to-root-for post: each team's top outside game (data/projections.json root)
+        rh, av, nm, wy, rk, nt, _ = F['mid']; rows = ''
+        for k in ks:
+            r = ((RT.get(k) or {}).get('root') or [None])[0]
+            if not r:
+                warn.append(f'cover root: {k} has no outside game to root for'); continue
+            gid, fav, yes, no = r; g = RG[gid]; other = g[2] if g[1] == fav else g[1]; a_ = ACCENT.get(k, ACC)
+            rows += (f'<div class="row" style="--rh:{rh - 14}px;--av:{av - 10}px">{logo(k)}'
+                     f'<div class="mid"><div class="nm" style="font-size:{nm}px">{E(nick(k))} fans: <span style="color:{a_}">go {E(nick(fav))}</span></div>'
+                     f'<div class="why" style="font-size:{wy}px">over {E(nick(other))} · {pc(yes)} if they win, {pc(no)} if not</div></div>'
+                     f'{logo(fav)}<div class="net" style="width:96px"><b style="font-size:{nt}px;color:{a_}">{yes - no:+.1f}</b><i>points</i></div></div>')
+        return f'<div class=rows style="--gap:8px;margin-top:24px">{rows}</div>'
+
+    def foot(url=None):   # a slide may name its own page ("url"), e.g. a root slide's /teams/<team> page
+        return f'<div class="foot"><span><b>PlainStats</b> · {E(url or URL)}</span><span>{E(FOOT_R)}</span></div>'
 
     G = 'linear-gradient(to bottom,rgba(11,13,18,.05) 0%,rgba(11,13,18,.20) 25%,rgba(11,13,18,.62) 45%,rgba(11,13,18,.9) 70%,#0b0d12 100%)'
 
@@ -282,6 +318,7 @@ def main():
                     f'<h1 style="font-size:{F["cover_px"]}px;letter-spacing:-3px;margin-top:14px">{E(c["line1"])}</h1>'
                     f'<h1 style="font-size:{F["cover_px"]}px;letter-spacing:-3px;margin-top:16px;color:{ACC}">{E(c["line2"])}</h1>'
                     + (f'<div style="font-size:40px;font-weight:800;margin-top:20px;color:#e3e6ee">{E(c["sub"])}</div>' if c.get('sub') else '')
+                    + (cover_root(c['root'], F) if c.get('root') else '')
                     + (f'<div style="display:flex;gap:14px;margin-top:30px;font-size:28px">{"".join(pill(p) for p in c["pills"])}</div>' if c.get('pills') else '')
                     + f'<div style="margin:30px 0 30px;font-size:30px;color:#d3d7e2">{E(c.get("swipe", "Swipe for every team, and why →"))}</div></div>'))
         for s in C['slides']:
@@ -398,6 +435,77 @@ def main():
                             f'<div style="font-size:20px;color:#c9cdd8">{E(lab)}</div></div>' for v, lab in facts) + '</div>'
                         + (f'<div class=note>{E(s["note"])}</div>' if s.get('note') else '') + foot())
                 res.append((s.get('slug', 'odds-' + k.lower()), s['photo'], True, G, body))
+            elif s['type'] == 'root':   # one team's who-to-root-for guide: chance now, its own game, the outside games that help most
+                k = s['team']; p = P[k]; x = RT.get(k) or {}; a_ = ACCENT.get(k, ACC); n = s.get('n', 3)
+                own = (x.get('own') or [None])[0]
+                if own:
+                    g = RG[own[0]]; home = g[1] == k; opp = g[2] if home else g[1]
+                    vs = f'{"vs." if home else "at"} {nick(opp)}'
+                    bars = ''.join(
+                        f'<div class=bar style="grid-template-columns:330px 1fr 130px"><span>{E(lab)}</span><span class=tr><i style="width:{max(1.5, v):.1f}%;background:{c_}"></i></span>'
+                        f'<b style="width:auto;min-width:110px">{pc(v)}</b></div>' for lab, v, c_ in
+                        [(f'Win {vs}', own[1], a_), (f'Lose {vs}', own[2], '#9aa0ae')])
+                    ownbox = f'<div class=sec style="color:#e3e6ee">Their own game</div><div class=bars>{bars}</div>'
+                else:
+                    ownbox = f'<div class=note>The {E(nick(k))} have a bye this week.</div>'
+                picks = (x.get('root') or [])[:n]
+                if not picks: warn.append(f'root {k}: no outside game moves them by a point or more')
+                size = F['movers']; rh, av, nm, wy, rk, nt, _ = size
+                rows = ''
+                for i, (gid, fav, yes, no) in enumerate(picks):
+                    g = RG[gid]; other = g[2] if g[1] == fav else g[1]; st = i == 0
+                    rows += (f'<div class="row{" star" if st else ""}" style="--rh:{rh}px;--av:{av}px;--a:{a_}">{logo(fav)}'
+                             f'<div class="mid"><div class="nm" style="font-size:{nm}px">{E(nick(fav))} over {E(nick(other))}</div>'
+                             f'<div class="why" style="font-size:{wy}px">{pc(yes)} if the {E(nick(fav))} win · {pc(no)} if not</div></div>'
+                             f'<div class="net" style="width:130px"><b style="font-size:{nt + 4}px;{"color:" + a_ if st else ""}">{yes - no:+.1f}</b><i>points</i></div></div>')
+                body = (head(E(s.get('tag', 'Who to root for')), a_, E(s.get('title', N[k])), E(s.get('hook', '')), 72, 28)
+                        + f'<div class=score style="--a:{a_};margin-bottom:6px"><div class=n>{pc(p["po"])}</div><div class=s><b>{E(nick(k))} {rec(k)}</b>'
+                          f'chance to make the playoffs<br>{PJ["sims"]:,} simulations · thru Week {PJ["thru"]}</div></div>'
+                        + ownbox + f'<div class=sec style="color:{a_}">Root for</div><div class=rows style="--gap:9px">{rows}</div>'
+                        + (f'<div class=note>{E(s["note"])}</div>' if s.get('note') else '') + foot(s.get('url')))
+                res.append((s.get('slug', 'root-' + k.lower()), s['photo'], True, G, body))
+            elif s['type'] == 'rootgames':   # the week's biggest games for the playoff race, by the model's weight (as the playoff picture page)
+                gids = s.get('games') or [g[0] for g in sorted(RG.values(), key=lambda g: -g[4])[:s.get('n', 5)]]
+                size = F['movers'] if len(gids) <= 5 else F['mid']; rh, av, nm, wy, rk, nt, _ = size; stars = set(s.get('star', []))
+                rows = ''
+                for i, gid in enumerate(gids, 1):
+                    g = RG[gid]; home, away = g[1], g[2]; st = gid in stars
+                    moved = RMOVED.get(gid, set())
+                    sw = sorted(((o[1] - o[2], t) for t in moved for o in (RT[t].get('own') or []) + [(r[0], r[2], r[3]) for r in (RT[t].get('root') or [])]
+                                 if o[0] == gid and 0.05 <= P[t]['po'] < 99.95), reverse=True)
+                    sub = s.get('why', {}).get(gid) or (f'Moves {len(moved)} teams · most: {nick(sw[0][1])} {sw[0][0]:+.1f}' if sw else f'Moves {len(moved)} teams')
+                    if len(sub) > LIMITS['players']: warn.append(f'rootgames: why for {gid} is {len(sub)} chars (limit {LIMITS["players"]})')
+                    rows += (f'<div class="row{" star" if st else ""}" style="--rh:{rh}px;--av:{av}px;--a:{ACC}">'
+                             f'<div class="rk" style="font-size:{rk}px;{"color:" + ACC if st else ""}">{i}</div>{logo(away)}'
+                             f'<div class="mid"><div class="nm" style="font-size:{nm}px">{E(nick(away))} at {E(nick(home))}</div>'
+                             f'<div class="why" style="font-size:{wy}px">{E(sub)}</div></div>'
+                             f'<div class="net" style="width:120px"><b style="font-size:{nt + 6}px;{"color:" + ACC if st else ""}">{g[4]:.0f}</b><i>pts of swing</i></div></div>')
+                body = (head(E(s.get('tag', f'Week {RW} games')), ACC, E(s['title']), E(s.get('hook', '')), 72, 28)
+                        + f'<div class=rows style="--gap:9px">{rows}</div>' + (f'<div class=note>{E(s["note"])}</div>' if s.get('note') else '') + foot())
+                res.append((s.get('slug', 'rootgames'), s['photo'], True, G, body))
+            elif s['type'] == 'rootlist':   # every team in one race: its playoff chance and the outside game that helps it most
+                lo, hi = s.get('min', 5.0), s.get('max', 99.0)
+                ks = s.get('teams') or sorted((k for k in RT if TEAMCONF.get(k) == s['conf'] and lo <= P[k]['po'] <= hi), key=lambda k: -P[k]['po'])
+                kind = 'movers' if len(ks) <= 5 else 'mid' if len(ks) <= 7 else 'tiny'; rh, av, nm, wy, rk, nt, _ = F[kind]
+                stars = set(s.get('star', []))
+                rows = ''
+                for k in ks:
+                    p = P[k]; st = k in stars; a_ = ACCENT.get(k, ACC); r = ((RT.get(k) or {}).get('root') or [None])[0]
+                    if r:
+                        g = RG[r[0]]; other = g[2] if g[1] == r[1] else g[1]
+                        sub = f'Root for {nick(r[1])} over {nick(other)} ({r[2] - r[3]:+.1f})'
+                    else:
+                        sub = 'No other game moves them a point'
+                    sub = s.get('why', {}).get(k) or sub
+                    if len(sub) > LIMITS['tiny' if kind == 'tiny' else 'players']: warn.append(f'rootlist: why for {k} is {len(sub)} chars')
+                    rows += (f'<div class="row{" star" if st else ""}" style="--rh:{rh}px;--av:{av}px;--a:{a_}">{logo(k)}'
+                             f'<div class="mid"><div class="nm" style="font-size:{nm}px">{E(nick(k))} <span class="rec">{rec(k)}</span></div>'
+                             f'<div class="why" style="font-size:{wy}px">{E(sub)}</div></div>'
+                             f'<div class="net" style="width:120px"><b style="font-size:{nt + 2}px;{"color:" + a_ if st else ""}">{pc(p["po"])}</b><i>playoffs</i></div></div>')
+                gap = {'movers': 9, 'mid': 8, 'tiny': 7}[kind]
+                body = (head(E(s.get('tag', f'{s.get("conf", "")} race')), ACC, E(s['title']), E(s.get('hook', '')), 72, 28)
+                        + f'<div class=rows style="--gap:{gap}px">{rows}</div>' + (f'<div class=note>{E(s["note"])}</div>' if s.get('note') else '') + foot())
+                res.append((s.get('slug', 'rootlist-' + s.get('conf', 'x').lower()), s['photo'], True, G, body))
             elif s['type'] == 'cta':
                 title = s.get('title', 'Tiers update<br>every Tuesday.')
                 text = s.get('text', 'Every team\'s offense, defense, pass and run splits in one filterable table, plus contracts and cap for all 32 teams.')
