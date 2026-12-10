@@ -1,6 +1,304 @@
 {
- "asOf": "2026-12-09",
+ "asOf": "2026-12-10",
  "moves": [
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "League",
+   "teams": [],
+   "players": [
+    "Tyreek Hill"
+   ],
+   "head": "NFL suspends free agent WR Tyreek Hill under the personal conduct policy",
+   "plain": "A civil jury found Hill liable on two counts of battery in a lawsuit brought by his estranged wife, Keeta Vaccaro, and the league has now disciplined him. Pro Football Rumors' headline says the ban covers the rest of the 2026 season, while its story calls it a five-game suspension; either way, he can sign with a team but cannot take part in team activities until after the postseason, and it does not carry into 2027. He was not yet medically cleared after a severe knee injury in September 2025, so a return this season already looked unlikely.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/nfl-suspends-wr-tyreek-hill-for-rest-of-2026-season",
+   "gids": [
+    "00-0033040"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "Injury",
+   "teams": [
+    "ATL"
+   ],
+   "players": [
+    "Michael Penix Jr.",
+    "Andy Dalton",
+    "Daniel Jones"
+   ],
+   "head": "Falcons put QB Michael Penix Jr. on injured reserve, and Andy Dalton will start against the Browns",
+   "plain": "Penix hurt his shoulder when Devin White landed on him just over a minute into Sunday's 20-12 loss to Detroit. He will not need surgery, but with the season winding down he could be done for the year, per ESPN's Adam Schefter and NFL Network's Ian Rapoport. Dalton starts Sunday against the 7-5 Browns, with Daniel Jones, signed to the practice squad on Nov. 30, as his backup. The Falcons are 3-9 and have lost five straight.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/falcons-to-place-michael-penix-jr-on-ir",
+   "gids": [
+    "00-0039917",
+    "00-0027973",
+    "00-0035710"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "Injury",
+   "teams": [
+    "ATL"
+   ],
+   "players": [
+    "Samson Ebukam"
+   ],
+   "head": "Falcons open OLB Samson Ebukam's return window from injured reserve",
+   "plain": "Ebukam went on injured reserve with a hamstring injury after starting three of Atlanta's first seven games, and he was back at practice as soon as he was eligible. His 21-day practice window is now open. The Falcons are tied for 24th in the league in sacks, so his return would help.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/olb-samson-ebukam-designate-for-return-from-ir",
+   "gids": [
+    "00-0033945"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "Signing",
+   "teams": [
+    "ATL",
+    "JAX"
+   ],
+   "players": [
+    "Jamal Hill",
+    "Brian Asamoah"
+   ],
+   "head": "Falcons sign LB Jamal Hill off the Jaguars' practice squad",
+   "plain": "Atlanta also moved LB Brian Asamoah up from its own practice squad to the 53-man roster: he had used all three of his game-day call-ups, so the team had to sign him to keep using him. Both moves add linebacker depth.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-9-26",
+   "gids": [
+    "00-0039395",
+    "00-0037822"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "Extension",
+   "teams": [
+    "ATL"
+   ],
+   "players": [
+    "Sydney Brown"
+   ],
+   "head": "Falcons give S Sydney Brown a two-year, $10.15 million extension through 2028",
+   "plain": "Atlanta traded for Brown in the offseason, and he has started six of 12 games, playing slot corner and safety and a big role on special teams. NFL Network's Ian Rapoport reported the deal at $10.15 million over two years; the NFL.com roundup calls that the most it can pay. That works out to about $5.08 million a year (calculated). Guarantees and the signing bonus were not reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/falcons-to-extend-s-sydney-brown",
+   "gids": [
+    "00-0039002"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "Injury",
+   "teams": [
+    "HOU"
+   ],
+   "players": [
+    "David Montgomery",
+    "Woody Marks"
+   ],
+   "head": "Texans RB David Montgomery is out for the season with a foot injury",
+   "plain": "Montgomery was hurt in the 13-10 loss to Pittsburgh in Week 13, and ESPN's Adam Schefter reports he is going on injured reserve. In his first season in Houston he ran for 290 yards on 98 carries, 3.0 a carry, and all three of his touchdowns came in Week 1. Woody Marks should get more work for the 5-7 Texans, who rank 28th in rushing. Montgomery has one season left on his deal, and GM Nick Caserio will decide his future in the offseason.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/texans-rb-david-montgomery-suffers-season-ending-foot-injury",
+   "gids": [
+    "00-0035685",
+    "00-0040583"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "Injury",
+   "teams": [
+    "SEA"
+   ],
+   "players": [
+    "Jadarian Price",
+    "Anthony Bradford",
+    "Deven Eastern",
+    "Jacob Bobenmoyer"
+   ],
+   "head": "Seahawks put RB Jadarian Price and G Anthony Bradford on injured reserve",
+   "plain": "Both were already lost for the season: Price tore his ACL in practice last week, and reports say Bradford is out for the year too. To fill the spots, Seattle signed DT Deven Eastern and long snapper Jacob Bobenmoyer from its practice squad.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-9-26",
+   "gids": [
+    "00-0041512",
+    "00-0039020",
+    "00-0040904",
+    "00-0035757"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "Injury",
+   "teams": [
+    "SF"
+   ],
+   "players": [
+    "C.J. West",
+    "Brandin Cooks"
+   ],
+   "head": "49ers put DT C.J. West on injured reserve and sign WR Brandin Cooks to the active roster",
+   "plain": "West has an MCL injury that does not need surgery. He was expected to miss three to four weeks, and injured reserve means he sits out at least four games. Cooks moves up from the practice squad.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-9-26",
+   "gids": [
+    "00-0040711",
+    "00-0031236"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "Injury",
+   "teams": [
+    "CAR"
+   ],
+   "players": [
+    "Ikem Ekwonu"
+   ],
+   "head": "Panthers open LT Ikem Ekwonu's 21-day return window",
+   "plain": "Ekwonu tore his patellar tendon in last season's wild-card loss to the Rams and began this season on the physically unable to perform list. He practiced Wednesday for the first time since January, and Carolina has three weeks to activate him or he goes to season-ending injured reserve. Rasheed Walker has played left tackle for the NFC South leaders with mixed results. Ekwonu is in the fifth-year option season of his rookie deal and is set to become a free agent after the season.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/panthers-open-lt-ikem-ekwonus-return-window",
+   "gids": [
+    "00-0037229"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "Injury",
+   "teams": [
+    "DEN"
+   ],
+   "players": [
+    "Eyioma Uwazurike",
+    "Caleb Lohner"
+   ],
+   "head": "Broncos open DL Eyioma Uwazurike's return window, and TE Caleb Lohner will miss the rest of 2026",
+   "plain": "Uwazurike started seven games before a shoulder injury put him on injured reserve last month, and he was a full participant in practice Wednesday, per 9News' Mike Klis. Denver did not activate Lohner, a 2025 seventh-round pick, before his 21-day practice window ran out, so he will have to wait until 2027. The 9-3 Broncos have one injury-return move left for the regular season.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/broncos-designate-dl-eyioma-uwazurike-for-return-te-caleb-lohners-practice-window-closes",
+   "gids": [
+    "00-0038106",
+    "00-0040240"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "Injury",
+   "teams": [
+    "IND"
+   ],
+   "players": [
+    "Micheal Clemons"
+   ],
+   "head": "Colts open DL Micheal Clemons' return window",
+   "plain": "Clemons has been on injured reserve with a toe injury since Week 2; coach Shane Steichen announced the move Wednesday, per FOX59's Mike Chappell. He has three weeks to practice before he must be activated or go to season-ending injured reserve. He signed a three-year deal with Indianapolis in March and would likely come back in a rotation role.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/colts-designate-dl-micheal-clemons-to-return-from-ir",
+   "gids": [
+    "00-0038107"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "Injury",
+   "teams": [
+    "BAL",
+    "GB"
+   ],
+   "players": [
+    "Tyler Loop",
+    "Jacob Monk"
+   ],
+   "head": "Ravens open K Tyler Loop's return window, and the Packers do the same for C Jacob Monk",
+   "plain": "Loop has missed the minimum four games and practiced Wednesday, but coach Jesse Minter would not commit to him kicking Sunday; Riley Patterson has filled in. Green Bay also opened OLB Collin Oliver's practice window, and Baltimore did the same for CB Bilhal Kone.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-9-26",
+   "gids": [
+    "00-0040074",
+    "00-0039817"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "Signing",
+   "teams": [
+    "DET"
+   ],
+   "players": [
+    "Kelvin Beachum",
+    "Chris Hubbard",
+    "Devin Cochran",
+    "Penei Sewell",
+    "Larry Borom"
+   ],
+   "head": "Lions sign OTs Kelvin Beachum and Chris Hubbard to the practice squad",
+   "plain": "With LT Penei Sewell expected to go on injured reserve with a knee injury, Detroit brought in two veterans: Beachum, 37, has 172 starts over 14 seasons, and Hubbard, 35, has 62 starts. OT Devin Cochran moves up from the practice squad to the 53-man roster. Swing tackle Larry Borom is in line to start in Sewell's place, and Sewell's most likely return is the regular-season finale.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/lions-add-veteran-tackle-depth",
+   "gids": [
+    "00-0029316",
+    "00-0029963",
+    "00-0037414",
+    "00-0036880",
+    "00-0036905"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "Injury",
+   "teams": [
+    "WAS"
+   ],
+   "players": [
+    "Laremy Tunsil",
+    "Brandon Coleman"
+   ],
+   "head": "Dan Quinn confirms Commanders LT Laremy Tunsil will not return in the regular season",
+   "plain": "Tunsil tore his triceps in August and has been on injured reserve since just after final cuts. Quinn said he had a good visit with his doctor and is moving into the strength phase of his rehab, and there is no word yet on a playoff return. Brandon Coleman stays at left tackle for the 5-6-1 Commanders, who are long shots for the playoffs.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/commanders-lt-laremy-tunsil-not-expected-to-play-in-2026",
+   "gids": [
+    "00-0032380",
+    "00-0039913"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "League",
+   "teams": [],
+   "players": [
+    "Perrion Winfrey"
+   ],
+   "head": "NFL bans free agent DT Perrion Winfrey for one year",
+   "plain": "The ban is retroactive to Oct. 6, so he can apply for reinstatement on that date in 2027. Pro Football Rumors listed it with Wednesday's transactions and did not give a reason.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-9-26",
+   "gids": [
+    "00-0038126"
+   ]
+  },
   {
    "iso": "2026-12-08",
    "date": "Dec 8",
@@ -261,6 +559,26 @@
     "00-0032434",
     "00-0029685",
     "00-0037364"
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Injury",
+   "teams": [
+    "DET"
+   ],
+   "players": [
+    "Penei Sewell",
+    "Larry Borom"
+   ],
+   "head": "Lions LT Penei Sewell has an MCL sprain and is expected to go on injured reserve",
+   "plain": "Sewell will not need surgery, and Dan Campbell indicated a six-week timetable, per NFL Network's Ian Rapoport, which makes a playoff return the best case. ESPN's Jeremy Fowler reports he will get a second opinion. Larry Borom, on a one-year, $5 million deal, is expected to move to left tackle.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/lions-likely-to-place-lt-penei-sewell-on-ir",
+   "gids": [
+    "00-0036880",
+    "00-0036905"
    ]
   },
   {
