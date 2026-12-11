@@ -1,6 +1,81 @@
 {
- "asOf": "2026-12-10",
+ "asOf": "2026-12-11",
  "moves": [
+  {
+   "iso": "2026-12-10",
+   "date": "Dec 10",
+   "kind": "Signing",
+   "teams": [
+    "MIA",
+    "CHI"
+   ],
+   "players": [
+    "Tyrique Stevenson"
+   ],
+   "head": "Dolphins sign CB Tyrique Stevenson after he cleared waivers from the Bears",
+   "plain": "Chicago let Stevenson go on Tuesday after he lost his starting job to rookie Malik Muhammad; he had started seven of 10 games this year but played no defensive snaps in the Bears' last two games. Nobody claimed him, so he was free to sign anywhere, and Miami moved in, per ESPN's Adam Schefter and NFL Network's Ian Rapoport. It is not yet known whether he joins the active roster or the practice squad, and no contract terms were reported. The Dolphins put rookie CB Chris Johnson on injured reserve this week, so they needed corner help.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/dolphins-to-sign-cb-tyrique-stevenson",
+   "gids": [
+    "00-0039071"
+   ]
+  },
+  {
+   "iso": "2026-12-10",
+   "date": "Dec 10",
+   "kind": "Release",
+   "teams": [
+    "DEN"
+   ],
+   "players": [
+    "Lil'Jordan Humphrey",
+    "Eyioma Uwazurike"
+   ],
+   "head": "Broncos waive WR Lil'Jordan Humphrey",
+   "plain": "Denver plans to sign Humphrey straight to its practice squad if no team claims him, per 9News' Mike Klis. The Denver Post's Parker Gabriel reports the open roster spot will likely go to DL Eyioma Uwazurike, who is expected to come off injured reserve this weekend.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-10-26",
+   "gids": [
+    "00-0035406",
+    "00-0038106"
+   ]
+  },
+  {
+   "iso": "2026-12-10",
+   "date": "Dec 10",
+   "kind": "Injury",
+   "teams": [
+    "HOU"
+   ],
+   "players": [
+    "Aireontae Ersery",
+    "Trent Brown",
+    "Braden Smith",
+    "Nathan Thomas"
+   ],
+   "head": "Texans will play Week 14 without both starting tackles, Aireontae Ersery and Trent Brown",
+   "plain": "Left tackle Ersery has a Grade 2 groin strain from the loss to Pittsburgh (ESPN's Jeremy Fowler) and is expected to miss at least a few games, per KPRC 2's Aaron Wilson. Right tackle Brown had surgery on a dislocated finger; he is out Sunday but expected back this season. Nathan Thomas took over at left tackle when Ersery went down, and Braden Smith is next up on the right. Neither starter practiced Wednesday or Thursday, and the report does not say either is going on injured reserve.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/texans-ots-aireontae-ersery-trent-brown-to-miss-week-14",
+   "gids": [
+    "00-0040745",
+    "00-0032071",
+    "00-0034836",
+    "00-0039422"
+   ]
+  },
+  {
+   "iso": "2026-12-10",
+   "date": "Dec 10",
+   "kind": "League",
+   "teams": [],
+   "players": [],
+   "head": "NFL will make early draft entrants give up their remaining college eligibility starting in 2027",
+   "plain": "A league memo obtained by Pro Football Talk's Mike Florio says underclassmen who ask to enter the draft must agree to renounce any college eligibility they have left, and after 72 hours they are treated as having entered for good. The change follows court fights this summer by 2026 draft-class players who tried to return to school for a fifth year. Players thinking about going back to college are told not to apply.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/nfl-to-require-early-draft-entrants-to-forfeit-college-eligibility",
+   "gids": []
+  },
   {
    "iso": "2026-12-09",
    "date": "Dec 9",
@@ -297,6 +372,68 @@
    "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-9-26",
    "gids": [
     "00-0038126"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Injury",
+   "teams": [
+    "CLE"
+   ],
+   "players": [
+    "Carson Schwesinger",
+    "Zaire Mitchell-Paden",
+    "Germaine Pratt"
+   ],
+   "head": "Browns put LB Carson Schwesinger on injured reserve with a broken leg",
+   "plain": "Schwesinger suffered a spiral fracture of his right tibia and fibula against the Bengals, which ends his season. Last year's Defensive Rookie of the Year ranks third in the NFL with 120 tackles and has five sacks and three forced fumbles; the Browns say he is the only player this season with at least 75 tackles and five sacks. To fill the spot, Cleveland moved TE Zaire Mitchell-Paden up from the practice squad and signed veteran LB Germaine Pratt to the practice squad.",
+   "source": "Cleveland Browns",
+   "url": "https://www.clevelandbrowns.com/news/browns-place-lb-carson-schwesinger-on-injured-reserve",
+   "gids": [
+    "00-0040579",
+    "00-0037340",
+    "00-0035697"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Injury",
+   "teams": [
+    "SF"
+   ],
+   "players": [
+    "Malik Mustapha",
+    "McKinnley Jackson"
+   ],
+   "head": "49ers put S Malik Mustapha on injured reserve and promote DL McKinnley Jackson",
+   "plain": "Mustapha broke his forearm in Week 13, as reported earlier this week; the team's announcement does not give a timeline. He had started eight of 12 games with 40 tackles and a career-high two interceptions. San Francisco filled the spot by moving Jackson up from the practice squad and signed CB Art Green to the practice squad.",
+   "source": "San Francisco 49ers",
+   "url": "https://www.49ers.com/news/49ers-promote-dl-mckinnley-jackson-place-s-malik-mustapha-on-the-injured-reserve-list-sign-cb-art-green-to-practice-squad",
+   "gids": [
+    "00-0039360",
+    "00-0039354"
+   ]
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "Dec 8",
+   "kind": "Coaching",
+   "teams": [
+    "DAL"
+   ],
+   "players": [
+    "Brian Schottenheimer",
+    "Bill Belichick"
+   ],
+   "head": "Jerry Jones confirms Brian Schottenheimer will coach the rest of the season, and Dallas is floated for Bill Belichick",
+   "plain": "After Monday's 26-point loss in Seattle, the worst of Schottenheimer's tenure, Jones said \"We got four games to go\" and that changing coaches now would not help the team play better. Schottenheimer is 12-18-1, and the Cowboys are expected to miss the playoffs for a third straight year, so 2027 is not secure. Belichick, now at North Carolina, has drawn renewed NFL interest, and one executive mentioned Dallas as a possible landing spot if the job opens.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/jerry-jones-confirms-support-of-brian-schottenheimer-cowboys-floated-as-bill-belichick-suitor",
+   "gids": [
+    "",
+    ""
    ]
   },
   {
