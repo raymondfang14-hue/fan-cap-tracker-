@@ -1,6 +1,165 @@
 {
- "asOf": "2026-12-11",
+ "asOf": "2026-12-12",
  "moves": [
+  {
+   "iso": "2026-12-11",
+   "date": "Dec 11",
+   "kind": "Extension",
+   "teams": [
+    "DET"
+   ],
+   "players": [
+    "Sam LaPorta"
+   ],
+   "head": "Lions give TE Sam LaPorta a four-year, $76 million extension through 2030",
+   "plain": "ESPN's Jeremy Fowler reports the deal is worth $76 million over four years, with $37 million fully guaranteed and $43 million guaranteed in all; the Lions often build in guarantees that vest early. LaPorta was in the last year of the rookie deal he signed as a 2023 second-round pick, and the team says the extension runs through 2030. That works out to $19 million a year (calculated from $76 million over four years; the report does not give the yearly figure). Detroit keeps its starting tight end out of free agency this spring.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/lions-sam-laporta-agree-on-extension",
+   "gids": [
+    "00-0039065"
+   ]
+  },
+  {
+   "iso": "2026-12-11",
+   "date": "Dec 11",
+   "kind": "Extension",
+   "teams": [
+    "ATL"
+   ],
+   "players": [
+    "Jake Moody"
+   ],
+   "head": "Falcons give K Jake Moody a two-year, $6 million extension through 2028",
+   "plain": "Atlanta signed Moody off Baltimore's practice squad in November after releasing Nick Folk, and he has made all three field goals and all four extra points in three games, per the team. NFL Network's Mike Garafolo puts the extension at $6 million, and CBS Sports lists it as running through 2028. He was set to be a free agent after this season. Guarantees were not reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/falcons-extend-k-jake-moody",
+   "gids": [
+    "00-0038562"
+   ]
+  },
+  {
+   "iso": "2026-12-11",
+   "date": "Dec 11",
+   "kind": "Signing",
+   "teams": [
+    "DET"
+   ],
+   "players": [
+    "Bobby Wagner"
+   ],
+   "head": "Lions sign LB Bobby Wagner to the active roster from the practice squad",
+   "plain": "Wagner, 36 and in his 15th season, spent Week 13 on Detroit's practice squad and is expected to make his Lions debut Sunday against the Titans, per NFL Network's Ian Rapoport. Detroit is thin at linebacker: Jack Campbell is out with a serious neck injury, rookie Jimmy Rolder is on injured reserve and Malcolm Rodriguez hurt his ankle on Thanksgiving. No terms were reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/lions-sign-bobby-wagner-to-active-roster",
+   "gids": [
+    "00-0029255"
+   ]
+  },
+  {
+   "iso": "2026-12-11",
+   "date": "Dec 11",
+   "kind": "Injury",
+   "teams": [
+    "NO"
+   ],
+   "players": [
+    "CJ Donaldson",
+    "Cedric Tillman"
+   ],
+   "head": "Saints put RB CJ Donaldson on injured reserve and sign WR Cedric Tillman from the practice squad",
+   "plain": "Donaldson, an undrafted rookie from Ohio State, is one of six running backs New Orleans has used this season, and Pro Football Rumors says he looks likely to finish the year on injured reserve; CBS Sports lists a knee injury. Tillman moves up from the practice squad to the 53-man roster to take the open spot.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-11-26",
+   "gids": [
+    "00-0041326",
+    "00-0038979"
+   ]
+  },
+  {
+   "iso": "2026-12-11",
+   "date": "Dec 11",
+   "kind": "Injury",
+   "teams": [
+    "CHI"
+   ],
+   "players": [
+    "Josh Blackwell"
+   ],
+   "head": "Bears put CB Josh Blackwell on injured reserve with an ankle injury",
+   "plain": "Chicago placed Blackwell on injured reserve, per the NFL.com roundup, and CBS Sports lists the injury as his ankle. Injured reserve means he misses at least four games.",
+   "source": "CBS Sports",
+   "url": "https://www.cbssports.com/nfl/transactions/",
+   "gids": [
+    "00-0037129"
+   ]
+  },
+  {
+   "iso": "2026-12-11",
+   "date": "Dec 11",
+   "kind": "Release",
+   "teams": [
+    "IND"
+   ],
+   "players": [
+    "Cameron Mitchell"
+   ],
+   "head": "Colts waive DB Cameron Mitchell",
+   "plain": "Indianapolis waived Mitchell from injured reserve, per the NFL.com roundup, and the Colts' own transaction page lists the move. The report does not name his injury or say whether an injury settlement is planned.",
+   "source": "Indianapolis Colts",
+   "url": "https://www.colts.com/team/transactions",
+   "gids": [
+    "00-0038585"
+   ]
+  },
+  {
+   "iso": "2026-12-11",
+   "date": "Dec 11",
+   "kind": "Injury",
+   "teams": [
+    "NYG"
+   ],
+   "players": [
+    "Jaxson Dart",
+    "J.J. McCarthy",
+    "Jameis Winston"
+   ],
+   "head": "Giants QB Jaxson Dart is highly unlikely to return for the playoffs",
+   "plain": "Dart tore his MCL and meniscus in Week 2 and had knee surgery in late September that also fixed PCL damage, with a four-to-six-month recovery window. ESPN's Jordan Raanan says a playoff return is highly unlikely and the Giants are taking the long view, with Dart expected back as the starter in 2027. J.J. McCarthy, who has won four of his six starts, stays the starter, and Jameis Winston would play only if McCarthy is hurt.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/giants-qb-jaxson-dart-highly-unlikely-to-return-in-playoffs",
+   "gids": [
+    "00-0040691",
+    "00-0039923",
+    "00-0031503"
+   ]
+  },
+  {
+   "iso": "2026-12-10",
+   "date": "Dec 10",
+   "kind": "Game",
+   "teams": [
+    "MIN",
+    "NE"
+   ],
+   "players": [
+    "Jordan Mason",
+    "Jacob Thomas",
+    "Kirk Cousins",
+    "Tommy DeVito",
+    "Gavin Bartholomew"
+   ],
+   "head": "Vikings hold off the Patriots 10-9 for their first Thursday night road win since 1978",
+   "plain": "Jordan Mason's 3-yard touchdown run in the third quarter was the game's only touchdown, and rookie Jacob Thomas intercepted Tommy DeVito with 1:18 left to seal it, even though Kirk Cousins turned the ball over three times. Minnesota is 10-3 with three straight wins and New England falls to 7-6. Vikings TE Gavin Bartholomew has an MCL sprain and will miss the next few weeks, per NFL Network's Ian Rapoport.",
+   "source": "theScore (AP)",
+   "url": "https://www.thescore.com/nfl/news/3680943/vikings-hang-on-vs-patriots-for-1-st-thursday-night-road-win-since-1978",
+   "gids": [
+    "00-0037525",
+    "00-0041354",
+    "00-0029604",
+    "00-0038476",
+    "00-0040215"
+   ]
+  },
   {
    "iso": "2026-12-10",
    "date": "Dec 10",
@@ -75,6 +234,24 @@
    "source": "Pro Football Rumors",
    "url": "https://www.profootballrumors.com/2026/12/nfl-to-require-early-draft-entrants-to-forfeit-college-eligibility",
    "gids": []
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "Dec 9",
+   "kind": "Signing",
+   "teams": [
+    "HOU"
+   ],
+   "players": [
+    "Caleb Johnson"
+   ],
+   "head": "Texans sign LB Caleb Johnson to the active roster from the practice squad",
+   "plain": "Houston moved Johnson up from its practice squad to the 53-man roster, per the Pro Football Rumors transaction list. No terms were reported.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-9-26",
+   "gids": [
+    "00-0036704"
+   ]
   },
   {
    "iso": "2026-12-09",
@@ -696,6 +873,24 @@
     "00-0032434",
     "00-0029685",
     "00-0037364"
+   ]
+  },
+  {
+   "iso": "2026-12-07",
+   "date": "Dec 7",
+   "kind": "Injury",
+   "teams": [
+    "DAL"
+   ],
+   "players": [
+    "L.T. Overton"
+   ],
+   "head": "Cowboys put rookie DT LT Overton on injured reserve with a torn pectoral muscle",
+   "plain": "Dallas put the fourth-round rookie on injured reserve on Monday, and ESPN's Todd Archer reports he tore a pectoral muscle in practice the week before. He is set to have surgery in the coming weeks.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/nfl-injury-rumors-trapilo-maye-overton-bartholomew",
+   "gids": [
+    "00-0040880"
    ]
   },
   {
