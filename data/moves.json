@@ -1,6 +1,275 @@
 {
- "asOf": "2026-12-12",
+ "asOf": "2026-12-13",
  "moves": [
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Injury",
+   "teams": [
+    "DET"
+   ],
+   "players": [
+    "Jahmyr Gibbs"
+   ],
+   "head": "Lions RB Jahmyr Gibbs is expected to miss Week 14 against the Titans with a low ankle sprain",
+   "plain": "Gibbs was carted off in Atlanta last Sunday and first looked day-to-day, but he was limited Friday and sore Saturday, per Ian Rapoport and Adam Schefter. Detroit is planning to play without him, with Isiah Pacheco just back from injured reserve.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/lions-likely-to-place-lt-penei-sewell-on-ir",
+   "gids": [
+    "00-0039139"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Coaching",
+   "teams": [
+    "PIT",
+    "NYJ"
+   ],
+   "players": [
+    "Mike Tomlin"
+   ],
+   "head": "The Steelers and the NFL read Mike Tomlin's old Steelers contract differently, which decides whether a team that hires him owes Pittsburgh compensation",
+   "plain": "Per ESPN's Adam Schefter, the deal ends either on Feb. 28, 2027 or when the Steelers' 2026 season ends; it does not run through 2027. The Jets are expected to be interested in the former Steelers coach, now an NBC analyst. Nothing has been agreed.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/mike-tomlins-steelers-contract-a-source-of-debate",
+   "gids": [
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-12",
+   "date": "Dec 12",
+   "kind": "Injury",
+   "teams": [
+    "DET"
+   ],
+   "players": [
+    "Penei Sewell",
+    "Joe Bachie",
+    "Isiah Pacheco"
+   ],
+   "head": "Lions put LT Penei Sewell and LB Joe Bachie on injured reserve and activate RB Isiah Pacheco",
+   "plain": "Sewell sprained his MCL in Atlanta; he will not need surgery, and Dan Campbell has given a six-week timetable, so a playoff return is the best case. Pacheco comes back from a back injury that had kept him on injured reserve since September.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-saturday-dec-12",
+   "gids": [
+    "00-0036880",
+    "00-0035895",
+    "00-0037197"
+   ]
+  },
+  {
+   "iso": "2026-12-12",
+   "date": "Dec 12",
+   "kind": "Release",
+   "teams": [
+    "PHI"
+   ],
+   "players": [
+    "A.J. Epenesa"
+   ],
+   "head": "Eagles waive LB A.J. Epenesa",
+   "plain": "Epenesa signed with Philadelphia in June. NFL Network's Mike Garafolo reported the move and the Eagles announced it the same day. Any team can claim him.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-saturday-dec-12",
+   "gids": [
+    "00-0036192"
+   ]
+  },
+  {
+   "iso": "2026-12-12",
+   "date": "Dec 12",
+   "kind": "Release",
+   "teams": [
+    "BAL",
+    "GB",
+    "LAC",
+    "NYG"
+   ],
+   "players": [
+    "K'Von Wallace",
+    "Jordon Riley",
+    "Theo Wease Jr.",
+    "Gregory Desrosiers"
+   ],
+   "head": "Ravens waive S K'Von Wallace, Packers release DT Jordon Riley, Chargers release WR Theo Wease Jr. and Giants waive RB Gregory Desrosiers",
+   "plain": "All four were cut to open roster spots before Week 14: Baltimore signed DT David Olajiga, Green Bay brought two players back from injured reserve, the Chargers signed CB Kyu Blu Kelly and the Giants activated RB Tyrone Tracy Jr.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-saturday-dec-12",
+   "gids": [
+    "00-0036395",
+    "00-0038506",
+    "00-0040311",
+    "00-0041376"
+   ]
+  },
+  {
+   "iso": "2026-12-12",
+   "date": "Dec 12",
+   "kind": "Injury",
+   "teams": [
+    "WAS"
+   ],
+   "players": [
+    "Luke McCaffrey",
+    "Austin Keys"
+   ],
+   "head": "Commanders put WR Luke McCaffrey on injured reserve and sign LB Austin Keys",
+   "plain": "McCaffrey has a neck injury and must miss at least four games. Keys, who was on the practice squad, takes his spot on the 53-man roster.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-saturday-dec-12",
+   "gids": [
+    "00-0039355",
+    "00-0040501"
+   ]
+  },
+  {
+   "iso": "2026-12-12",
+   "date": "Dec 12",
+   "kind": "Signing",
+   "teams": [
+    "BAL",
+    "LAC"
+   ],
+   "players": [
+    "David Olajiga",
+    "Kyu Blu Kelly"
+   ],
+   "head": "Ravens sign DT David Olajiga and Chargers sign CB Kyu Blu Kelly from their practice squads",
+   "plain": "Both move up to the 53-man roster for Week 14. Neither team gave contract terms; practice squad call-ups are usually paid the league minimum.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-12-26",
+   "gids": [
+    "00-0039938",
+    "00-0038381"
+   ]
+  },
+  {
+   "iso": "2026-12-12",
+   "date": "Dec 12",
+   "kind": "Injury",
+   "teams": [
+    "ATL",
+    "NYG",
+    "PHI",
+    "GB"
+   ],
+   "players": [
+    "Samson Ebukam",
+    "Tyrone Tracy Jr.",
+    "Tank Bigsby",
+    "Jonathan Ford",
+    "Jacob Monk"
+   ],
+   "head": "Falcons DE Samson Ebukam, Giants RB Tyrone Tracy Jr., Eagles RB Tank Bigsby and Packers DT Jonathan Ford and C Jacob Monk come off injured reserve",
+   "plain": "All five are back on the active roster for Week 14. Ebukam had a hamstring injury, Tracy a hamstring injury and Bigsby an abdomen injury.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-saturday-dec-12",
+   "gids": [
+    "00-0033945",
+    "00-0039384",
+    "00-0038555",
+    "00-0037094",
+    "00-0039817"
+   ]
+  },
+  {
+   "iso": "2026-12-12",
+   "date": "Dec 12",
+   "kind": "League",
+   "teams": [
+    "LAC"
+   ],
+   "players": [
+    "Justin Herbert",
+    "Mike McDaniel"
+   ],
+   "head": "Chargers QB Justin Herbert turned down an offer to call his own plays after Mike McDaniel was fired",
+   "plain": "Los Angeles fired its offensive coordinator after 12 games, and quarterbacks coach Shane Day took over play-calling instead. Herbert's contract runs through 2029 and includes a no-trade clause.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/bolts-justin-herbert-rejected-offer-to-replace-mike-mcdaniel-as-play-caller",
+   "gids": [
+    "00-0036355",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-12",
+   "date": "Dec 12",
+   "kind": "League",
+   "teams": [
+    "CHI"
+   ],
+   "players": [
+    "Caleb Williams"
+   ],
+   "head": "Bears could look at a non-traditional extension for QB Caleb Williams",
+   "plain": "Williams is eligible for a new deal after this season, and Chicago can keep him through 2028 by picking up his fifth-year option. No talks or figures have been reported; the report only weighs how such a deal could be built.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/bears-could-pursue-non-traditional-caleb-williams-extension",
+   "gids": [
+    "00-0039918"
+   ]
+  },
+  {
+   "iso": "2026-12-12",
+   "date": "Dec 12",
+   "kind": "League",
+   "teams": [
+    "JAX",
+    "DEN"
+   ],
+   "players": [
+    "J.K. Dobbins"
+   ],
+   "head": "RB J.K. Dobbins paid the Broncos back $2.5 million so they would let him go, and he is set to debut for the Jaguars on Monday",
+   "plain": "Dobbins had signed a two-year, $16 million deal with Denver with a $4 million signing bonus. Giving back part of that money got him released, and he signed with Jacksonville on Dec. 7.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/jaguars-rb-j-k-dobbins-paid-back-money-to-facilitate-broncos-departure",
+   "gids": [
+    "00-0036158"
+   ]
+  },
+  {
+   "iso": "2026-12-11",
+   "date": "Dec 11",
+   "kind": "Coaching",
+   "teams": [
+    "DAL"
+   ],
+   "players": [
+    "Scott Symons",
+    "J.J. Clark"
+   ],
+   "head": "Cowboys linebackers coach Scott Symons leaves to become Virginia Tech's defensive coordinator",
+   "plain": "Assistant J.J. Clark takes over Symons' duties for the rest of the season. It is the second Cowboys position coach this month to take a college coordinator job.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-friday-dec-11",
+   "gids": [
+    "",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-11",
+   "date": "Dec 11",
+   "kind": "Injury",
+   "teams": [
+    "NE"
+   ],
+   "players": [
+    "Drake Maye"
+   ],
+   "head": "Patriots QB Drake Maye is still \"a ways away\" from returning from his broken fibula, Mike Vrabel says",
+   "plain": "Maye is about three weeks into his recovery and did not need surgery. New England lost 10-9 to Minnesota on Thursday without him.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/nfl-injury-rumors-trapilo-maye-overton-bartholomew",
+   "gids": [
+    "00-0039851"
+   ]
+  },
   {
    "iso": "2026-12-11",
    "date": "Dec 11",

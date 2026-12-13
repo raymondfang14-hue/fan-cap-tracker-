@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.plainstatsnfl.com/</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.plainstatsnfl.com/contracts</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.plainstatsnfl.com/players</loc><lastmod>2026-12-12</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.plainstatsnfl.com/scores</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.plainstatsnfl.com/standings</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.plainstatsnfl.com/teams</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
@@ -102,6 +102,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/aidan-hutchinson</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/aj-brown</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/aj-cole</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/aj-epenesa</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/aj-terrell</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/akeem-davis-gaither</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/al-quadin-muhammad</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -375,6 +376,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/greg-dulcich</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/greg-newsome-ii</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/greg-van-roten</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/gregory-desrosiers</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/gregory-rousseau</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/grover-stewart</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/harold-landry</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -393,7 +395,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/isaiah-mcduffie</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/isaiah-pola-mao</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/isaiah-rodgers</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.plainstatsnfl.com/players/isiah-pacheco</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/isiah-pacheco</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/ivan-pace-jr</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jack-campbell</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jack-cochrane</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -403,7 +405,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/jadeveon-clowney</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jaelan-phillips</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jahan-dotson</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.plainstatsnfl.com/players/jahmyr-gibbs</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/jahmyr-gibbs</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jake-brendel</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jake-elliott</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jake-ferguson</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -483,6 +485,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/jordan-mason</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jordan-meredith</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jordan-stout</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/jordon-riley</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jordyn-brooks</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/joseph-ossai</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/josh-allen</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -504,7 +507,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/julian-love</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/justice-hill</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/justin-fields</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.plainstatsnfl.com/players/justin-herbert</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/justin-herbert</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/justin-jefferson-wr</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/justin-skule</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/justin-strnad</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -537,6 +540,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/ko-kieft</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/kolton-miller</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/kristian-fulton</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/kvon-wallace</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/kwity-paye</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/kyle-allen</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/kyle-hamilton</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -643,7 +647,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/patrick-ricard</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/patrick-surtain-ii</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/paulson-adebo</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.plainstatsnfl.com/players/penei-sewell</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/penei-sewell</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/percy-butler</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/pete-werner</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/peter-skoronski</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -688,7 +692,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/sam-howell</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/sam-laporta</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/samaje-perine</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.plainstatsnfl.com/players/samson-ebukam</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/samson-ebukam</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/samuel-cosmi</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/saquon-barkley</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/sean-rhyan</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -716,6 +720,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/tershawn-wharton</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/teven-jenkins</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/theo-jackson</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/theo-wease-jr</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/thomas-booker</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/thomas-incoom</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/tim-patrick</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -1070,6 +1075,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/atonio-mafi</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/austin-barber</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/austin-booker</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/austin-keys</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/azareyeh-thomas</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/barrett-carter</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/barryn-sorrell</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -1098,7 +1104,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/caleb-douglas</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/caleb-downs</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/caleb-lohner</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.plainstatsnfl.com/players/caleb-williams</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/caleb-williams</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/calen-bullock</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/calijah-kancey</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/cam-hart</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -1169,7 +1175,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/dondrea-tillman</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/donovan-ezeiruaku</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/dorian-williams</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.plainstatsnfl.com/players/drake-maye</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/drake-maye</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/drew-kendall</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/drew-stevens</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/dylan-fairchild</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -1203,7 +1209,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/isaiah-mcguire</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jack-kiser</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jack-sawyer</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.plainstatsnfl.com/players/jacob-monk</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/jacob-monk</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jacob-parrish</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jacob-rodriguez</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/jacob-thomas</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -1292,6 +1298,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/kurtis-rourke</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/kyle-mccord</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/kyle-monangai</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/kyu-blu-kelly</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/ladd-mcconkey</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/laiatu-latu</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/laken-tomlinson</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -1304,6 +1311,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/lt-overton</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/lucas-patrick</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/lukas-van-ness</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/luke-mccaffrey</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/luther-burden</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/maason-smith</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/makai-lemon</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -1393,6 +1401,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/stetson-bennett</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/steve-avila</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/taliese-fuaga</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/tank-bigsby</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/tanner-mckee</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/tanor-bortolini</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/tarheeb-still</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -1431,6 +1440,7 @@
   <url><loc>https://www.plainstatsnfl.com/players/tyrel-dodson</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/tyrion-ingram-dawkins</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/tyron-hopper</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.plainstatsnfl.com/players/tyrone-tracy-jr</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/upton-stout</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/ventrell-miller</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.plainstatsnfl.com/players/vernon-broughton</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
