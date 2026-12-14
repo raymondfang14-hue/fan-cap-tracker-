@@ -1,6 +1,512 @@
 {
- "asOf": "2026-12-13",
+ "asOf": "2026-12-14",
  "moves": [
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Game",
+   "teams": [
+    "BUF",
+    "GB"
+   ],
+   "players": [
+    "Josh Allen",
+    "Jordan Love"
+   ],
+   "head": "Bills come back from 17 points down to beat the Packers 40-37 on Josh Allen's 1-yard sneak with 24 seconds left",
+   "plain": "Allen threw four touchdown passes and an interception, and his sneak capped five straight touchdown drives. Jordan Love threw for 282 yards and three touchdowns and also ran one in, but Green Bay had no timeouts left for the last try. Buffalo is 11-2 and Green Bay falls to 7-6, out of the NFC North race.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-14-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0034857",
+    "00-0036264"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Game",
+   "teams": [
+    "SF",
+    "LAR"
+   ],
+   "players": [
+    "Brock Purdy",
+    "Matthew Stafford"
+   ],
+   "head": "49ers beat the Rams 27-12 and clinch the NFC West, the NFL's first playoff spot this season",
+   "plain": "Brock Purdy threw for 217 yards and two touchdowns, and Matthew Stafford threw two interceptions as the Rams went 0 for 3 in the red zone. It is San Francisco's earliest NFC West title since 2011, and the 12-1 49ers are guaranteed a home playoff game. The Rams, without Puka Nacua and Davante Adams, fall to 7-6.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-14-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0037834",
+    "00-0026498"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Game",
+   "teams": [
+    "SEA",
+    "NYG"
+   ],
+   "players": [
+    "Sam Darnold",
+    "Jaxon Smith-Njigba"
+   ],
+   "head": "Sam Darnold throws five touchdowns with a perfect passer rating as the Seahawks rout the Giants 38-10",
+   "plain": "Darnold went 14 of 18 for 234 yards with no interceptions, tying Seattle's single-game record for touchdown passes; his 158.3 rating is the first perfect game of his career. Jaxon Smith-Njigba had 171 yards and three touchdowns, including a career-long 89-yarder. Seattle is 8-5 and the Giants, 7-5-1, still lead the NFC East.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-14-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0034869",
+    "00-0038543"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Game",
+   "teams": [
+    "LAC",
+    "LV"
+   ],
+   "players": [
+    "Justin Herbert",
+    "Oronde Gadsden II",
+    "Fernando Mendoza"
+   ],
+   "head": "Chargers score 41 against the Raiders in their first game since firing offensive coordinator Mike McDaniel",
+   "plain": "Justin Herbert threw a couple of touchdown passes, one to Oronde Gadsden II, plus an interception, with quarterbacks coach Shane Day now calling plays. Raiders rookie Fernando Mendoza was sacked five times and pressured 18 times. It finished 41-18, the Chargers' most points since 2021.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-14-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0036355",
+    "00-0040189",
+    "00-0041562"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Game",
+   "teams": [
+    "CIN",
+    "KC"
+   ],
+   "players": [
+    "Boye Mafe",
+    "Bryan Cook",
+    "Dexter Lawrence",
+    "Patrick Mahomes"
+   ],
+   "head": "Bengals beat the Chiefs 30-20 after an end-zone interception and a strip-sack touchdown",
+   "plain": "Former Chief Bryan Cook picked off Patrick Mahomes in the end zone to stop a late drive, and Dexter Lawrence then strip-sacked Mahomes in the end zone and recovered it for a touchdown. Boye Mafe had a sack and now leads the NFL with 13.5. Mahomes threw two interceptions for the second straight game; both teams are 9-4.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-14-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0038133",
+    "00-0037193",
+    "00-0035683",
+    "00-0033873"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Game",
+   "teams": [
+    "WAS",
+    "HOU"
+   ],
+   "players": [
+    "Sonny Styles",
+    "Jacory Croskey-Merritt",
+    "Jayden Daniels"
+   ],
+   "head": "Commanders beat the Texans 22-19 in overtime after a late Sonny Styles interception",
+   "plain": "The rookie linebacker picked off C.J. Stroud with under five minutes left and returned it 33 yards to set up Jayden Daniels' only touchdown pass, and a field goal won it in overtime. Jacory Croskey-Merritt ran for 130 yards on 17 carries while Daniels threw for just 79. Washington is 6-6-1, one game behind the 7-5-1 Giants in the NFC East; Houston falls to 5-8.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-14-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0041028",
+    "00-0040242",
+    "00-0039910"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Game",
+   "teams": [
+    "IND",
+    "PHI"
+   ],
+   "players": [
+    "Anthony Richardson",
+    "Joe Milton III"
+   ],
+   "head": "Anthony Richardson throws three touchdowns as the Colts shut out the Eagles 27-0",
+   "plain": "Richardson went 19 of 31 for 210 yards and ran nine times for 61 yards, twice converting on fourth down. Eagles QB Joe Milton III threw for 69 yards on 10 of 18 passing in his fifth career start. Both teams are 4-9; it was Indianapolis' first shutout since 2021.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-14-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0039164",
+    "00-0039398"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Game",
+   "teams": [
+    "DEN",
+    "NYJ"
+   ],
+   "players": [
+    "Bo Nix",
+    "Troy Franklin"
+   ],
+   "head": "Bo Nix leads another late comeback as the Broncos edge the Jets 24-22",
+   "plain": "With 24 seconds left, Nix hit Troy Franklin for 37 yards to set up the winning field goal. It was his league-leading sixth fourth-quarter comeback this season. Denver is 10-3 with a one-game lead in the AFC West; the Jets fall to 4-9.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-14-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0039732",
+    "00-0039868"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Game",
+   "teams": [
+    "CHI",
+    "MIA"
+   ],
+   "players": [
+    "Caleb Williams",
+    "Luther Burden III",
+    "Kyle McCord"
+   ],
+   "head": "Bears hold off the Dolphins 29-23 for their eighth straight win",
+   "plain": "Caleb Williams threw two touchdowns and an interception; the decisive score came when Luther Burden III ripped a deflected pass away from a defender and ran 58 yards. Dolphins QB Kyle McCord threw for a career-high 315 yards. Chicago is 11-2 and Miami 1-12.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-14-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0039918",
+    "00-0040735",
+    "00-0040014"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Game",
+   "teams": [
+    "DET",
+    "TEN"
+   ],
+   "players": [
+    "Jameson Williams"
+   ],
+   "head": "Jameson Williams scores twice as the Lions beat the Titans 31-24 without Jahmyr Gibbs",
+   "plain": "Williams had 132 receiving yards with a touchdown catch and a touchdown run. Detroit scored on five straight possessions and led 31-10 after three quarters. The Lions are 10-3 and Tennessee is 2-11.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-14-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0037240"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Game",
+   "teams": [
+    "CLE",
+    "ATL"
+   ],
+   "players": [
+    "Shedeur Sanders",
+    "Raheim Sanders"
+   ],
+   "head": "Shedeur Sanders completes 30 of 33 passes as the Browns beat the Falcons 27-13",
+   "plain": "Sanders threw for 235 yards and a touchdown to Harold Fannin Jr., and started the day 16 for 16. Raheim Sanders ran 24 times for 107 yards and two touchdowns with Quinshon Judkins out with a concussion. Cleveland is 8-5 and Atlanta 3-10.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-14-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0040668",
+    "00-0040466"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Game",
+   "teams": [
+    "CAR",
+    "NO"
+   ],
+   "players": [
+    "Chuba Hubbard",
+    "Bryce Young"
+   ],
+   "head": "Panthers score 52 to beat the Saints 52-35 and knock them out of the playoff race",
+   "plain": "Chuba Hubbard carried a career-high 31 times for 174 yards and three touchdowns, and Bryce Young threw a career-high four touchdown passes. The 52 points tie Carolina's franchise record. The Panthers are 7-6 with a two-game lead in the NFC South; New Orleans is 3-10 and eliminated.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-14-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0036555",
+    "00-0039150"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Game",
+   "teams": [
+    "TB",
+    "BAL"
+   ],
+   "players": [
+    "Baker Mayfield",
+    "Cade Otton",
+    "Ted Hurst"
+   ],
+   "head": "Baker Mayfield's 10-yard touchdown to Cade Otton as time expired gives the Buccaneers a 33-32 win over the Ravens",
+   "plain": "Mayfield threw for 306 yards and four touchdowns, and rookie Ted Hurst had six catches for a career-high 75 yards and two scores. Tampa Bay is 5-8; Baltimore has lost eight straight and falls to 4-9.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/2026-nfl-season-week-14-what-we-learned-from-sunday-s-games",
+   "gids": [
+    "00-0034855",
+    "00-0038129",
+    "00-0041048"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Injury",
+   "teams": [
+    "GB"
+   ],
+   "players": [
+    "Tucker Kraft"
+   ],
+   "head": "Packers TE Tucker Kraft is carted off with a knee injury, but Matt LaFleur says he did not tear his ACL",
+   "plain": "Kraft was ruled out at the start of the second half against Buffalo. LaFleur gave no timeline after the game.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/notable-injuries-news-sunday-week-14-games-2026",
+   "gids": [
+    "00-0038996"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Injury",
+   "teams": [
+    "CHI"
+   ],
+   "players": [
+    "Devin Bush"
+   ],
+   "head": "Bears LB Devin Bush is carted off with a knee injury against Miami",
+   "plain": "Bush was ruled out after leaving on a cart; no further update was given. Chicago also lost defensive back Cam Lewis to an ankle injury in the game.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/notable-injuries-news-sunday-week-14-games-2026",
+   "gids": [
+    "00-0035525"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "League",
+   "teams": [
+    "DET",
+    "TEN"
+   ],
+   "players": [
+    "Chuck Clark",
+    "J.C. Latham"
+   ],
+   "head": "Lions S Chuck Clark is ejected for throwing a punch at Titans OT JC Latham",
+   "plain": "Clark was thrown out in the second quarter of Detroit's win. Latham did not return and was listed with a shoulder injury. A fine or suspension has not been reported.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/notable-injuries-news-sunday-week-14-games-2026",
+   "gids": [
+    "00-0033294",
+    "00-0039731"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Injury",
+   "teams": [
+    "KC"
+   ],
+   "players": [
+    "Patrick Mahomes"
+   ],
+   "head": "Chiefs QB Patrick Mahomes hurt his hamstring late in the loss to Cincinnati but says he will be ready next week",
+   "plain": "Mahomes told reporters the extra day off will help and that he expects to be ready to go. Kansas City is 9-4.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/notable-injuries-news-sunday-week-14-games-2026",
+   "gids": [
+    "00-0033873"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Coaching",
+   "teams": [
+    "ATL"
+   ],
+   "players": [
+    "Andy Dalton",
+    "Kevin Stefanski"
+   ],
+   "head": "Falcons will keep Andy Dalton as their starting quarterback, Kevin Stefanski says",
+   "plain": "Dalton made his first start for Atlanta in the loss to Cleveland, filling in for Michael Penix Jr., who is on injured reserve. The Falcons host Tampa Bay in Week 15.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/notable-injuries-news-sunday-week-14-games-2026",
+   "gids": [
+    "00-0027973",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Injury",
+   "teams": [
+    "NO"
+   ],
+   "players": [
+    "Tyler Shough",
+    "Spencer Rattler"
+   ],
+   "head": "Saints QB Tyler Shough is not expected back for Week 15, so Spencer Rattler likely starts again",
+   "plain": "Kellen Moore said so after Sunday's loss to Carolina. New Orleans has chosen not to put Shough on injured reserve while his throwing shoulder heals.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/saints-will-not-place-tyler-shough-on-ir",
+   "gids": [
+    "00-0040743",
+    "00-0039376"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "League",
+   "teams": [
+    "DAL"
+   ],
+   "players": [
+    "George Pickens"
+   ],
+   "head": "Cowboys WR George Pickens is a \"50-50\" bet to stay in Dallas, per ESPN",
+   "plain": "Pickens is playing 2026 on a $27.3 million franchise tag, and a second tag would be worth about $32.8 million. ESPN's Jeremy Fowler expects his next deal to pay more than $30 million a year, from Dallas or another team. The Cowboys can tag only one of Pickens and CB Joey Porter Jr.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/cowboys-wr-george-pickens-50-50-to-stay-in-dallas",
+   "gids": [
+    "00-0037247"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "League",
+   "teams": [
+    "NYJ"
+   ],
+   "players": [
+    "Breece Hall",
+    "Braelon Allen"
+   ],
+   "head": "Jets could consider trading RB Breece Hall after Braelon Allen's breakout, per ESPN",
+   "plain": "Allen took over during Hall's five-game injury absence and is averaging 4.9 yards per carry to Hall's 3.5. Hall signed a three-year, $45 million extension in May, which the report says would make a trade hard. Nothing has been decided.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/jets-could-consider-breece-hall-trade-after-braelon-allen-breakout",
+   "gids": [
+    "00-0038120",
+    "00-0039794"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Coaching",
+   "teams": [
+    "LAC"
+   ],
+   "players": [
+    "Jim Harbaugh",
+    "Justin Herbert"
+   ],
+   "head": "Chargers face big decisions on coach Jim Harbaugh and QB Justin Herbert after the season, per NFL Network",
+   "plain": "Ian Rapoport reports no decisions have been made, but a poor finish could lead Los Angeles to a full rebuild. That would include a fresh look at the quarterback position. The Chargers are on track for a high draft pick.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/chargers-have-decision-to-make-with-hc-jim-harbaugh-qb-justin-herbert",
+   "gids": [
+    "",
+    "00-0036355"
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Coaching",
+   "teams": [
+    "WAS"
+   ],
+   "players": [
+    "Dan Quinn"
+   ],
+   "head": "Commanders will keep coach Dan Quinn for the rest of the season and decide his future after it",
+   "plain": "NFL Network's Ian Rapoport says Quinn stays through the year. Washington is 6-6-1 and can still catch the Giants in the NFC East; missing the playoffs again could lead to a change.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/commanders-will-decide-on-hc-dan-quinns-future-after-2026-season",
+   "gids": [
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "Coaching",
+   "teams": [
+    "PHI"
+   ],
+   "players": [
+    "Nick Sirianni",
+    "Sean McDermott"
+   ],
+   "head": "Eagles coach Nick Sirianni is on the hot seat, and executives name Sean McDermott as a possible replacement",
+   "plain": "Philadelphia was 4-9 before Sunday's 27-0 loss to Indianapolis, with Jalen Hurts out since Week 5. Several executives told Casino.org's Jason La Canfora that McDermott, the former Bills coach, is a name to watch, and Fox Sports' Ralph Vacchiano heard the same. Sirianni has not been fired.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/eagles-hc-nick-sirianni-on-hot-seat-sean-mcdermott-seen-as-possible-sirianni-replacement",
+   "gids": [
+    "",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "League",
+   "teams": [],
+   "players": [],
+   "head": "NFL teams expect the 2027 salary cap to land between $315 million and $325 million",
+   "plain": "The cap is $301.2 million this season. Per The Ringer's Tom Pelissero, the league will give teams an official projection next month, and the final figure is set around the Combine. A higher cap gives every team more room to spend in free agency, which opens March 9.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/nfl-teams-estimate-2027-salary-cap-range-of-315mm-325mm",
+   "gids": []
+  },
   {
    "iso": "2026-12-13",
    "date": "Dec 13",
