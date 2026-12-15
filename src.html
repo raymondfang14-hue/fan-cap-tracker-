@@ -1743,7 +1743,7 @@ tr[data-p]:focus-visible,tr[data-team]:focus-visible,td[data-team]:focus-visible
       <div class="sechead"><div><span class="eyebrow" id="gm-st-eb">Standings</span><h2 class="sec" id="gm-st-title">Division standings</h2></div></div>
       <div id="gm-st-box"></div>
       <div class="tw"><table class="t" id="gm-st"></table></div>
-      <p class="note">Div and Conf are records against division and conference opponents. Proj. is the model's average final record; Playoffs is how often the team made the field in the model's simulated seasons. Tap a team for its page.</p>
+      <p class="note">Div and Conf are records against division and conference opponents. Proj. is the model's average final record; Playoffs is how often the team made the field in the model's simulated seasons (&lt;0.1%: still mathematically alive; Out: eliminated). Tap a team for its page.</p>
     </div>
     <div data-sp="seeds" class="grid2">
       <div class="panel"><div><span class="eyebrow">Seeds 1 to 4 are division leaders</span><h2 class="sec">If the season ended today</h2></div><div class="gseeds" id="gm-seed-now"></div><p class="note">Ties use the main NFL tiebreakers in simplified form: head-to-head, division record, conference record, then strength of victory.</p></div>
@@ -6918,7 +6918,7 @@ function renderStandings() {
     const ids = ord(TEAMS.filter(t => t.div === d).map(t => t.id));
     return `<tr class="gm-div" data-s="${esc((d + ' ' + ids.map(id => TB[id].city + ' ' + TB[id].name + ' ' + id).join(' ')).toLowerCase())}"><td colspan="${cols.length}">${esc(d)}</td></tr>` +
       ids.map(id => { const x = T[id], t = TB[id], df = x.pf - x.pa;
-        return `<tr tabindex="0" data-team="${id}" data-s="${esc(teamHay(t))}"><td><span class="pn">${crest(id, 20)}${esc(t.city)} ${esc(t.name)}${x.seed ? ` <small class="note">${x.seed}</small>` : ''}</span></td><td class="r">${x.w}</td><td class="r">${x.l}</td><td class="r">${x.t}</td><td class="r">${pctOf(x).toFixed(3).replace(/^0/, '')}</td><td class="r">${x.pf}</td><td class="r">${x.pa}</td><td class="r"><span class="${df > 0 ? 'down' : df < 0 ? 'up' : ''}">${df > 0 ? '+' : ''}${df}</span></td><td class="r">${gRec(x.dw, x.dl, x.dt)}</td><td class="r">${gRec(x.cw, x.cl, x.ct)}</td><td class="r">${gRec(x.hw, x.hl, x.ht)}</td><td class="r">${gRec(x.aw, x.al, x.at)}</td><td class="r">${esc(x.strk || '—')}</td><td class="r">${esc(x.l5 || '—')}</td><td class="r">${Math.round(x.pw)}-${Math.round(x.pl)}</td><td class="r"><b>${gPct(x.po)}</b></td></tr>`; }).join('');
+        return `<tr tabindex="0" data-team="${id}" data-s="${esc(teamHay(t))}"><td><span class="pn">${crest(id, 20)}${esc(t.city)} ${esc(t.name)}${x.seed ? ` <small class="note">${x.seed}</small>` : ''}</span></td><td class="r">${x.w}</td><td class="r">${x.l}</td><td class="r">${x.t}</td><td class="r">${pctOf(x).toFixed(3).replace(/^0/, '')}</td><td class="r">${x.pf}</td><td class="r">${x.pa}</td><td class="r"><span class="${df > 0 ? 'down' : df < 0 ? 'up' : ''}">${df > 0 ? '+' : ''}${df}</span></td><td class="r">${gRec(x.dw, x.dl, x.dt)}</td><td class="r">${gRec(x.cw, x.cl, x.ct)}</td><td class="r">${gRec(x.hw, x.hl, x.ht)}</td><td class="r">${gRec(x.aw, x.al, x.at)}</td><td class="r">${esc(x.strk || '—')}</td><td class="r">${esc(x.l5 || '—')}</td><td class="r">${Math.round(x.pw)}-${Math.round(x.pl)}</td><td class="r"><b>${x.out ? 'Out' : gPct(x.po)}</b></td></tr>`; }).join('');
   }).join('');
   $('#gm-st').innerHTML = head + `<tbody>${body}</tbody>`;
   applyTF($('#gm-st'));
@@ -6983,15 +6983,15 @@ function renderGProj() {
   renderPlayoffPicture();
   renderRoot();
   ['AFC', 'NFC'].forEach(c => { const L = ids.filter(id => TB[id].div.startsWith(c)).sort((a, b) => T[b].po - T[a].po);
-    $('#gm-odds-' + c).innerHTML = L.map((id, i) => `<button type="button" class="ob" data-team="${id}"><span class="rk">${i + 1}</span><span class="nm">${crest(id, 18)}<span>${esc(TB[id].name)}</span></span><span class="track"><i style="width:${T[id].po.toFixed(1)}%"></i></span><span class="val">${gPct(T[id].po)}</span></button>`).join(''); });
+    $('#gm-odds-' + c).innerHTML = L.map((id, i) => `<button type="button" class="ob" data-team="${id}"><span class="rk">${i + 1}</span><span class="nm">${crest(id, 18)}<span>${esc(TB[id].name)}</span></span><span class="track"><i style="width:${T[id].po.toFixed(1)}%"></i></span><span class="val">${T[id].out ? 'Out' : gPct(T[id].po)}</span></button>`).join(''); });
   const V = { name: id => TB[id].city + TB[id].name, elo: id => T[id].elo, now: id => (T[id].w + T[id].t / 2) / Math.max(1, T[id].w + T[id].l + T[id].t), pw: id => T[id].pw, dv: id => T[id].dv, po: id => T[id].po, by: id => T[id].by, cf: id => T[id].cf, sb: id => T[id].sb };
   const rows = [...ids].sort((a, b) => { const x = V[gm.ps](a), y = V[gm.ps](b); return (typeof x === 'string' ? x.localeCompare(y) : x - y) * gm.pd || T[b].po - T[a].po; });
   const th = ([k, l, cls]) => `<th class="${cls}"${gm.ps === k ? ` aria-sort="${gm.pd < 0 ? 'descending' : 'ascending'}"` : ''}><button type="button" data-gps="${k}">${l}</button></th>`;
   $('#gm-pt').innerHTML = `<thead><tr>${GPCOLS.map(th).join('')}</tr></thead><tbody>${rows.map(id => { const x = T[id], t = TB[id];
-    return `<tr tabindex="0" data-team="${id}" data-s="${esc(teamHay(t))}"><td><span class="pn">${crest(id, 20)}${esc(t.city)} ${esc(t.name)}</span></td><td class="r">${x.elo} <small class="note">${ord(x.eloRk)}</small></td><td class="r">${gRec(x.w, x.l, x.t)}</td><td class="r"><b>${x.pw.toFixed(1)}-${x.pl.toFixed(1)}</b></td><td class="r">${gPct(x.dv)}</td><td class="r"><span class="pscore" style="--pc:${pColor(x.po / 100)}">${gPct(x.po)}</span></td><td class="r">${gPct(x.by)}</td><td class="r">${gPct(x.cf)}</td><td class="r">${gPct(x.sb)}</td></tr>`; }).join('')}</tbody>`;
+    return `<tr tabindex="0" data-team="${id}" data-s="${esc(teamHay(t))}"><td><span class="pn">${crest(id, 20)}${esc(t.city)} ${esc(t.name)}</span></td><td class="r">${x.elo} <small class="note">${ord(x.eloRk)}</small></td><td class="r">${gRec(x.w, x.l, x.t)}</td><td class="r"><b>${x.pw.toFixed(1)}-${x.pl.toFixed(1)}</b></td><td class="r">${gPct(x.dv)}</td><td class="r"><span class="pscore" style="--pc:${pColor(x.po / 100)}">${x.out ? 'Out' : gPct(x.po)}</span></td><td class="r">${gPct(x.by)}</td><td class="r">${gPct(x.cf)}</td><td class="r">${gPct(x.sb)}</td></tr>`; }).join('')}</tbody>`;
   applyTF($('#gm-pt'));
   $('#gm-pt-eb').textContent = `${GPROJ.sims.toLocaleString()} simulated seasons · updated ${gShort(GPROJ.asOf)}`;
-  $('#gm-pt-note').textContent = 'Rating is the team\'s Elo rating (1505 is average; the number beside it is its rank). Proj. record is the average final record across the simulations. Division, Playoffs, No. 1 seed, Conf. title and Super Bowl are the share of simulated seasons in which that happened.';
+  $('#gm-pt-note').textContent = 'Rating is the team\'s Elo rating (1505 is average; the number beside it is its rank). Proj. record is the average final record across the simulations. Division, Playoffs, No. 1 seed, Conf. title and Super Bowl are the share of simulated seasons in which that happened. <0.1% means it happened in almost none of them but is still mathematically possible; 0% and Out mean it can no longer happen.';
   $('#gm-how-body').innerHTML = `<p class="note">The model is PlainStats' own, built only from game results (nflverse). It does not use betting lines.</p>
     <ul class="note" style="display:grid;gap:4px;list-style:disc;padding-left:18px">
       <li><b>Team ratings:</b> every team has an Elo rating built from every game since 1999. A win takes points from the loser; a bigger margin moves more points, and beating a weaker team moves fewer. Ratings drift ${Math.round(M.regress * 100)}% back toward average each offseason.</li>
@@ -7020,7 +7020,8 @@ function rootHTML(id, full) {
     return `<li><a href="${gameHref(gid)}">${crest(fav, 22)}<span><b>The ${esc(TB[fav].name)} over the ${esc(TB[other].name)}</b><small>${gPct(yes)} if the ${esc(TB[fav].name)} win · ${gPct(no)} if not</small></span><span class="rf-d">+${(yes - no).toFixed(1)}</span></a></li>`; });
   let lead;
   if (x.po >= 99.95) lead = `The ${nm} made the playoffs in every simulated season, so no game this week changes much for them.`;
-  else if (x.po < 0.05) lead = `The ${nm} missed the playoffs in nearly every simulated season, so no game this week changes much for them.`;
+  else if (GPROJ.teams && GPROJ.teams[id] && GPROJ.teams[id].out) lead = `The ${nm} are eliminated: even winning every remaining game would not get them in.`;
+  else if (x.po < 0.05) lead = `The ${nm} missed the playoffs in nearly every simulated season (they are not eliminated yet), so no game this week changes much for them.`;
   else if (!root.length) lead = `No other game this week moves the ${nm}' chances by a point or more.`;
   else lead = '';
   const path = full && x.left ? `<div class="rf-path"><span class="rf-k">Playoff chance by wins in their last ${x.left} game${x.left > 1 ? 's' : ''}</span><div class="obars">${x.path.map(([w, ns, po]) => {

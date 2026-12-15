@@ -1631,7 +1631,9 @@ def team_playoffs(t, n=5, heading=True):
     if not x or not x.get('left'):
         return None, None, ''
     wk, sims, po = root_weeks(R), PROJ.get('sims') or 10000, x['po']
-    sent = (f"The PlainStats game model gives the {full} a {odds_pct(po)} chance to make the playoffs, from {sims:,} simulations "
+    out = ((PROJ.get('teams') or {}).get(tid) or {}).get('out')   # eliminated: even winning out cannot get them in
+    sent = (f"The {full} are out of the playoff race: even winning every remaining game would not get them in (updated {md(PROJ['asOf'])})." if out else
+            f"The PlainStats game model gives the {full} a {odds_pct(po)} chance to make the playoffs, from {sims:,} simulations "
             f"of the rest of the season (updated {md(PROJ['asOf'])}).")
     own = []
     for gid, w, l in x.get('own') or []:
@@ -1646,14 +1648,16 @@ def team_playoffs(t, n=5, heading=True):
     picks = [root_pick(tid, r) for r in (x.get('root') or [])[:n]]
     if po >= 99.95:
         rs = f"The {nick} made the playoffs in every simulated season, so no game in {wk} changes much for them."
+    elif out:
+        rs = f"The {nick} are eliminated, so no game in {wk} changes their playoff chances."
     elif po < 0.05:
-        rs = f"The {nick} missed the playoffs in nearly every simulated season, so no game in {wk} changes much for them."
+        rs = f"The {nick} missed the playoffs in nearly every simulated season (they are not eliminated yet), so no game in {wk} changes much for them."
     elif not picks:
         rs = f"No other game in {wk} moves the {nick}' chances by a point or more."
     else:
         rs = f"{nick} fans should root for " + '; '.join(p[0] for p in picks[:3]) + '.'
     rare = sims / 100
-    path = ''.join(f"<li>Win {w} of {x['left']}: {'too rare to say' if ns < rare else odds_pct(v)}</li>" for w, ns, v in x.get('path') or [])
+    path = ''.join(f"<li>Win {w} of {x['left']}: {'too rare to say' if ns < rare else esc(odds_pct(v))}</li>" for w, ns, v in x.get('path') or [])
     html = ((f'<h2>{esc(nick)} playoff chances and who to root for</h2>' if heading else '')
             + f'<p>{esc(sent)} {esc(" ".join(own))}</p>'
             + (f'<h3>Who to root for in {esc(wk)}</h3><ul class="list">{"".join(p[1] for p in picks)}</ul>' if picks else f'<p>{esc(rs)}</p>')

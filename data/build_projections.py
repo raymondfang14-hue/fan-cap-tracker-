@@ -197,6 +197,24 @@ for _ in range(SIMS):
     a_, n_ = champs['AFC'], champs['NFC']
     acc[a_ if random.random() < winp(E[a_] - E[n_]) else n_]['sb'] += 1
 
+# ---------- still possible? ----------
+# A share rounds to 0.0 when (almost) no simulated season got there, which is not the same as being eliminated: a 4-9 team
+# can still make it in a few of the 2^60 or so ways the season can end. A 0.0 is written as TINY (0.01, shown as "<0.1%")
+# unless a plain count of wins proves it impossible. The proof ignores tiebreakers and only counts teams that already have
+# more wins (ties count half) than the team can reach, so it never calls a live team out; some teams that are in fact out
+# (on tiebreakers or games between the teams ahead) still show <0.1%. A real 0 means mathematically eliminated.
+TINY = 0.01
+PTS0 = {t: R0[t]['w'] + 0.5 * R0[t]['t'] for t in TEAMS}
+def possible(t, mx):
+    """What team t can still reach if it ends with mx wins (ties count half): playoffs, division, No. 1 seed."""
+    above = [u for u in TEAMS if u != t and CONF[u] == CONF[t] and PTS0[u] > mx]   # sure to finish ahead of t
+    dv = not any(TEAMS[u] == TEAMS[t] for u in above)
+    wc_ahead = sum(max(0, sum(1 for u in above if TEAMS[u] == d) - 1) for d in {TEAMS[u] for u in TEAMS if CONF[u] == CONF[t]})
+    return {'po': dv or wc_ahead < 3, 'dv': dv, 'by': not above}
+MAXW = {t: PTS0[t] + n_left[t] for t in TEAMS}
+OK = {t: possible(t, MAXW[t]) for t in TEAMS}
+tiny = lambda v, ok: TINY if ok and v == 0 and left else v   # season over: the simulations are exact
+
 order = sorted(TEAMS, key=lambda t: -elo[t])
 teams = {}
 for t in TEAMS:
@@ -214,6 +232,10 @@ for t in TEAMS:
                 'strk': st, 'l5': ''.join(r['res'][-5:]), 'seed': now,
                 'pw': round(x['w'] / SIMS, 1), 'pl': round(x['l'] / SIMS, 1), 'pt': round(x['t'] / SIMS, 1),
                 'po': f('po'), 'dv': f('dv'), 'by': f('s1'), 'cf': f('cf'), 'sb': f('sb'), 'sd': [f('s%d' % i) for i in range(1, 8)]}
+    ok = OK[t]; x = teams[t]
+    for k, o in (('po', ok['po']), ('dv', ok['dv']), ('by', ok['by']), ('cf', ok['po']), ('sb', ok['po'])): x[k] = tiny(x[k], o)
+    x['sd'] = [tiny(v, ok['by'] if i == 0 else ok['dv'] if i < 4 else ok['po']) for i, v in enumerate(x['sd'])]
+    x['out'] = not ok['po']   # mathematically eliminated (proved by wins alone)
 def root_guide():
     """root: the coming week's games and, per team, the games to root for. Chances are shares of the simulated seasons, in %.
        games: [game_id, home, away, home team's win chance, swing in playoff chances summed over the teams it moves by a point or more]; teams[t]: po (playoff %), own [game_id, po if it wins, po if it
@@ -237,15 +259,17 @@ def root_guide():
             nh, na = g_hw[k], SIMS - g_hw[k]
             ph, pa = g_po[k][t], po_all - g_po[k][t]
             if t in (h, a):
-                own.append([k] + ([pc(ph, nh), pc(pa, na)] if t == h else [pc(pa, na), pc(ph, nh)]))
+                cw, cl = ([pc(ph, nh), pc(pa, na)] if t == h else [pc(pa, na), pc(ph, nh)])
+                own.append([k, tiny(cw, OK[t]['po']), tiny(cl, possible(t, MAXW[t] - 1)['po'])])
                 continue
             if nh < 200 or na < 200: continue
             ih, ia = pc(ph, nh), pc(pa, na)
             if abs(ih - ia) < 1: continue
+            ih, ia = tiny(ih, OK[t]['po']), tiny(ia, OK[t]['po'])
             root.append([k, h, ih, ia] if ih > ia else [k, a, ia, ih])
         root.sort(key=lambda r: -(r[2] - r[3]))
-        path = [[w, w_n[t][w], pc(w_po[t][w], w_n[t][w])] for w in range(n_left[t] + 1) if w_n[t][w]]
-        out['teams'][t] = {'po': round(100 * po_all / SIMS, 1), 'left': n_left[t], 'own': own, 'root': root[:5], 'path': path}
+        path = [[w, w_n[t][w], tiny(pc(w_po[t][w], w_n[t][w]), possible(t, PTS0[t] + w)['po'])] for w in range(n_left[t] + 1) if w_n[t][w]]
+        out['teams'][t] = {'po': tiny(round(100 * po_all / SIMS, 1), OK[t]['po']), 'left': n_left[t], 'own': own, 'root': root[:5], 'path': path}
     return out
 
 weeks = {int(g['week']) for g in cur}
