@@ -17,7 +17,7 @@ Goal: more users and more engagement on plainstatsnfl.com. The audit finds what 
 | Google Analytics 4 | Not readable from a session. Events are listed in README ("Analytics"). Ask the owner for numbers you need |
 | Newsletter (beehiiv), social accounts | Not readable. Ask the owner |
 | Bing | The Bing part at the end of the Monday `search-console` issue (`tools/bing_report.py`, secret `BING_WEBMASTER_API_KEY`, from Dec 14, 2026): clicks and impressions for the newest 7 days Bing has against the 7 before, top searches and pages, pages crawled and in the index. Bing data trails by 2 to 3 days. Do not ask the owner for Bing numbers unless that part says Bing did not answer |
-| Cadence | Weekly, every Monday after the Search Console issue (scheduled task "PlainStats weekly growth audit"). The owner does not do Reddit posts (Dec 9, 2026): never put Reddit in a plan |
+| Cadence | Weekly, every Tuesday afternoon (1:43 PM PT), after the Monday Search Console issue has posted (it often posts Tuesday morning) and the Tuesday weekly refresh (scheduled task "PlainStats weekly growth audit", moved from Monday on Dec 15, 2026). GA4 numbers to ask the owner for: sessions by default channel group, sessions by device category, engaged sessions and average engagement time per channel, sessions by session campaign and source for the week's post campaigns, and the key event / sign_up count, for the same 7 days as the Cloudflare part. The owner does not do Reddit posts (Dec 9, 2026): never put Reddit in a plan |
 | Site health | `tools/check_pages.py`, the GitHub Actions runs of `nflverse-refresh.yml`, `mcp__Vercel__get_runtime_errors` |
 | What shipped | `git log origin/main --since=<last audit date>` |
 
