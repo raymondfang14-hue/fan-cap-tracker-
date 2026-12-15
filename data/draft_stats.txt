@@ -68,3 +68,4 @@ fjohnson {"g":12,"tk":102,"tfl":7,"sk":3.5,"pbu":2,"qbh":3}
 jefferson {"g":12,"tk":61,"tfl":1,"pbu":10,"ff":1}
 rojas {"g":12,"int":2,"tk":93,"tfl":16.5,"sk":6.5,"pbu":5,"qbh":7,"ff":1}
 asimmons {"g":12,"pc":228,"pa":357,"py":3078,"ptd":28,"pint":6,"ra":29,"ry":15}
+acollins {"g":11,"ra":1,"ry":11,"rec":1,"rey":-8,"tk":27,"tfl":0.5,"pbu":11}
