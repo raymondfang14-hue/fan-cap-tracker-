@@ -859,11 +859,12 @@ def lm_norm(text):
     return '\n'.join(keep) if keep else text
 
 
-def lm_track(path, text):
-    """Record the page's hash; returns its date (kept when the text is unchanged, today otherwise)."""
+def lm_track(path, text, freeze=False):
+    """Record the page's hash; returns its date (kept when the text is unchanged, today otherwise). freeze: keep the stored
+    date even when the text changed (a past week's page gains only a link to the next week; Google expects it to stay settled)."""
     h = hashlib.sha1(lm_norm(text).encode('utf-8')).hexdigest()[:16]
     old = LM_OLD.get(path)
-    LM[path] = [h, old[1] if old and old[0] == h else TODAY]
+    LM[path] = [h, old[1] if old and (old[0] == h or freeze) else TODAY]
     return LM[path][1]
 
 
@@ -873,10 +874,10 @@ def page_path(rel):
     return '/' + re.sub(r'\.html$', '', rel)
 
 
-def write(rel, text):
+def write(rel, text, freeze=False):
     out = ROOT / rel
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text.replace(LM_TOKEN, lm_track(page_path(rel), text)), encoding='utf-8')
+    out.write_text(text.replace(LM_TOKEN, lm_track(page_path(rel), text, freeze)), encoding='utf-8')
 
 
 def player_name_link(p):
@@ -1516,6 +1517,22 @@ def wk_tiers_link():
     return f' · <a href="/weekly/team-tiers-week-{w}">Week {w} tiers, saved</a>' if w and (DATA / 'weekly' / f'tiers-{w}.json').exists() else ''
 
 
+def wk_newest(kind):
+    """The newest saved week of a weekly page kind (data/weekly/<kind>-<n>.json), or None."""
+    ws = [int(m.group(1)) for f in WEEKLY_DIR.glob(f'{kind}-*.json') for m in [re.fullmatch(rf'{kind}-(\d+)\.json', f.name)] if m] if WEEKLY_DIR.exists() else []
+    return max(ws, default=None)
+
+
+def wk_team_links():
+    """A line on team pages linking the newest static playoff picture, power rankings and Super Bowl odds pages (Dec 15 audit:
+    no indexed page linked them, so Google reached them only through /weekly)."""
+    parts = [f'<a href="/weekly/{pre}-week-{w}">{label}, week {w}</a>'
+             for kind, pre, label in (('picture', 'playoff-picture', 'Playoff picture'), ('power', 'power-rankings', 'Power rankings'),
+                                      ('odds', 'super-bowl-odds', 'Super Bowl odds'))
+             for w in [wk_newest(kind)] if w]
+    return f'<p class="note">This week across the league: {" · ".join(parts)}.</p>' if parts else ''
+
+
 def team_form(t):
     """(sentence, html) on where the team sits in the weekly tiers (data/tiers.json: EPA per play on offense and defense), or (None, '')."""
     all_t = TIERS.get('teams') or {}
@@ -1641,7 +1658,8 @@ def team_playoffs(t, n=5, heading=True):
             + (f'<h3>Playoff chance by wins in their last {x["left"]} games</h3><ul class="list">{path}</ul>' if path and x['left'] > 1 else '')
             + '<p class="note">Each chance is the share of simulated seasons in which the team made the playoffs, in the seasons where that game went each way. '
             'From the PlainStats Elo model on nflverse game results; no betting lines. "Too rare to say" means fewer than 1 in 100 simulated seasons ended that way. '
-            f'<a href="/projections/who-to-root-for?team={tid.lower()}">Open the guide in the app</a> to pick any team.</p>')
+            f'<a href="/projections/who-to-root-for?team={tid.lower()}">Open the guide in the app</a> to pick any team.</p>'
+            + wk_team_links())
     return sent, rs, html
 
 
@@ -2283,8 +2301,9 @@ def build_weekly_usage(w, d, have):
     top = (d['tUp'] or d['cUp'] or [None])[0]
     card = og_add('pages', f'weekly-usage-{w}', m='brand', c=OG_BRAND, e=f'Week {w} · {SEASON_YEAR}', t=f'Usage risers, week {w}', s='Target, carry and snap share',
                   n=pts(top['ds'] if top in d['tUp'] else top['dc']) if top else '', l=(f"{top['n']}, {tname(top['t'])}" if top else ''), x='PlainStats')
-    write(f'weekly/usage-risers-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card))
-    URLS.append((path, '0.6' if w == weeks[-1] else '0.4', 'weekly' if w == weeks[-1] else 'monthly'))
+    write(f'weekly/usage-risers-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card), freeze=w != weeks[-1])
+    if w == weeks[-1]:  # sitemap: newest week only (Dec 15 audit: Google turned down the weekly pages it read; past weeks stay up and linked)
+        URLS.append((path, '0.6', 'weekly'))
 
 
 def mv_html(m):
@@ -2353,8 +2372,9 @@ def build_weekly_tiers(w, d, have):
              faq_ld(faq), crumbs_ld(crumbs)]
     card = og_add('pages', f'weekly-tiers-{w}', m='brand', c=OG_BRAND, e=f'Week {w} · {SEASON_YEAR}', t=f'NFL team tiers, week {w}', s='Offense vs. defense EPA per play',
                   n=f"{tt[best][NK]:+.2f}", l=f"{LAB}, {TEAMS[best]['name']}", x='PlainStats')
-    write(f'weekly/team-tiers-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card))
-    URLS.append((path, '0.6' if w == weeks[-1] else '0.4', 'weekly' if w == weeks[-1] else 'monthly'))
+    write(f'weekly/team-tiers-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card), freeze=w != weeks[-1])
+    if w == weeks[-1]:  # sitemap: newest week only (Dec 15 audit: Google turned down the weekly pages it read; past weeks stay up and linked)
+        URLS.append((path, '0.6', 'weekly'))
 
 
 def build_weekly_power(w, d, have):
@@ -2402,8 +2422,9 @@ def build_weekly_power(w, d, have):
              faq_ld(faq), crumbs_ld(crumbs)]
     card = og_add('pages', f'weekly-power-{w}', m='brand', c=OG_BRAND, e=f'Week {w} · {SEASON_YEAR}', t=f'NFL power rankings, week {w}', s='All 32 teams by the numbers',
                   n=str(top['score']), l=f"power score, {TEAMS[top['id']]['name']} ({top['rec']})", x='PlainStats')
-    write(f'weekly/power-rankings-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card))
-    URLS.append((path, '0.6' if w == weeks[-1] else '0.4', 'weekly' if w == weeks[-1] else 'monthly'))
+    write(f'weekly/power-rankings-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card), freeze=w != weeks[-1])
+    if w == weeks[-1]:  # sitemap: newest week only (Dec 15 audit: Google turned down the weekly pages it read; past weeks stay up and linked)
+        URLS.append((path, '0.6', 'weekly'))
 
 
 def odds_pct(v):
@@ -2461,8 +2482,9 @@ def build_weekly_odds(w, d, have):
              faq_ld(faq), crumbs_ld(crumbs)]
     card = og_add('pages', f'weekly-odds-{w}', m='brand', c=OG_BRAND, e=f'Week {w} · {SEASON_YEAR}', t=f'Super Bowl odds, week {w}', s='Every team\'s playoff chances',
                   n=odds_pct(T[a]['sb']), l=f"to win it all, {TEAMS[a]['name']} ({rec(a)})", x='PlainStats')
-    write(f'weekly/super-bowl-odds-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card))
-    URLS.append((path, '0.6' if w == weeks[-1] else '0.4', 'weekly' if w == weeks[-1] else 'monthly'))
+    write(f'weekly/super-bowl-odds-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card), freeze=w != weeks[-1])
+    if w == weeks[-1]:  # sitemap: newest week only (Dec 15 audit: Google turned down the weekly pages it read; past weeks stay up and linked)
+        URLS.append((path, '0.6', 'weekly'))
 
 
 def build_weekly_picture(w, d, have):
@@ -2572,8 +2594,9 @@ def build_weekly_picture(w, d, have):
              faq_ld(faq), crumbs_ld(crumbs)]
     card = og_add('pages', f'weekly-picture-{w}', m='brand', c=OG_BRAND, e=f'Week {w} · {SEASON_YEAR}', t=f'Playoff picture, week {w}', s=f'Who to root for in {nxt}',
                   n=str(len(race)), l='teams still in the playoff race', x='PlainStats')
-    write(f'weekly/playoff-picture-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card))
-    URLS.append((path, '0.6' if w == weeks[-1] else '0.4', 'weekly' if w == weeks[-1] else 'monthly'))
+    write(f'weekly/playoff-picture-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card), freeze=w != weeks[-1])
+    if w == weeks[-1]:  # sitemap: newest week only (Dec 15 audit: Google turned down the weekly pages it read; past weeks stay up and linked)
+        URLS.append((path, '0.6', 'weekly'))
 
 
 def build_weekly():
