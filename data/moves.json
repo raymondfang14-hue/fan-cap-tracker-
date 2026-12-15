@@ -1,6 +1,462 @@
 {
- "asOf": "2026-12-14",
+ "asOf": "2026-12-15",
  "moves": [
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Injury",
+   "teams": [
+    "JAX"
+   ],
+   "players": [
+    "Trevor Lawrence",
+    "Quinn Ewers"
+   ],
+   "head": "Jaguars QB Trevor Lawrence is in the concussion protocol after the win over Pittsburgh",
+   "plain": "The Jaguars announced it after Monday night's game; it is not clear when he was hurt. If Lawrence is not cleared by Sunday's game at Houston, Quinn Ewers would likely start.",
+   "source": "NBC Sports/PFT",
+   "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/trevor-lawrence-enters-the-concussion-protocol-after-monday-nights-win",
+   "gids": [
+    "00-0036971",
+    "00-0040234"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "League",
+   "teams": [
+    "MIN"
+   ],
+   "players": [
+    "Blake Cashman"
+   ],
+   "head": "Vikings LB Blake Cashman says he is frustrated not to have a contract extension",
+   "plain": "Cashman is in the last year of his deal, and his agent, Blake Baratz, posted about it after the win over the Patriots. On KFAN, Cashman said \"I feel deserving of one\" but that it will not affect his play. He has 93 tackles and 5.5 sacks in 10 games this season.",
+   "source": "NBC Sports/PFT",
+   "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/blake-cashman-frustrated-by-lack-of-contract-extension",
+   "gids": [
+    "00-0035276"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Game",
+   "teams": [
+    "PIT",
+    "JAX"
+   ],
+   "players": [
+    "Travis Hunter",
+    "Trevor Lawrence",
+    "Jakobi Meyers",
+    "J.K. Dobbins"
+   ],
+   "head": "Jaguars beat the Steelers 27-9 on Monday night",
+   "plain": "Travis Hunter intercepted Mason Rudolph and returned it 28 yards to set up a late touchdown. Trevor Lawrence threw a 5-yard touchdown to Jakobi Meyers, who caught nine passes for 88 yards, and J.K. Dobbins scored on an 8-yard run in his Jaguars debut. Jacksonville is 9-4 and Pittsburgh 8-5; the Steelers' only points were three field goals.",
+   "source": "NBC Sports/PFT",
+   "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/monday-night-football-jaguars-beat-up-steelers-27-9",
+   "gids": [
+    "00-0040718",
+    "00-0036971",
+    "00-0034960",
+    "00-0036158"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Release",
+   "teams": [
+    "NE"
+   ],
+   "players": [
+    "Christian Barmore"
+   ],
+   "head": "Patriots waive DT Christian Barmore",
+   "plain": "The Patriots and Barmore agreed to part ways, and Mike Giardi reports Barmore asked to be cut. He signed a four-year, $84 million extension in 2024 and was under contract through 2028, but none of his $18 million base salary for next year was guaranteed. A team that claims him owes the remaining $2.67 million of his 2026 base salary plus the rest of the contract.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/patriots-dt-christian-barmore-agree-to-part-ways",
+   "gids": [
+    "00-0036981"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Release",
+   "teams": [
+    "LAC"
+   ],
+   "players": [
+    "Bud Dupree"
+   ],
+   "head": "Chargers waive OLB Bud Dupree",
+   "plain": "Dupree had asked for his release since late November and played only 101 defensive snaps in nine games. A team that claims him owes the rest of his $2.25 million base salary, prorated; if nobody does, he becomes a free agent.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/chargers-to-waive-olb-bud-dupree",
+   "gids": [
+    "00-0032146"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Signing",
+   "teams": [
+    "LAC",
+    "NYG"
+   ],
+   "players": [
+    "Gregory Desrosiers"
+   ],
+   "head": "Chargers claim RB Gregory Desrosiers off waivers from the Giants",
+   "plain": "The Giants waived the running back on Saturday, and the Chargers put in a claim. A waiver claim means the Chargers take over the rest of his current contract.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/chargers-designate-s-derwin-james-for-return-place-lb-denzel-perryman-on-ir",
+   "gids": [
+    "00-0041376"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Injury",
+   "teams": [
+    "LAC"
+   ],
+   "players": [
+    "Denzel Perryman",
+    "Derwin James",
+    "Isas Waxter"
+   ],
+   "head": "Chargers put LB Denzel Perryman on injured reserve, open S Derwin James' return window and activate CB Isas Waxter",
+   "plain": "It is Perryman's second trip to injured reserve this season, for an injury the team did not disclose, and he will miss the rest of 2026. James has been out since Oct. 31 with a hamstring injury; the Chargers now have 21 days to activate him. Waxter comes back from the reserve/suspended list.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/chargers-designate-s-derwin-james-for-return-place-lb-denzel-perryman-on-ir",
+   "gids": [
+    "00-0032103",
+    "00-0034790",
+    "00-0040065"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "League",
+   "teams": [
+    "DET",
+    "TEN"
+   ],
+   "players": [
+    "Chuck Clark",
+    "J.C. Latham"
+   ],
+   "head": "NFL suspends Lions S Chuck Clark one game for his fight with Titans OT JC Latham",
+   "plain": "Clark threw several punches at Latham, who did not have his helmet on, and was ejected. The Lions are appealing, per the Detroit Free Press; unless the appeal works, he misses Week 15 at Minnesota.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/lions-s-chuck-clark-issued-one-game-suspension",
+   "gids": [
+    "00-0033294",
+    "00-0039731"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Injury",
+   "teams": [
+    "CHI"
+   ],
+   "players": [
+    "Devin Bush"
+   ],
+   "head": "Bears LB Devin Bush tore his ACL and is out for the season",
+   "plain": "Tests showed a torn ACL and a torn lateral meniscus from Sunday's win over Miami. Bush signed a three-year, $30 million deal in March and is under contract through 2028; his $8.5 million base salary for next season is already guaranteed.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/bears-lb-devin-bush-suffers-acl-tear",
+   "gids": [
+    "00-0035525"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Injury",
+   "teams": [
+    "CHI"
+   ],
+   "players": [
+    "Stephen Carlson"
+   ],
+   "head": "Bears TE Stephen Carlson tore his ACL and is out for the season",
+   "plain": "Carlson, a pending free agent, played part-time on offense and special teams. Chicago is thin at tight end: Cole Kmet is also out with a torn ACL and Colston Loveland has an MCL sprain.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/bears-stephen-carlson-suffers-acl-tear",
+   "gids": [
+    "00-0035039"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Injury",
+   "teams": [
+    "GB"
+   ],
+   "players": [
+    "Tucker Kraft"
+   ],
+   "head": "Packers TE Tucker Kraft tore his MCL and is likely done for 2026",
+   "plain": "Tests confirmed the torn MCL with his ACL intact, and he will likely need surgery that ends his season. It is his second knee surgery in a row after he tore his ACL in 2025. Kraft signed an extension in September and is under contract through 2030.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/packers-te-tucker-kraft-suffers-mcl-tear",
+   "gids": [
+    "00-0038996"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Injury",
+   "teams": [
+    "DET"
+   ],
+   "players": [
+    "Blake Miller"
+   ],
+   "head": "Lions RT Blake Miller will miss the rest of the regular season with a knee injury",
+   "plain": "Dan Campbell said Miller hurt his kneecap, does not need surgery and could be back in about six weeks, in time for the playoffs. Devin Cochran played most of the snaps in his place, with Larry Borom another option.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/lions-rt-blake-miller-to-miss-rest-of-regular-season",
+   "gids": [
+    "00-0041439"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Injury",
+   "teams": [
+    "IND"
+   ],
+   "players": [
+    "Sauce Gardner"
+   ],
+   "head": "Colts CB Sauce Gardner is out for the season with a neck injury",
+   "plain": "He got hurt in Sunday's win over the Eagles and will miss the last four games, per NFL Network's Ian Rapoport. He is expected to make a full recovery and is under contract through 2030.",
+   "source": "NBC Sports/PFT",
+   "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/report-sauce-gardner-out-for-season-with-neck-injury",
+   "gids": [
+    "00-0037190"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Injury",
+   "teams": [
+    "LAR"
+   ],
+   "players": [
+    "Warren McClendon",
+    "Davante Adams",
+    "David Quessenberry"
+   ],
+   "head": "Rams RT Warren McClendon Jr. is out for the season with a ruptured triceps",
+   "plain": "Sean McVay said McClendon was hurt against the 49ers, and David Quessenberry will start at right tackle. WR Davante Adams, out since Week 6 with a hamstring injury, is not expected to have his practice window opened this week, though McVay said ending his season is not being considered.",
+   "source": "Rams.com",
+   "url": "https://www.therams.com/news/injury-updates-warren-mcclendon-jr-out-for-remainder-of-2026-season-after-sustaining-ruptured-tricep-latest-on-davante-adams-entering-week-15-cowboys",
+   "gids": [
+    "00-0039077",
+    "00-0031381",
+    "00-0030097"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Injury",
+   "teams": [
+    "LAR"
+   ],
+   "players": [
+    "Matthew Stafford"
+   ],
+   "head": "Rams QB Matthew Stafford is playing through a sprained UCL in his throwing elbow",
+   "plain": "NFL Network's Ian Rapoport reported the injury; Stafford has not missed a game and is expected to keep playing. Rapoport said it could get worse and might need surgery after the season.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/rams-qb-matthew-stafford-playing-through-ucl-sprain",
+   "gids": [
+    "00-0026498"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Injury",
+   "teams": [
+    "NE"
+   ],
+   "players": [
+    "Drake Maye",
+    "Tommy DeVito",
+    "Caleb Lomu"
+   ],
+   "head": "Patriots QB Drake Maye will miss Week 15 at Kansas City, and Tommy DeVito is expected to start again",
+   "plain": "Maye broke his fibula in Week 10, and Mike Vrabel says he is still \"a ways away.\" DeVito hurt his ribs against Minnesota but is expected to play. Rookie lineman Caleb Lomu hurt his knee and could go on injured reserve, per Ian Rapoport.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/patriots-qb-drake-maye-to-miss-week-15-tommy-devito-expected-to-play",
+   "gids": [
+    "00-0039851",
+    "00-0038476",
+    "00-0041541"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Injury",
+   "teams": [
+    "CAR"
+   ],
+   "players": [
+    "Jaycee Horn"
+   ],
+   "head": "Panthers open CB Jaycee Horn's return window from injured reserve",
+   "plain": "Horn tore his quad in Week 3 and has missed 10 games. Dave Canales called playing Sunday against the Bengals a \"long shot\"; Carolina now has 21 days to activate him.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/panthers-to-designate-cb-jaycee-horn-for-return",
+   "gids": [
+    "00-0036944"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Injury",
+   "teams": [
+    "MIA"
+   ],
+   "players": [
+    "Chukwuebuka Godrick"
+   ],
+   "head": "Dolphins put T Chukwuebuka Godrick on injured reserve",
+   "plain": "He started at right tackle in Week 14 but left after 10 snaps with an elbow injury. Jeff Hafley said he needs season-ending surgery.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-14-26",
+   "gids": [
+    "00-0039174"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Injury",
+   "teams": [
+    "BUF"
+   ],
+   "players": [
+    "Dee Alford"
+   ],
+   "head": "Bills CB Dee Alford broke his forearm and wrist and is likely out for the season",
+   "plain": "Alford was hurt in Sunday's win over Green Bay and was set for surgery Monday. A playoff return looks doubtful, a blow to a Buffalo pass defense that ranks 19th.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/bills-cb-dee-alford-to-undergo-surgery-on-fractured-forearm-wrist",
+   "gids": [
+    "00-0037034"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Release",
+   "teams": [
+    "TB"
+   ],
+   "players": [
+    "DeMonte Capehart"
+   ],
+   "head": "Buccaneers waive DL DeMonte Capehart",
+   "plain": "Tampa Bay waived the defensive lineman on Monday. Any team can claim him; if nobody does, he becomes a free agent.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-14-26",
+   "gids": [
+    "00-0041079"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "League",
+   "teams": [
+    "LAR"
+   ],
+   "players": [
+    "Puka Nacua"
+   ],
+   "head": "NFL lifts Rams WR Puka Nacua's three-game suspension, and he goes back to injured reserve",
+   "plain": "The suspension under the personal conduct policy is officially over. Nacua returns to the Rams' injured reserve list.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-14",
+   "gids": [
+    "00-0039075"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "League",
+   "teams": [
+    "WAS",
+    "MIN",
+    "IND",
+    "CIN"
+   ],
+   "players": [],
+   "head": "NFL moves Commanders-Vikings and Colts-Bengals to Saturday in Week 16",
+   "plain": "Colts-Bengals kicks off at 4:30 p.m. ET and Commanders-Vikings at 8 p.m. ET, both on NFL Network. Buccaneers-Falcons and Panthers-Steelers stay on Sunday, Dec. 27.",
+   "source": "NBC Sports/PFT",
+   "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nfl-announces-commanders-vikings-colts-bengals-will-be-played-on-saturday-in-week-16",
+   "gids": []
+  },
+  {
+   "iso": "2026-12-13",
+   "date": "Dec 13",
+   "kind": "League",
+   "teams": [
+    "CAR"
+   ],
+   "players": [
+    "Bryce Young"
+   ],
+   "head": "Panthers and QB Bryce Young are on track to work out a new contract in the offseason",
+   "plain": "NFL Network's Cameron Wolfe reports there has been little contract talk during the season, but both sides expect a deal after it. Carolina picked up Young's fifth-year option in January, so he is under team control for 2027 at $25.9 million.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/panthers-qb-bryce-young-expected-to-pursue-extension-in-offseason",
+   "gids": [
+    "00-0039150"
+   ]
+  },
+  {
+   "iso": "2026-12-12",
+   "date": "Dec 12",
+   "kind": "Coaching",
+   "teams": [
+    "LAR"
+   ],
+   "players": [
+    "Ejiro Evero"
+   ],
+   "head": "Former Panthers defensive coordinator Ejiro Evero rejoins the Rams as a consultant",
+   "plain": "Evero left Carolina at the end of October, per the report from The Ringer's Tom Pelissero. He coached the Rams' secondary under Sean McVay from 2017 to 2021.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/ex-panthers-dc-ejiro-evero-returns-to-rams-staff",
+   "gids": [
+    ""
+   ]
+  },
   {
    "iso": "2026-12-13",
    "date": "Dec 13",
