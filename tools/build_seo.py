@@ -1035,6 +1035,8 @@ def player_meta(p, f, ps, intent, summary):
         stw = f"{st[0]} {st[1]}" if st else None
         parts = [psw, stw]  # PlainScore first: it is what only PlainStats has, and a long stat line used to push it out of the title
         title = fit(f"{n} {SEASON_YEAR} stats and contract", parts)
+        if psw and psw not in title:  # long names: a shorter head keeps the PlainScore in the title
+            title = fit(f"{n} {SEASON_YEAR} stats", parts)
         line = season_line(p)
         if f['total'] or f['apy'] or f['cap']:
             deal = deal_sentence(p, f, rookie=p.prov == 'f', short=True) + calc  # one piece, so the note never shows without its figures
@@ -1658,8 +1660,7 @@ def team_playoffs(t, n=5, heading=True):
             + (f'<h3>Playoff chance by wins in their last {x["left"]} games</h3><ul class="list">{path}</ul>' if path and x['left'] > 1 else '')
             + '<p class="note">Each chance is the share of simulated seasons in which the team made the playoffs, in the seasons where that game went each way. '
             'From the PlainStats Elo model on nflverse game results; no betting lines. "Too rare to say" means fewer than 1 in 100 simulated seasons ended that way. '
-            f'<a href="/projections/who-to-root-for?team={tid.lower()}">Open the guide in the app</a> to pick any team.</p>'
-            + wk_team_links())
+            f'<a href="/projections/who-to-root-for?team={tid.lower()}">Open the guide in the app</a> to pick any team.</p>')
     return sent, rs, html
 
 
@@ -1742,7 +1743,7 @@ def build_team(t):
     desc = clip(summary, 158)
     body = (f'<div class="id">{logo}<h1>{esc(full)} cap space, contracts and roster</h1></div><p class="lede">{esc(summary)}</p>{facts_html(facts)}'
             f'<ul class="chips"><li><a href="/teams/{slug}/cap">How much cap space do the {esc(nick)} have?</a></li><li><a href="/teams/{slug}/dead-money">{esc(nick)} dead money</a></li><li><a href="/team/{tid.lower()}">Open the {esc(nick)} page in the app</a></li><li><a rel="nofollow" href="/team/{tid.lower()}?share=1">Share the {esc(nick)} as an image</a></li></ul>'
-            f'{form_html}{po_html}{sched_html}{team_injuries_html(t)}{roster_html}{top_html}{faq_html(faq)}'
+            f'{form_html}{po_html}{wk_team_links()}{sched_html}{team_injuries_html(t)}{roster_html}{top_html}{faq_html(faq)}'
             f'<p class="note">Team cap figures are PlainStats\' latest team totals as of {esc(ASOF)}. Player contracts are being re-sourced one by one from named reports, so team totals can change.</p>'
             f'{team_doors(t)}{signup_html()}')
     team_ld = {'@type': 'SportsTeam', 'name': full, 'sport': 'American football', 'url': SITE + path, 'memberOf': {'@type': 'SportsOrganization', 'name': 'National Football League'}}
