@@ -397,6 +397,8 @@ _PARKED_R = {g for g, rows in _parked.items() if any(r[15] == 'r' for r in rows)
 PAGES = [p for p in PLAYERS if substantive(p) or p.gid in RELEASED or p.gid in _PARKED_R] + GONE
 # Player pages Google showed 20+ times in a week (Monday Search Console reports); they skip the thin rule in build_player().
 SEARCH_SEEN = set(_load('search_seen.json', {'slugs': []}).get('slugs', []))
+# Player pages whose top search is "<name> contract" (Google or Bing, Monday report): the page leads with the pay when it is confirmed.
+CONTRACT_SEEN = set(_load('search_seen.json', {}).get('contract', []))
 seen = {}
 for p in PAGES:
     seen.setdefault(slugify(p.name), []).append(p)
@@ -938,6 +940,8 @@ def page_intent(p, f, ps):
     # or a pay question ("how much does <name> make"), and the confirmed deal is what other sites are slower to explain.
     if p.prov == 'r' and bool(f['total'] or f['apy'] or f['cap']):
         return 'contract'
+    if p.slug in CONTRACT_SEEN and p.prov == 'f' and (f['total'] or f['apy'] or f['cap']):
+        return 'rookie'
     if ps:
         return 'stats'
     if p.prov == 'f' and (f['total'] or f['apy'] or f['cap']):
@@ -1028,7 +1032,7 @@ def player_meta(p, f, ps, intent, summary):
     if intent == 'stats':
         st = headline_stat(p)
         stw = f"{st[0]} {st[1]}" if st else None
-        parts = [psw, stw] if st and 'games played' in st[1] or st and 'game played' in st[1] else [stw, psw]
+        parts = [psw, stw]  # PlainScore first: it is what only PlainStats has, and a long stat line used to push it out of the title
         title = fit(f"{n} {SEASON_YEAR} stats and contract", parts)
         line = season_line(p)
         if f['total'] or f['apy'] or f['cap']:
