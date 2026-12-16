@@ -567,6 +567,37 @@ def player_summary(p, f):
     return out
 
 
+def _fa_open():
+    """'March 11, 2027': the day the new league year and free agency begin, from data/freeagency.json, or None."""
+    for c in FA.get('calendar', []):
+        if 'free agency begin' in c.get('label', '').lower():
+            d = dt.date.fromisoformat(c['date'])
+            return f"{d:%B} {d.day}, {d.year}"
+    return None
+
+
+FA_OPEN = _fa_open()
+
+
+def expiring(p, f):
+    """A named-report contract whose last season is this one (Dec 16 playbook, move 5: in December the searched question about
+    such a deal is what happens next, not its size). Not for released players, rookie-scale or practice squad deals."""
+    return p.prov == 'r' and not p.gone and bool(f['end']) and str(f['end']) == str(SEASON_YEAR)
+
+
+def fa_answer(p):
+    T = TEAMS[p.team]
+    when = f", when the new league year starts on {FA_OPEN}" if FA_OPEN else ''
+    return (f"{poss(p.name)} contract with the {T['full']} runs through the {SEASON_YEAR} season, so he is set to become a free agent "
+            f"in {SEASON_YEAR + 1}{when}, unless the {T['name']} extend his deal or use the franchise tag on him first.")
+
+
+def fa_short(p):
+    """The free-agency answer in one short sentence, for descriptions (Google shows about 158 characters)."""
+    m = f"in {FA_OPEN.split(' ')[0]} {SEASON_YEAR + 1}" if FA_OPEN else f"in {SEASON_YEAR + 1}"
+    return f"{poss(p.name)} deal ends after the {SEASON_YEAR} season: he is set to be a free agent {m} unless the {TEAMS[p.team]['name']} extend or tag him."
+
+
 def pay_questions(p, f):
     """The pay questions people search ("how much does X make", "how long is X's contract", guarantees), answered from
     confirmed figures only. Pages that lead with the contract print these as headings right under the title."""
@@ -577,6 +608,8 @@ def pay_questions(p, f):
     calc = {'f': ' PlainStats calculated this from the draft slot and the CBA rookie scale.',
             'm': ' PlainStats calculated this from the CBA league-minimum salary.', 'p': ' This is practice squad pay set by the CBA.'}.get(p.prov, '')
     kind = 'rookie contract' if p.prov == 'f' else 'contract'
+    if expiring(p, f):
+        q.append((f'When does {n} become a free agent?', fa_answer(p)))
     if f['total'] or f['apy']:
         deal = (f"{f['years']}-year, {mon(f['total'])} {kind}" if f['years'] and f['total'] else
                 f"{mon(f['total'])} {kind}" if f['total'] else None)
@@ -984,9 +1017,9 @@ def pack(sentences, n=158):
     return out
 
 
-def deal_words(f):
+def deal_words(f, end=True):
     """'$112.0M through 2029' / '$4.5M deal' / '$14.0M a year' from confirmed figures only."""
-    if f['total'] and f['end']:
+    if f['total'] and f['end'] and end:
         return f"{mon(f['total'])} through {f['end']}"
     if f['total']:
         return f"{mon(f['total'])} deal"
@@ -1063,6 +1096,10 @@ def player_meta(p, f, ps, intent, summary):
         d = [f"{n} went undrafted, so his {SEASON_YEAR} base salary is the CBA league minimum of at least {mon(f['base'])}.", who,
              'Length, signing bonus and guarantees are being verified.', line]
         return title, pack(d), f"{poss(n)} salary explained"
+    if expiring(p, f):
+        title = fit(f"{n} contract", [f"free agent in {SEASON_YEAR + 1}", deal_words(f, end=False), f"{mon(f['cap'])} cap hit" if f['cap'] else None])
+        d = [fa_short(p), f"Contract: {deal_words(f, end=False)}." if deal_words(f, end=False) else None, deal_sentence(p, f, short=True), f"PlainScore {ps['s']} of 100 in {SEASON_YEAR}." if ps else line]
+        return title, pack(d), f"{poss(n)} contract and {SEASON_YEAR + 1} free agency"
     if f['total'] or f['apy'] or f['cap']:
         title = fit(f"{n} contract", [deal_words(f), f"{mon(f['cap'])} cap hit" if f['cap'] else None])
         d = [deal_sentence(p, f), calc.strip(), who, f"PlainScore {ps['s']} of 100 in {SEASON_YEAR}." if ps else line]
@@ -1521,11 +1558,20 @@ def team_roster_html(tid, nick):
 def wk_tiers_link():
     """Link from a team page to the static weekly tiers page for the week data/tiers.json covers, once it is saved."""
     w = TIERS.get('thru')
-    return f' · <a href="/weekly/team-tiers-week-{w}">Week {w} tiers, saved</a>' if w and (DATA / 'weekly' / f'tiers-{w}.json').exists() else ''
+    return f' · <a href="{wk_path("tiers", w)}">Week {w} tiers, saved</a>' if w and (DATA / 'weekly' / f'tiers-{w}.json').exists() else ''
+
+
+_WK_NEWEST = {}
 
 
 def wk_newest(kind):
     """The newest saved week of a weekly page kind (data/weekly/<kind>-<n>.json), or None."""
+    if kind not in _WK_NEWEST:
+        _WK_NEWEST[kind] = _wk_newest(kind)
+    return _WK_NEWEST[kind]
+
+
+def _wk_newest(kind):
     ws = [int(m.group(1)) for f in WEEKLY_DIR.glob(f'{kind}-*.json') for m in [re.fullmatch(rf'{kind}-(\d+)\.json', f.name)] if m] if WEEKLY_DIR.exists() else []
     return max(ws, default=None)
 
@@ -1533,9 +1579,8 @@ def wk_newest(kind):
 def wk_team_links():
     """A line on team pages linking the newest static playoff picture, power rankings and Super Bowl odds pages (Dec 15 audit:
     no indexed page linked them, so Google reached them only through /weekly)."""
-    parts = [f'<a href="/weekly/{pre}-week-{w}">{label}, week {w}</a>'
-             for kind, pre, label in (('picture', 'playoff-picture', 'Playoff picture'), ('power', 'power-rankings', 'Power rankings'),
-                                      ('odds', 'super-bowl-odds', 'Super Bowl odds'))
+    parts = [f'<a href="{wk_path(kind, w)}">{label}, week {w}</a>'
+             for kind, label in (('picture', 'Playoff picture'), ('power', 'Power rankings'), ('odds', 'Super Bowl odds'))
              for w in [wk_newest(kind)] if w]
     return f'<p class="note">This week across the league: {" · ".join(parts)}.</p>' if parts else ''
 
@@ -2342,9 +2387,34 @@ def weekly_snaps():
     return out
 
 
+def wk_pre(kind):
+    return next(x[1] for x in WK_KINDS if x[0] == kind)
+
+
+def wk_dated(kind, w):
+    """The dated address of one week's page: /weekly/<kind>-week-<n>."""
+    return f'/weekly/{wk_pre(kind)}-week-{w}'
+
+
 def wk_path(kind, w):
-    pre = next(x[1] for x in WK_KINDS if x[0] == kind)
-    return f'/weekly/{pre}-week-{w}'
+    """Where to link a week's page. The newest week of each kind lives at a permanent address, /weekly/<kind> (Dec 16 playbook,
+    move 4: a new address every week started each page from zero links), so every link to the newest week goes there; older
+    weeks keep their dated address."""
+    return f'/weekly/{wk_pre(kind)}' if w is not None and w == wk_newest(kind) else wk_dated(kind, w)
+
+
+def wk_write(kind, w, weeks, path, title, desc, body, graph, crumbs, card):
+    """Write one week's page. Newest week: the permanent page /weekly/<kind> (indexable, in the sitemap) plus the same page at its
+    dated address with its canonical on the permanent one (social posts link the dated address). Older weeks: dated address only,
+    noindex,follow and a frozen lastmod, so Google puts one page per kind first instead of a new one each week."""
+    rel = f'weekly/{wk_pre(kind)}-week-{w}.html'
+    if w == weeks[-1]:
+        page = shell(path, title, desc, body, graph, crumbs=crumbs, card=card)
+        write(f'weekly/{wk_pre(kind)}.html', page)
+        write(rel, page)
+        URLS.append((path, '0.6', 'weekly'))
+    else:
+        write(rel, shell(path, title, desc, body, graph, robots='noindex,follow', crumbs=crumbs, card=card), freeze=True)
 
 
 def wk_nav(kind, w, weeks):
@@ -2467,9 +2537,7 @@ def build_weekly_usage(w, d, have):
     top = (d['tUp'] or d['cUp'] or [None])[0]
     card = og_add('pages', f'weekly-usage-{w}', m='brand', c=OG_BRAND, e=f'Week {w} · {SEASON_YEAR}', t=f'Usage risers, week {w}', s='Target, carry and snap share',
                   n=pts(top['ds'] if top in d['tUp'] else top['dc']) if top else '', l=(f"{top['n']}, {tname(top['t'])}" if top else ''), x='PlainStats')
-    write(f'weekly/usage-risers-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card), freeze=w != weeks[-1])
-    if w == weeks[-1]:  # sitemap: newest week only (Dec 15 audit: Google turned down the weekly pages it read; past weeks stay up and linked)
-        URLS.append((path, '0.6', 'weekly'))
+    wk_write('usage', w, weeks, path, title, desc, body, graph, crumbs, card)
 
 
 def mv_html(m):
@@ -2538,9 +2606,7 @@ def build_weekly_tiers(w, d, have):
              faq_ld(faq), crumbs_ld(crumbs)]
     card = og_add('pages', f'weekly-tiers-{w}', m='brand', c=OG_BRAND, e=f'Week {w} · {SEASON_YEAR}', t=f'NFL team tiers, week {w}', s='Offense vs. defense EPA per play',
                   n=f"{tt[best][NK]:+.2f}", l=f"{LAB}, {TEAMS[best]['name']}", x='PlainStats')
-    write(f'weekly/team-tiers-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card), freeze=w != weeks[-1])
-    if w == weeks[-1]:  # sitemap: newest week only (Dec 15 audit: Google turned down the weekly pages it read; past weeks stay up and linked)
-        URLS.append((path, '0.6', 'weekly'))
+    wk_write('tiers', w, weeks, path, title, desc, body, graph, crumbs, card)
 
 
 def build_weekly_power(w, d, have):
@@ -2588,9 +2654,7 @@ def build_weekly_power(w, d, have):
              faq_ld(faq), crumbs_ld(crumbs)]
     card = og_add('pages', f'weekly-power-{w}', m='brand', c=OG_BRAND, e=f'Week {w} · {SEASON_YEAR}', t=f'NFL power rankings, week {w}', s='All 32 teams by the numbers',
                   n=str(top['score']), l=f"power score, {TEAMS[top['id']]['name']} ({top['rec']})", x='PlainStats')
-    write(f'weekly/power-rankings-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card), freeze=w != weeks[-1])
-    if w == weeks[-1]:  # sitemap: newest week only (Dec 15 audit: Google turned down the weekly pages it read; past weeks stay up and linked)
-        URLS.append((path, '0.6', 'weekly'))
+    wk_write('power', w, weeks, path, title, desc, body, graph, crumbs, card)
 
 
 def odds_pct(v):
@@ -2649,9 +2713,7 @@ def build_weekly_odds(w, d, have):
              faq_ld(faq), crumbs_ld(crumbs)]
     card = og_add('pages', f'weekly-odds-{w}', m='brand', c=OG_BRAND, e=f'Week {w} · {SEASON_YEAR}', t=f'Super Bowl odds, week {w}', s='Every team\'s playoff chances',
                   n=odds_pct(T[a]['sb']), l=f"to win it all, {TEAMS[a]['name']} ({rec(a)})", x='PlainStats')
-    write(f'weekly/super-bowl-odds-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card), freeze=w != weeks[-1])
-    if w == weeks[-1]:  # sitemap: newest week only (Dec 15 audit: Google turned down the weekly pages it read; past weeks stay up and linked)
-        URLS.append((path, '0.6', 'weekly'))
+    wk_write('odds', w, weeks, path, title, desc, body, graph, crumbs, card)
 
 
 def build_weekly_picture(w, d, have):
@@ -2761,9 +2823,7 @@ def build_weekly_picture(w, d, have):
              faq_ld(faq), crumbs_ld(crumbs)]
     card = og_add('pages', f'weekly-picture-{w}', m='brand', c=OG_BRAND, e=f'Week {w} · {SEASON_YEAR}', t=f'Playoff picture, week {w}', s=f'Who to root for in {nxt}',
                   n=str(len(race)), l='teams still in the playoff race', x='PlainStats')
-    write(f'weekly/playoff-picture-week-{w}.html', shell(path, title, desc, body, graph, crumbs=crumbs, card=card), freeze=w != weeks[-1])
-    if w == weeks[-1]:  # sitemap: newest week only (Dec 15 audit: Google turned down the weekly pages it read; past weeks stay up and linked)
-        URLS.append((path, '0.6', 'weekly'))
+    wk_write('picture', w, weeks, path, title, desc, body, graph, crumbs, card)
 
 
 def build_weekly():
@@ -2787,9 +2847,11 @@ def build_weekly():
     path = '/weekly'
     title = brand(f'NFL weekly power rankings, tiers, odds and usage risers, {SEASON_YEAR}')
     desc = f'Every week of the {SEASON_YEAR} NFL season: power rankings, team tiers by EPA, Super Bowl odds, the playoff picture and usage risers.'
-    items = ''
+    now = [f'<li><a href="{wk_path(k, wk_newest(k))}"><b>{esc(n)}</b><span>Week {wk_newest(k)}, always the newest</span></a></li>'
+           for k, _p, n, _a in WK_KINDS if wk_newest(k) in have[k]]
+    items = f'<h2>This week</h2><ul class="doors">{"".join(now)}</ul>' if now else ''
     for w in weeks:
-        links = [f'<li><a href="{wk_path(k, w)}"><b>{esc(n)}</b><span>Week {w}</span></a></li>' for k, _p, n, _a in WK_KINDS if w in have[k]]
+        links = [f'<li><a href="{wk_dated(k, w)}"><b>{esc(n)}</b><span>Week {w}</span></a></li>' for k, _p, n, _a in WK_KINDS if w in have[k]]
         items += f'<h2>Week {w}</h2><ul class="doors">{"".join(links)}</ul>'
     body = (f'<h1>Weekly rankings and usage</h1><p class="lede">Five tables each week of the {SEASON_YEAR} season, kept for every week so you can look back: '
             f'power rankings, team tiers by EPA per play, every team\'s Super Bowl odds, the playoff picture with who to root for next, and the players whose share of the work jumped or dropped.</p>'
