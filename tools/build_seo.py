@@ -800,8 +800,10 @@ def signup_html():
 
 
 def cap_line(what):
-    """One-line Cap Sheet offer under a page's first table (Growth Playbook, Dec 3 audit, finding 8: 0 sign-ups when the only
-    form sat at the end of long pages). A plain GET form, counted by the GA snippet's beehiiv submit listener."""
+    """One-line Cap Sheet offer near the top of a page: under the first table on the weekly pages (Growth Playbook, Dec 3 audit,
+    finding 8: 0 sign-ups when the only form sat at the end of long pages), and right under the lede or first facts on player,
+    team, cap, dead money, draft order and explainer pages (Dec 16 playbook, owner's choice). A plain GET form, counted by the GA
+    snippet's beehiiv submit listener (sign_up, a GA4 key event since Dec 16). The full signup panel stays at the end."""
     if not CAP_SHEET_URL:
         return ''
     return (f'<form class="capline" method="get" action="{esc(CAP_SHEET_URL)}" target="_blank" rel="noopener"><label for="cl-email">{esc(what)} by email, '
@@ -1455,7 +1457,7 @@ def build_player(p):
     else:
         top_html, rest = f'<p class="lede">{esc(summary)}</p>', faq
     body = (f'<div class="id">{img_html}<div><h1>{esc(h1)}</h1></div></div>'
-            f'{top_html}{latest_html(p, rel and rel["m"])}{main_html}'
+            f'{top_html}{"" if p.gone else cap_line("The week\'s contract moves")}{latest_html(p, rel and rel["m"])}{main_html}'
             f'{faq_html(rest) if rest else ""}'
             + ('<p><a class="cta" href="/news">See every move this week in the PlainStats app</a></p>' if p.gone else
                f'<p><a class="cta" href="{esc(spa)}">See {esc(p.name)} in the PlainStats app</a><a class="cta alt" rel="nofollow" href="{esc(spa)}?share=1">Share</a></p>') +
@@ -1875,7 +1877,7 @@ def build_draft_order():
         faq.append(('Which teams have more than one first-round pick in 2027?',
                     ' '.join(f"The {tname(k)} have {len(v)}: No. {', No. '.join(str(n) for n in v)}." for k, v in multi)))
     faq.append(('When is the 2027 NFL Draft?', stop(f"The 2027 NFL Draft is {DRAFT['draft']['dates']} in {DRAFT['draft']['place']}")))
-    body = (f'<h1>2027 NFL Draft order</h1><p class="lede">{esc(lead)}</p>'
+    body = (f'<h1>2027 NFL Draft order</h1><p class="lede">{esc(lead)}</p>{cap_line("The draft order as it moves")}'
             f'<div class="card scroll"><table><thead><tr><th class="r">Pick</th><th>Team</th><th class="r">Record</th><th>Biggest needs</th><th>Model pick</th></tr></thead><tbody>{tr}</tbody></table></div>'
             '<p class="note">Biggest needs come from each team\'s roster on PlainStats: how its starters rate on the field and how many of their contracts end after '
             f'{SEASON_YEAR}. The model mock takes, for each pick, the best fit among the 14 best players left on the consensus board (WalterFootball and NFL Draft Buzz); '
@@ -1954,7 +1956,7 @@ def build_team(t):
     path = f'/teams/{slug}'
     title = brand(f"{full}: cap space, contracts and roster")
     desc = clip(summary, 158)
-    body = (f'<div class="id">{logo}<h1>{esc(full)} cap space, contracts and roster</h1></div><p class="lede">{esc(summary)}</p>{facts_html(facts)}'
+    body = (f'<div class="id">{logo}<h1>{esc(full)} cap space, contracts and roster</h1></div><p class="lede">{esc(summary)}</p>{facts_html(facts)}{cap_line(f"{nick} contract moves")}'
             f'<ul class="chips"><li><a href="/teams/{slug}/cap">How much cap space do the {esc(nick)} have?</a></li><li><a href="/teams/{slug}/dead-money">{esc(nick)} dead money</a></li><li><a href="/team/{tid.lower()}">Open the {esc(nick)} page in the app</a></li><li><a rel="nofollow" href="/team/{tid.lower()}?share=1">Share the {esc(nick)} as an image</a></li></ul>'
             f'{form_html}{po_html}{wk_team_links()}{sched_html}{team_injuries_html(t)}{dr_html}{fa_html}{roster_html}{top_html}{faq_html(faq)}'
             f'<p class="note">Team cap figures are PlainStats\' latest team totals as of {esc(ASOF)}. Player contracts are being re-sourced one by one from named reports, so team totals can change.</p>'
@@ -1984,7 +1986,7 @@ def build_team(t):
     facts = [('Cap space now', space_txt), ('Rank in the NFL', f"{rank_txt} most of 32"), ('League cap', mon(CAP)), ('Dead money', mon(t['dead'])),
              ('Offense contracts', mon(t['off'])), ('Defense contracts', mon(t['defn'])), ('Special teams contracts', mon(t['st'])), ('Injured reserve', mon(t['ir']))]
     top2 = reported_table(top, f'{esc(nick)} contracts confirmed by named reports')
-    body = (f'<h1>How much cap space do the {esc(nick)} have?</h1><p class="lede">{esc(answer)}</p>{facts_html(facts)}'
+    body = (f'<h1>How much cap space do the {esc(nick)} have?</h1><p class="lede">{esc(answer)}</p>{facts_html(facts)}{cap_line(f"{nick} contract moves")}'
             f'<p class="note">Team totals are PlainStats\' latest figures as of {esc(ASOF)}; individual contracts are being re-sourced from named reports, so these can shift.</p>{top2}{faq_html(faq)}'
             f'<ul class="chips"><li><a href="/teams/{slug}">{esc(full)} overview</a></li><li><a href="/teams/{slug}/dead-money">{esc(nick)} dead money</a></li><li><a href="/team/{tid.lower()}">Open in the app</a></li></ul>'
             f'{team_doors(t)}{signup_html()}')
@@ -2005,7 +2007,7 @@ def build_team(t):
         ('What is dead money in the NFL?', 'Dead money is cap space used by players a team cut or traded. It is mostly bonus money that had not been counted yet when the player left.'),
         (f'Why do the {nick} have dead money?', f"Dead money builds up when a team releases or trades a player before his contract ends. The {nick} still owe bonus money and guaranteed salary tied to the players listed here."),
     ]
-    body = (f'<h1>{esc(nick)} dead money</h1><p class="lede">{esc(answer)}</p>'
+    body = (f'<h1>{esc(nick)} dead money</h1><p class="lede">{esc(answer)}</p>{cap_line(f"{nick} contract moves")}'
             f'{facts_html([("Dead money", mon(t["dead"])), ("Rank in the NFL", ordn(t["r_dead"]) + " most of 32"), ("Share of the cap", f"{t['dead'] / CAP * 100:.1f}%")])}'
             f'{dead_tbl}<p class="note">Dead money totals and the five biggest charges are PlainStats\' latest team totals as of {esc(ASOF)} and can change as contracts are re-sourced.</p>{faq_html(faq)}'
             f'<ul class="chips"><li><a href="/teams/{slug}">{esc(full)} overview</a></li><li><a href="/teams/{slug}/cap">How much cap space do the {esc(nick)} have?</a></li><li><a href="/team/{tid.lower()}">Open in the app</a></li></ul>'
@@ -2336,7 +2338,7 @@ def build_learn():
         now = learn_list(L['now']) if L['now'] else ''
         others = ''.join(f'<li><a href="/learn/{s}">{esc(n)}</a></li>' for s, n, _ in LEARN if s != slug)
         faq = [(L['q'], L['answer'])] + L['faq']
-        body = (f'<h1>{esc(L["q"])}</h1><p class="lede">{esc(L["answer"])}</p>'
+        body = (f'<h1>{esc(L["q"])}</h1><p class="lede">{esc(L["answer"])}</p>{cap_line("One chart and the week\'s contract moves")}'
                 f'<h2>How it works</h2>{how}'
                 f'<div class="card ex"><b>{esc(L["example"][0])}.</b> {esc(L["example"][1])}</div>'
                 + (f'<h2>{esc(L["now_h"])}</h2>{now}<p class="note">{L["now_note"]}</p>' if now else '')
