@@ -1071,10 +1071,16 @@ def player_meta(p, f, ps, intent, summary):
     if intent == 'stats':
         st = headline_stat(p)
         stw = f"{st[0]} {st[1]}" if st else None
-        parts = [psw, stw]  # PlainScore first: it is what only PlainStats has, and a long stat line used to push it out of the title
-        title = fit(f"{n} {SEASON_YEAR} stats and contract", parts)
-        if psw and psw not in title:  # long names: a shorter head keeps the PlainScore in the title
-            title = fit(f"{n} {SEASON_YEAR} stats", parts)
+        # Team and position first (Dec 16 playbook, move 6: bare-name Bing searches showed these pages at position 7 with no
+        # clicks; the title did not say which player it was), then the PlainScore, which only PlainStats has, then a stat.
+        tp = f"{n}, {T['name']} {p.pos}"
+        extra = [x for x in (psw, stw) if x]
+        title = next((t for t in [f"{tp}: {SEASON_YEAR} stats" + ''.join(', ' + x for x in extra[:k]) for k in range(len(extra), -1, -1)]
+                      if len(t) <= 60), None)
+        if not title:  # long names: drop the team and position before the PlainScore
+            title = fit(f"{n} {SEASON_YEAR} stats", extra)
+        else:
+            title = brand(title, 60)
         line = season_line(p)
         if f['total'] or f['apy'] or f['cap']:
             deal = deal_sentence(p, f, rookie=p.prov == 'f', short=True) + calc  # one piece, so the note never shows without its figures
