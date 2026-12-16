@@ -1696,6 +1696,153 @@ def team_injuries_html(t):
             '<p class="note">From the NFL\'s official injury report, through nflverse.</p>')
 
 
+# ---------------------------------------------------------------- 2027 draft order and free agents (Dec 16 audit, move C)
+# The order is the Draft page's own (draftOrder / draftMock in src.html), saved by refresh_helpers.py weekly as
+# data/weekly/draft-order.json; it is never worked out a second way here.
+DRAFT_ORDER = _load('weekly/draft-order.json', {})
+DO_PATH = '/draft/2027-nfl-draft-order'
+DO_PICKS = DRAFT_ORDER.get('picks') or []
+DO_NEED = {'QB': 'quarterback', 'RB': 'running back', 'WR': 'wide receiver', 'TE': 'tight end', 'OT': 'offensive tackle',
+           'IOL': 'guard or center', 'EDGE': 'edge rusher', 'DT': 'defensive tackle', 'LB': 'linebacker', 'CB': 'cornerback', 'S': 'safety'}
+PRO_BY_ID = {pr['id']: pr for pr in DRAFT['prospects']}
+
+
+def do_rec(x):
+    return f"{x['w']}-{x['l']}" + (f"-{x['t']}" if x.get('t') else '')
+
+
+def do_thru():
+    w = DRAFT_ORDER.get('week')
+    return f'through week {w}' if w else 'so far'
+
+
+def do_mock(x, link=True):
+    m = x.get('mock')
+    if not m:
+        return ''
+    pr = PRO_BY_ID.get(m['id'])
+    name = f'<a href="/draft/{pr["slug"]}">{esc(m["n"])}</a>' if link and pr and pr.get('slug') else esc(m['n'])
+    return f"{name}, {esc(m['grp'])}, {esc(m['sch'])}"
+
+
+def team_draft_html(t):
+    """(sentence, html) on the team's projected 2027 first-round pick(s), or (None, '') without the export."""
+    if len(DO_PICKS) != 32:
+        return None, ''
+    tid, nick, full = t['id'], t['name'], t['full']
+    mine = [x for x in DO_PICKS if x['team'] == tid]
+    gone = next((x for x in DO_PICKS if x['orig'] == tid and x['team'] != tid), None)
+    def one(x):
+        return f"No. {x['pick']}" + (f" (from the {tname(x['orig'])})" if x['orig'] != tid else '')
+    if mine:
+        parts = [one(x) for x in mine]
+        sent = (f"If the season ended today, the {full} would pick " + (', '.join(parts[:-1]) + ' and ' + parts[-1] if len(parts) > 1 else parts[0])
+                + f" in the first round of the 2027 NFL Draft, by the standings {do_thru()}.")
+        if gone:
+            sent += f" Their own pick, No. {gone['pick']} right now, belongs to the {tname(gone['team'])} ({gone['note'] or 'trade'})."
+    elif gone:
+        sent = (f"The {full} have no 2027 first-round pick right now: their own, No. {gone['pick']} by the standings {do_thru()}, "
+                f"belongs to the {tname(gone['team'])} ({gone['note'] or 'trade'}).")
+    else:
+        return None, ''
+    needs = (mine[0] if mine else gone).get('needs') or []
+    nd = ', '.join(DO_NEED.get(g, g) for g in needs[:3])
+    li = ''.join(f"<li>No. {x['pick']}" + (f", from the {esc(tname(x['orig']))} ({esc(x['note'])})" if x['orig'] != tid and x['note'] else '')
+                 + (f": the model mock takes {do_mock(x)}" if x.get('mock') else '') + '</li>' for x in mine)
+    html = (f'<h2>{esc(nick)} 2027 draft pick</h2><p>{esc(sent)}</p>' + (f'<ul class="list">{li}</ul>' if li else '')
+            + (f'<p>Biggest needs on the PlainStats model: {esc(nd)}, from how their starters rate on the field and whose deals end after {SEASON_YEAR}.</p>' if nd and mine else '')
+            + f'<p class="note">Order by record, ties broken by point differential (the league uses strength of schedule). Playoff teams will pick 19 to 32 in the order they are knocked out. '
+            f'<a href="{DO_PATH}">See the full 2027 draft order</a> or <a href="/mock-draft">open the mock draft in the app</a>.</p>')
+    return sent, html
+
+
+def team_fa_html(t):
+    """(sentence, html) listing the team's players whose confirmed contract ends after this season, or (None, '')."""
+    tid, nick, full = t['id'], t['name'], t['full']
+    rows, unknown = [], 0
+    for p in PLAYERS:
+        if p.team != tid:
+            continue
+        f = contract_facts(p)
+        if not f['end']:
+            unknown += 1
+        elif f['end'] == SEASON_YEAR:
+            rows.append((p, plainscore(p, f)))
+    if not rows:
+        return None, ''
+    rows.sort(key=lambda r: (-(r[1]['s'] if r[1] else -1), r[0].name))
+    fa = SEASON_YEAR + 1
+    best = [r[0].name for r in rows if r[1]][:3]
+    sent = (f"The {full} have {len(rows)} player{'s' if len(rows) != 1 else ''} whose contract ends after the {SEASON_YEAR} season, "
+            f"so they can become free agents in {fa} unless they re-sign" + (f"; the highest PlainScores belong to {', '.join(best[:-1]) + ' and ' + best[-1] if len(best) > 1 else best[0]}" if best else '') + '.')
+    tr = ''
+    for p, ps in rows:
+        score = f'<b class="pss" style="--c:{PS_COLOR(ps["s"])}">{ps["s"]}</b>' if ps else '–'
+        tr += (f'<tr><td>{player_name_link(p) if getattr(p, "slug", None) else esc(p.name)}</td><td>{esc(p.pos)}</td>'
+               f'<td class="r">{esc(p.age) if p.age else "–"}</td><td class="r">{score}</td></tr>')
+    html = (f'<h2>{esc(nick)} {fa} free agents</h2><p>{esc(sent)}</p>'
+            f'<div class="card scroll"><table><thead><tr><th>Player</th><th>Pos</th><th class="r">Age</th><th class="r">PlainScore</th></tr></thead><tbody>{tr}</tbody></table></div>'
+            f'<p class="note">Counts only deals whose end year a named report or the CBA rookie scale confirms'
+            + (f'; {unknown} more {nick} contract{"s are" if unknown != 1 else " is"} still being verified, so the list can grow' if unknown else '')
+            + '. Players with fewer than four seasons in the league may be restricted free agents, whose team can match an offer. '
+            f'<a href="/free-agency/by-team">See every team\'s free agents in the app</a>.</p>')
+    return sent, html
+
+
+def build_draft_order():
+    """/draft/2027-nfl-draft-order: one address that always shows the projected first round (the Dec 15 audit found that weekly
+    addresses restart at zero; this one keeps its links)."""
+    if len(DO_PICKS) != 32:
+        return
+    first = DO_PICKS[0]
+    t1 = TEAMS[first['team']]
+    title = brand('2027 NFL Draft order: the first round if the season ended today')
+    lead = (f"The 2027 NFL Draft order by the standings {do_thru()}: the {t1['full']} ({do_rec(first)}) would pick first. "
+            f"Traded picks are with their new teams. Updated {md(DRAFT_ORDER.get('asOf') or ASOF)}.")
+    desc = clip(f"The 2027 NFL Draft order by the standings {do_thru()}: the {t1['full']} ({do_rec(first)}) pick first. "
+                "Traded picks, each team's biggest needs and a model mock.", 158)
+    tr = ''
+    for x in DO_PICKS:
+        T = TEAMS[x['team']]
+        via = f'<br><span class="note">from the {esc(tname(x["orig"]))}</span>' if x['orig'] != x['team'] else ''
+        tr += (f'<tr><td class="r">{x["pick"]}</td><td><a href="/teams/{T["slug"]}">{esc(T["full"])}</a>{via}</td><td class="r">{esc(do_rec(x))}</td>'
+               f'<td>{esc(", ".join(x.get("needs") or []))}</td><td>{do_mock(x) or "–"}</td></tr>')
+    own = {}
+    for x in DO_PICKS:
+        own.setdefault(x['team'], []).append(x['pick'])
+    multi = sorted(((k, v) for k, v in own.items() if len(v) > 1), key=lambda kv: (-len(kv[1]), kv[1][0]))
+    none = sorted(TEAMS[k]['full'] for k in TEAMS if k not in own)
+    traded = [x for x in DO_PICKS if x['orig'] != x['team']]
+    tl = ''.join(f"<li>No. {x['pick']}: the {esc(tname(x['orig']))} pick belongs to the {esc(tname(x['team']))} ({esc(x['note'] or 'trade')})</li>" for x in traded)
+    faq = [('Who has the No. 1 pick in the 2027 NFL Draft?',
+            f"If the season ended today, the {t1['full']} would pick first: they are {do_rec(first)}, the worst record in the league {do_thru()}."),
+           ('How is the NFL draft order decided?',
+            'The 18 teams that miss the playoffs pick 1 to 18, worst record first. The 14 playoff teams pick 19 to 32 in the order they are knocked out, '
+            'and the Super Bowl winner picks last. Ties in record go to the team with the easier strength of schedule. Until the season ends, this page orders '
+            'every team by record and breaks ties by point differential.')]
+    if multi:
+        faq.append(('Which teams have more than one first-round pick in 2027?',
+                    ' '.join(f"The {tname(k)} have {len(v)}: No. {', No. '.join(str(n) for n in v)}." for k, v in multi)))
+    faq.append(('When is the 2027 NFL Draft?', stop(f"The 2027 NFL Draft is {DRAFT['draft']['dates']} in {DRAFT['draft']['place']}")))
+    body = (f'<h1>2027 NFL Draft order</h1><p class="lede">{esc(lead)}</p>'
+            f'<div class="card scroll"><table><thead><tr><th class="r">Pick</th><th>Team</th><th class="r">Record</th><th>Biggest needs</th><th>Model pick</th></tr></thead><tbody>{tr}</tbody></table></div>'
+            '<p class="note">Biggest needs come from each team\'s roster on PlainStats: how its starters rate on the field and how many of their contracts end after '
+            f'{SEASON_YEAR}. The model mock takes, for each pick, the best fit among the 14 best players left on the consensus board (WalterFootball and NFL Draft Buzz); '
+            'it does not predict trades. Records from nflverse game results.</p>'
+            + (f'<h2>Traded first-round picks</h2><ul class="list">{tl}</ul>' if tl else '')
+            + (f'<p>Teams with no first-round pick right now: {esc(", ".join(none))}.</p>' if none else '')
+            + f'{faq_html(faq)}<ul class="chips"><li><a href="/mock-draft">Open the mock draft in the app</a></li><li><a href="/draft">All 2027 draft prospects</a></li>'
+            '<li><a href="/big-board">Big board</a></li><li><a href="/teams">All 32 teams</a></li></ul>' + signup_html())
+    crumbs = [('PlainStats', '/'), ('Draft', '/draft'), ('2027 draft order', DO_PATH)]
+    graph = [{'@type': 'WebPage', 'name': title, 'url': SITE + DO_PATH, 'description': desc, 'dateModified': LM_TOKEN,
+              'isPartOf': {'@type': 'WebSite', 'name': 'PlainStats', 'url': SITE + '/'}}, faq_ld(faq), crumbs_ld(crumbs)]
+    card = og_add('draft', '2027-nfl-draft-order', m='logo', c=TEAM_COLOR.get(first['team'], OG_BRAND), i=t1.get('logo'), t='2027 NFL Draft order',
+                  s=f"Standings {do_thru()}", e='On the clock today', n='No. 1', l=f"{t1['full']}, {do_rec(first)}",
+                  x=(f"Model pick: {first['mock']['n']}" if first.get('mock') else None))
+    write('draft/2027-nfl-draft-order.html', shell(DO_PATH, title, desc, body, graph, image=t1.get('logo'), crumbs=crumbs, card=card))
+    URLS.append((DO_PATH, '0.8', 'daily'))
+
+
 def build_team(t):
     tid = t['id']
     slug = t['slug']
@@ -1740,6 +1887,12 @@ def build_team(t):
         faq.insert(3 if rec and next_sent else 2, (f'Who should {nick} fans root for this week?', root_sent))
     top_html = reported_table(top, f'{esc(nick)} contracts confirmed by named reports')
     roster_html = team_roster_html(tid, nick)
+    dr_sent, dr_html = team_draft_html(t)
+    fa_sent, fa_html = team_fa_html(t)
+    if dr_sent:
+        faq.append((f"What pick do the {nick} have in the 2027 NFL Draft?", dr_sent))
+    if fa_sent:
+        faq.append((f"Who are the {nick}' {SEASON_YEAR + 1} free agents?" if nick.endswith('s') else f"Who are the {nick}'s {SEASON_YEAR + 1} free agents?", fa_sent))
     facts = [(f'{SEASON_YEAR} cap space', space_txt), ('Dead money', mon(t['dead'])), ('League cap', mon(CAP)), ('Division', esc(t['div']))]
     if rec:
         facts.insert(0, ('Record', esc(rec[0])))
@@ -1752,7 +1905,7 @@ def build_team(t):
     desc = clip(summary, 158)
     body = (f'<div class="id">{logo}<h1>{esc(full)} cap space, contracts and roster</h1></div><p class="lede">{esc(summary)}</p>{facts_html(facts)}'
             f'<ul class="chips"><li><a href="/teams/{slug}/cap">How much cap space do the {esc(nick)} have?</a></li><li><a href="/teams/{slug}/dead-money">{esc(nick)} dead money</a></li><li><a href="/team/{tid.lower()}">Open the {esc(nick)} page in the app</a></li><li><a rel="nofollow" href="/team/{tid.lower()}?share=1">Share the {esc(nick)} as an image</a></li></ul>'
-            f'{form_html}{po_html}{wk_team_links()}{sched_html}{team_injuries_html(t)}{roster_html}{top_html}{faq_html(faq)}'
+            f'{form_html}{po_html}{wk_team_links()}{sched_html}{team_injuries_html(t)}{dr_html}{fa_html}{roster_html}{top_html}{faq_html(faq)}'
             f'<p class="note">Team cap figures are PlainStats\' latest team totals as of {esc(ASOF)}. Player contracts are being re-sourced one by one from named reports, so team totals can change.</p>'
             f'{team_doors(t)}{signup_html()}')
     team_ld = {'@type': 'SportsTeam', 'name': full, 'sport': 'American football', 'url': SITE + path, 'memberOf': {'@type': 'SportsOrganization', 'name': 'National Football League'}}
@@ -1870,12 +2023,15 @@ def build_prospect(pr):
              ('Weight', f"{pr['wt']} lb" if pr.get('wt') else None),
              ('WalterFootball rank', f"{pr['w']}" if pr.get('w') else None), ('NFL Draft Buzz rank', f"{pr['b']}" if pr.get('b') else None),
              ('Draft Buzz average rank', f"{pr['a']:g}" if pr.get('a') else None)]
+    mk = next((x for x in DO_PICKS if (x.get('mock') or {}).get('id') == pr['id']), None) if len(DO_PICKS) == 32 else None
+    mock_html = (f'<p>In the PlainStats model mock he goes No. {mk["pick"]} to the <a href="/teams/{TEAMS[mk["team"]]["slug"]}">{esc(TEAMS[mk["team"]]["full"])}</a>, '
+                 f'by the standings {do_thru()}. <a href="{DO_PATH}">See the full 2027 draft order</a>.</p>') if mk else ''
     stat_html = ''
     if st:
         stat_html = f'<h2>2026 college stats</h2><div class="card"><dl>' + ''.join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in st) + f'</dl></div><p class="note">Through {esc(DRAFT.get("statsThru"))}. Source: cfbstats.com.</p>'
     img = f'https://a.espncdn.com/i/headshots/college-football/players/full/{pr["espn"]}.png' if pr.get('espn') else None
     img_html = f'<img src="{esc(img)}" alt="{esc(pr["name"])}" width="72" height="72" loading="lazy" decoding="async" onerror="this.remove()">' if img else ''
-    body = (f'<div class="id">{img_html}<h1>{esc(pr["name"])}: 2027 NFL Draft profile</h1></div><p class="lede">{esc(summary)}</p>{facts_html(facts)}{stat_html}{faq_html(faq)}'
+    body = (f'<div class="id">{img_html}<h1>{esc(pr["name"])}: 2027 NFL Draft profile</h1></div><p class="lede">{esc(summary)}</p>{facts_html(facts)}{mock_html}{stat_html}{faq_html(faq)}'
             f'<p class="note">Ranks are from WalterFootball (updated {esc(BOARDS.get("w", {}).get("updated", ""))}) and NFL Draft Buzz (updated {esc(BOARDS.get("b", {}).get("updated", ""))}).</p>'
             f'<p><a class="cta" href="/prospect/{esc(pr["id"])}">See {esc(pr["name"])} in the PlainStats app</a><a class="cta alt" rel="nofollow" href="/prospect/{esc(pr["id"])}?share=1">Share</a></p><p><a href="/draft">All 2027 draft prospects</a></p>')
     person = {'@type': 'Person', 'name': pr['name'], 'jobTitle': f'College {role}', 'alumniOf': {'@type': 'CollegeOrUniversity', 'name': school}, 'url': SITE + path}
@@ -1947,7 +2103,7 @@ def build_hubs():
     rows = ''.join(f'<tr><td><a href="/draft/{p["slug"]}">{esc(p["name"])}</a></td><td>{esc(p["grp"])}</td><td>{esc(SCHOOLS.get(p["sch"], [p["sch"]])[0])}</td><td class="r">{p.get("w") or "–"}</td><td class="r">{p.get("b") or "–"}</td></tr>' for p in order)
     faq = [('Who is the top prospect in the 2027 NFL Draft?', f"{order[0]['name']}, a {GRPNAME.get(order[0]['grp'], order[0]['grp'])} at {SCHOOLS.get(order[0]['sch'], [order[0]['sch']])[0]}, has the best average rank on the NFL Draft Buzz board as of {DRAFT.get('asOf')}."),
            ('When is the 2027 NFL Draft?', stop(f"The 2027 NFL Draft is {DRAFT['draft']['dates']} in {DRAFT['draft']['place']}"))]
-    body = (f'<h1>2027 NFL Draft prospects</h1><p class="lede">Sorted by NFL Draft Buzz average rank. Board ranks from WalterFootball and NFL Draft Buzz; college stats from cfbstats.com.</p>'
+    body = (f'<h1>2027 NFL Draft prospects</h1><p class="lede">Sorted by NFL Draft Buzz average rank. Board ranks from WalterFootball and NFL Draft Buzz; college stats from cfbstats.com.' + (f' Who picks where: the <a href="{DO_PATH}">2027 NFL Draft order</a> if the season ended today.' if len(DO_PICKS) == 32 else '') + '</p>'
             f'<div class="card scroll"><table><thead><tr><th>Prospect</th><th>Pos</th><th>School</th><th class="r">WF</th><th class="r">Buzz</th></tr></thead><tbody>{rows}</tbody></table></div>{faq_html(faq)}')
     graph = [{'@type': 'CollectionPage', 'name': title, 'url': SITE + path, 'description': desc, 'isPartOf': {'@type': 'WebSite', 'name': 'PlainStats', 'url': SITE + '/'}}, faq_ld(faq), crumbs_ld([('PlainStats', '/'), ('Draft', path)])]
     card = og_add('pages', 'draft', m='brand', c=OG_BRAND, e='PlainStats', t='2027 NFL Draft', s='Big board, stats and profiles', n=f'{len(PROS):,}', l='prospects in the 2027 class',
@@ -3353,6 +3509,7 @@ def main():
         build_team(t)
     for pr in PROS:
         build_prospect(pr)
+    build_draft_order()
     build_hubs()
     build_learn()
     build_weekly()

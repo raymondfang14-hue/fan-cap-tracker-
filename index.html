@@ -5494,7 +5494,13 @@ async function weeklyExport() {
   // the awards race as the page scores it (top 5 per award), for the crawler text on /awards (build_seo.py more_summaries)
   const awards = AW ? AW_DEFS.map(d => ({ id: d.id, name: d.name, coach: d.kind === 'c', rows: (AW.rows[d.id] || []).slice(0, 5).map(r => ({
     n: awName(r), gid: r.p ? r.p.gid || '' : '', pos: r.p ? r.p.pos : '', team: r.t.id, odds: +(r.odds * 100).toFixed(1) })) })) : [];
-  return { asOf: SEASON && SEASON.asOf, week: THRU, usageDone: u.done || 0, min: UR_MIN, power, usage, awards };
+  // the projected 2027 first round as the Draft page orders it (draftOrder / draftMock), for the static /draft/2027-nfl-draft-order
+  // page and the team pages (build_seo.py build_draft_order). data/draft.json loads on its own, so wait for it a little.
+  for (let i = 0; i < 40 && !DR_ORDER.length; i++) await new Promise(r => setTimeout(r, 250));
+  const draft = DR_ORDER.length ? { week: SEAS && SEAS.week, asOf: SEAS && SEAS.asOf, picks: DR_ORDER.map(o => ({ pick: o.pick, team: o.own, orig: o.orig,
+    w: o.rec.w, l: o.rec.l, t: o.rec.t, note: o.note || '', needs: topNeeds(o.own, 3).map(g => g[0]),
+    mock: o.p ? { id: o.p.id, n: o.p.name, grp: o.p.grp, sch: SCH(o.p.sch)[0], rank: o.p.crank } : null })) } : null;
+  return { asOf: SEASON && SEASON.asOf, week: THRU, usageDone: u.done || 0, min: UR_MIN, power, usage, awards, draft };
 }
 st.aw = { tab: 'awards', id: 'mvp', limit: 10, div: 'All', ps: 'rank', pd: 1 };
 const awScroll = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };

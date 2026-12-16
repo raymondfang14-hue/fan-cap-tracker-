@@ -87,6 +87,8 @@ def weekly():
          power-<w>.json   power rankings, written only while the page's stats week is fully final; earlier weeks are never touched
          tiers-<w>.json   a copy of data/tiers.json (already built through the last fully final week)
          awards.json      the awards race as the page scores it, top 5 per award, rewritten every run (crawler text on /awards)
+         draft-order.json the projected 2027 first round as the Draft page orders it (records, traded picks, top needs, model
+                          pick), rewritten every run, for /draft/2027-nfl-draft-order and the team pages
          odds-<w>.json    the playoff model's season odds from data/projections.json (PlainStats Elo, no betting lines), saved
                           once every game through its week is final; earlier weeks are never touched
          picture-<w>.json the playoff picture after week w: seeds if the season ended today, playoff chances and the model's
@@ -100,6 +102,9 @@ def weekly():
     for w, lists in (d.get('usage') or {}).items():
         dump(f'usage-{int(w)}.json', {'week': int(w), 'asOf': d.get('asOf'), 'min': d.get('min'), **lists})
     wk = d.get('week') or 0
+    if d.get('draft') and len(d['draft'].get('picks') or []) == 32:  # draft-order.json: the projected 2027 first round, rewritten every run
+        dump('draft-order.json', d['draft'])
+        print('weekly: draft order, standings through week', d['draft'].get('week'))
     if d.get('awards'):  # awards.json: the newest awards race (top 5 per award), rewritten every run, for /awards' crawler text
         dump('awards.json', {'week': wk, 'asOf': d.get('asOf'), 'awards': d['awards']})
     if wk and len(d.get('power') or []) == 32 and week_final(wk):
