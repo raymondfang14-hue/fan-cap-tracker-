@@ -1,6 +1,238 @@
 {
- "asOf": "2026-12-15",
+ "asOf": "2026-12-16",
  "moves": [
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "League",
+   "teams": [
+    "TB"
+   ],
+   "players": [
+    "Bucky Irving"
+   ],
+   "head": "Buccaneers RB Bucky Irving says on Instagram he is walking away from football at 24",
+   "plain": "Irving wrote that he is \"closing a chapter that meant everything to me,\" but ESPN's Adam Schefter says sources call the situation \"fluid.\" He hurt his ankle in the win over the Ravens and later posted a photo in a walking boot, and the Bucs are preparing to play the Saints on Sunday without him. He has 1,170 rushing yards and 12 touchdowns this season.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/buccaneers-rb-bucky-irving-to-retire",
+   "gids": [
+    "00-0039361"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Signing",
+   "teams": [
+    "HOU",
+    "NE"
+   ],
+   "players": [
+    "Christian Barmore",
+    "Blake Fisher"
+   ],
+   "head": "Texans claim DT Christian Barmore off waivers from the Patriots",
+   "plain": "Houston takes over the four-year, $84 million deal, which has two years left: it owes just over $2.6 million in guaranteed 2026 salary, and none of his $18 million base salary for 2027 is guaranteed. To make room, the Texans put OT Blake Fisher on injured reserve, which ends his season.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/texans-claim-dt-christian-barmore",
+   "gids": [
+    "00-0036981",
+    "00-0039857"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Injury",
+   "teams": [
+    "PHI"
+   ],
+   "players": [
+    "Jonathan Greenard",
+    "Jalyx Hunt"
+   ],
+   "head": "Eagles put OLBs Jonathan Greenard and Jalyx Hunt on injured reserve, ending their seasons",
+   "plain": "Greenard played through an ankle injury for much of the year and is having surgery now so he is ready for next season, his agent Drew Rosenhaus said. Hunt hurt his hand early in the Colts game and is also done for the year. The 4-8 Eagles lose two of their top edge rushers.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/eagles-jonathan-greenard-to-miss-remainder-of-season",
+   "gids": [
+    "00-0036224",
+    "00-0039740"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Signing",
+   "teams": [
+    "PHI"
+   ],
+   "players": [
+    "A.J. Epenesa"
+   ],
+   "head": "Eagles re-sign OLB A.J. Epenesa",
+   "plain": "Philadelphia waived Epenesa on Saturday to make room for RB Tank Bigsby's return from injured reserve, then brought him back after Greenard and Hunt went on IR. He has four tackles on 67 defensive snaps in nine games. No contract figures were reported.",
+   "source": "Philadelphia Eagles",
+   "url": "https://www.philadelphiaeagles.com/news/eagles-sign-olb-a-j-epenesa-place-olb-jonathan-greenard-and-olb-jalyx-hunt-on-injured-reserve",
+   "gids": [
+    "00-0036192"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Signing",
+   "teams": [
+    "TEN",
+    "TB"
+   ],
+   "players": [
+    "DeMonte Capehart"
+   ],
+   "head": "Titans claim DL DeMonte Capehart off waivers from the Buccaneers",
+   "plain": "Tampa Bay waived Capehart on Monday, and Tennessee put in a claim. A waiver claim means the Titans take over the rest of his current contract.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-15-26",
+   "gids": [
+    "00-0041079"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Release",
+   "teams": [
+    "TEN"
+   ],
+   "players": [
+    "Jaylon Jones"
+   ],
+   "head": "Titans waive CB Jaylon Jones",
+   "plain": "Tennessee let the cornerback go to make room for DL DeMonte Capehart, claimed off waivers from Tampa Bay. Any team can claim him before he becomes a free agent.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-15-26",
+   "gids": [
+    "00-0038407"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Injury",
+   "teams": [
+    "MIN"
+   ],
+   "players": [
+    "Andrew Van Ginkel",
+    "Gavin Bartholomew",
+    "Josh Ross"
+   ],
+   "head": "Vikings put OLB Andrew Van Ginkel and TE Gavin Bartholomew on injured reserve and sign LB Josh Ross",
+   "plain": "Van Ginkel hurt his shoulder in the Week 13 win over Carolina and is out for the season. Bartholomew sprained his MCL against New England last Thursday and cannot come back until the playoffs. Minnesota signed Ross off Seattle's practice squad.",
+   "source": "NBC Sports/PFT",
+   "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/vikings-place-andrew-van-ginkel-gavin-bartholomew-on-ir",
+   "gids": [
+    "00-0035272",
+    "00-0040215",
+    "00-0037184"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Release",
+   "teams": [
+    "NYJ"
+   ],
+   "players": [
+    "Jarvis Brownlee Jr.",
+    "Blake Freeland"
+   ],
+   "head": "Jets waive CB Jarvis Brownlee Jr. and put OL Blake Freeland on injured reserve",
+   "plain": "Brownlee, acquired from Tennessee in September 2025, played eight games (three starts) this season with 16 tackles and a sack. Freeland, signed to the active roster on Nov. 2, has not played in a game this season.",
+   "source": "New York Jets",
+   "url": "https://www.newyorkjets.com/news/jets-waive-cb-jarvis-brownlee-jr-place-ol-blake-freeland-on-injured-reserve-12-15-2026",
+   "gids": [
+    "00-0039372",
+    "00-0039158"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Release",
+   "teams": [
+    "NE"
+   ],
+   "players": [
+    "Dell Pettus"
+   ],
+   "head": "Patriots waive S Dell Pettus with an injury settlement",
+   "plain": "Pettus started Week 1 but hurt his ankle in Week 2 and went on injured reserve. An injury settlement takes him off IR and off the team; he played in all 34 games over his first two seasons.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-15-26",
+   "gids": [
+    "00-0039692"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Release",
+   "teams": [
+    "MIA"
+   ],
+   "players": [
+    "Jared Wayne"
+   ],
+   "head": "Dolphins waive WR Jared Wayne",
+   "plain": "Miami claimed Wayne off waivers from Houston on Oct. 13, and he played two games for the Dolphins without a catch. With the Texans earlier this season he caught four passes for 65 yards in five games.",
+   "source": "NBC Sports/PFT",
+   "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/dolphins-waive-wr-jared-wayne",
+   "gids": [
+    "00-0038728"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Injury",
+   "teams": [
+    "NE"
+   ],
+   "players": [
+    "TreVeyon Henderson",
+    "A.J. Brown"
+   ],
+   "head": "Patriots open RB TreVeyon Henderson's return window; WR A.J. Brown cannot return before the playoffs",
+   "plain": "Henderson has not played since Week 7 because of an undisclosed medical issue and can now come back as soon as Week 15. Brown is on injured reserve for a second time with a hamstring injury, and New England has used all its return moves, so his regular season ends with four games played.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/patriots-designate-rb-treveyon-henderson-for-return",
+   "gids": [
+    "00-0040734",
+    "00-0035676"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Injury",
+   "teams": [
+    "DET"
+   ],
+   "players": [
+    "Devin Cochran",
+    "Giovanni Manu"
+   ],
+   "head": "Lions OT Devin Cochran will likely miss the rest of the season",
+   "plain": "Cochran, who had been filling in at tackle, was hurt in Sunday's win over the Titans, Dan Campbell said. Giovanni Manu, on the non-football injury list all season, starts a 21-day practice window this week.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/lions-t-devin-cochran-unlikely-to-play-again-in-2026-team-to-open-giovanni-manus-practice-window",
+   "gids": [
+    "00-0037414",
+    "00-0039362"
+   ]
+  },
   {
    "iso": "2026-12-15",
    "date": "Dec 15",
@@ -437,24 +669,6 @@
    "url": "https://www.profootballrumors.com/2026/12/panthers-qb-bryce-young-expected-to-pursue-extension-in-offseason",
    "gids": [
     "00-0039150"
-   ]
-  },
-  {
-   "iso": "2026-12-12",
-   "date": "Dec 12",
-   "kind": "Coaching",
-   "teams": [
-    "LAR"
-   ],
-   "players": [
-    "Ejiro Evero"
-   ],
-   "head": "Former Panthers defensive coordinator Ejiro Evero rejoins the Rams as a consultant",
-   "plain": "Evero left Carolina at the end of October, per the report from The Ringer's Tom Pelissero. He coached the Rams' secondary under Sean McVay from 2017 to 2021.",
-   "source": "Pro Football Rumors",
-   "url": "https://www.profootballrumors.com/2026/12/ex-panthers-dc-ejiro-evero-returns-to-rams-staff",
-   "gids": [
-    ""
    ]
   },
   {
@@ -996,6 +1210,24 @@
    "plain": "Per ESPN's Adam Schefter, the deal ends either on Feb. 28, 2027 or when the Steelers' 2026 season ends; it does not run through 2027. The Jets are expected to be interested in the former Steelers coach, now an NBC analyst. Nothing has been agreed.",
    "source": "Pro Football Rumors",
    "url": "https://www.profootballrumors.com/2026/12/mike-tomlins-steelers-contract-a-source-of-debate",
+   "gids": [
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-12",
+   "date": "Dec 12",
+   "kind": "Coaching",
+   "teams": [
+    "LAR"
+   ],
+   "players": [
+    "Ejiro Evero"
+   ],
+   "head": "Former Panthers defensive coordinator Ejiro Evero rejoins the Rams as a consultant",
+   "plain": "Evero left Carolina at the end of October, per the report from The Ringer's Tom Pelissero. He coached the Rams' secondary under Sean McVay from 2017 to 2021.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/ex-panthers-dc-ejiro-evero-returns-to-rams-staff",
    "gids": [
     ""
    ]

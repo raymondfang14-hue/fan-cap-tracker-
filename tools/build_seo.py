@@ -374,6 +374,11 @@ for _g, _rel in list(RELEASED.items()):
             del RELEASED[_g]
         continue
     row = next((r for r in _parked.get(_g, []) if r[1] == _rel['team']), None)
+    if not row and CLAIM_FROM.get(_g, (None,))[0] == _rel['team']:
+        # claimed off waivers but not on the new team's roster yet: build_contracts.py already parked the row under the
+        # claiming team, so keep his release page under the team that waived him until the roster lists him (Capehart, Dec 16)
+        row = next((r for r in _parked.get(_g, []) if r[1] == CLAIM_FROM[_g][1]), None)
+        row = row and [row[0], _rel['team']] + list(row[2:])
     if not row or row[1] not in TEAMS:
         del RELEASED[_g]
         continue
