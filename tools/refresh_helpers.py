@@ -111,14 +111,14 @@ def weekly():
     if tiers.get('thru') and week_final(tiers['thru']):
         dump(f"tiers-{tiers['thru']}.json", tiers)
     pj = json.load(open(os.path.join(ROOT, 'data', 'projections.json')))
-    keep = ('w', 'l', 't', 'elo', 'eloRk', 'seed', 'pw', 'pl', 'po', 'dv', 'by', 'cf', 'sb')
+    keep = ('w', 'l', 't', 'elo', 'eloRk', 'seed', 'pw', 'pl', 'po', 'dv', 'by', 'cf', 'sb', 'out')
     if pj.get('thru') and week_final(pj['thru']):
         dump(f"odds-{pj['thru']}.json", {'week': pj['thru'], 'asOf': pj.get('asOf'), 'sims': pj.get('sims'), 'source': pj.get('source'),
                                          'teams': {k: {f: v[f] for f in keep if f in v} for k, v in pj['teams'].items()}})
     sched = json.load(open(os.path.join(ROOT, 'data', 'schedule.json')))['games']
     later = any(g[1] > (pj.get('thru') or 0) and g[6] is not None and g[7] is not None for g in sched)
     if pj.get('thru') and pj.get('root') and week_final(pj['thru']) and not later:
-        pk = ('w', 'l', 't', 'seed', 'po', 'dv', 'by', 'sb')
+        pk = ('w', 'l', 't', 'seed', 'po', 'dv', 'by', 'sb', 'out')
         dump(f"picture-{pj['thru']}.json", {'week': pj['thru'], 'asOf': pj.get('asOf'), 'sims': pj.get('sims'), 'source': pj.get('source'),
                                             'seedsNow': pj.get('seedsNow'), 'root': pj['root'],
                                             'teams': {k: {f: v[f] for f in pk if f in v} for k, v in pj['teams'].items()}})

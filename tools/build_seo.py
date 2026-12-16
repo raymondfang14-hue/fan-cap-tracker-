@@ -2454,8 +2454,8 @@ def build_weekly_odds(w, d, have):
             f"ahead of the {TEAMS[b]['full']} ({odds_pct(T[b]['sb'])}) and the {TEAMS[c]['full']} ({odds_pct(T[c]['sb'])}).")
     chg = lambda k: (lambda x: f'<span class="up">+{x:.1f}</span>' if x >= 0.05 else f'<span class="dn">−{-x:.1f}</span>' if x <= -0.05 else '<span class="note">–</span>')(T[k]['sb'] - prev[k]['sb']) if k in prev else '<span class="note">–</span>'
     rows = ''.join(f'<tr><td class="r">{i}</td><td>{team_link(k)}<span class="sub">{rec(k)} · {conf(k)} · Elo #{T[k]["eloRk"]}</span></td>'
-                   f'<td class="r">{odds_pct(T[k]["po"])}</td><td class="r">{odds_pct(T[k]["dv"])}</td><td class="r">{odds_pct(T[k]["by"])}</td>'
-                   f'<td class="r">{odds_pct(T[k]["cf"])}</td><td class="r"><b>{odds_pct(T[k]["sb"])}</b></td>'
+                   f'<td class="r">{"Out" if T[k].get("out") else esc(odds_pct(T[k]["po"]))}</td><td class="r">{esc(odds_pct(T[k]["dv"]))}</td><td class="r">{esc(odds_pct(T[k]["by"]))}</td>'
+                   f'<td class="r">{esc(odds_pct(T[k]["cf"]))}</td><td class="r"><b>{esc(odds_pct(T[k]["sb"]))}</b></td>'
                    + (f'<td class="r">{chg(k)}</td>' if prev else '') + '</tr>' for i, k in enumerate(order, 1))
     table = ('<div class="scroll"><table><thead><tr><th class="r">#</th><th>Team</th><th class="r">Playoffs</th><th class="r">Division</th>'
              '<th class="r" title="The No. 1 seed is the only first-round bye">No. 1 seed</th><th class="r">Reach Super Bowl</th><th class="r">Win Super Bowl</th>'
@@ -2469,7 +2469,8 @@ def build_weekly_odds(w, d, have):
            ('Who is likely to get the first-round bye?', f"Only each conference's No. 1 seed gets a bye. The {TEAMS[seeds['AFC']]['name']} take the AFC's in {odds_pct(T[seeds['AFC']]['by'])} "
             f"of simulations and the {TEAMS[seeds['NFC']]['name']} the NFC's in {odds_pct(T[seeds['NFC']]['by'])}."),
            ('How are these odds made?', f"From the PlainStats Elo model, built on nflverse game results: each team has a rating that moves with every result and margin. "
-            f"The rest of the schedule is played out {sims} times, with the league's tiebreakers simplified, and each number is the share of those seasons. No betting lines go in.")]
+            f"The rest of the schedule is played out {sims} times, with the league's tiebreakers simplified, and each number is the share of those seasons. No betting lines go in."
+            + (" Under 0.1% means no simulated season got there but it is still mathematically possible; Out means the team is eliminated: even winning every remaining game would not get it in." if any('out' in x for x in T.values()) else ""))]
     title = brand(f'NFL Super Bowl odds after week {w}, {SEASON_YEAR}: playoff chances')
     desc = clip(lede + ' Playoff, division, No. 1 seed and Super Bowl chances for all 32 teams.', 158)
     body = (f'<h1>Super Bowl odds after week {w}</h1><p class="lede">{esc(lede)}</p>'
@@ -2512,7 +2513,7 @@ def build_weekly_picture(w, d, have):
         sd = [k for k in seeds.get(c, []) if k in T]
         hunt = sorted((k for k in T if conf(k) == c and k not in sd), key=lambda k: -T[k]['po'])[:4]
         row = lambda i, k, why: (f'<tr><td class="r">{i}</td><td>{team_link(k)}<span class="sub">{rec(k)} · {esc(why)}</span></td>'
-                                 f'<td class="r">{odds_pct(T[k]["po"])}</td><td class="r">{odds_pct(T[k]["dv"])}</td></tr>')
+                                 f'<td class="r">{"Out" if T[k].get("out") else esc(odds_pct(T[k]["po"]))}</td><td class="r">{esc(odds_pct(T[k]["dv"]))}</td></tr>')
         body = ''.join(row(i, k, f"leads the {TEAMS[k]['div']}" if i <= 4 else 'wild card') for i, k in enumerate(sd, 1))
         body += ''.join(row('–', k, 'in the hunt') for k in hunt)
         return (f'<h3>{c}</h3><div class="scroll"><table><thead><tr><th class="r">Seed</th><th>Team</th><th class="r">Playoffs</th>'
