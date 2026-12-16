@@ -3,7 +3,8 @@
 
 Two parts, both from Cloudflare's GraphQL Analytics API (free plan):
   Visitors  Cloudflare Web Analytics (the browser beacon: real page loads, bots mostly left out): visits and page views
-            for the last 7 full days (UTC) and the 7 before, by day, top pages, referrers and device type.
+            for the last 7 full days (UTC) and the 7 before, by day, top pages, referrers and device type, with a best count of
+            people that sets apart desktop visits with no referrer (mostly one-page script visits in December 2026).
   Crawlers  zone HTTP requests by user agent, grouped into named bots (Googlebot on its own line), for as many of the
             last 7 days as the plan's API keeps. This is how the audit sees whether Google is crawling the site.
 
@@ -64,6 +65,19 @@ RUM = """query($a: String!, $since: Time!, $until: Time!, $host: String!) { view
     count sum { visits } dimensions { deviceType } }
 } } }"""
 
+# Likely-automated share of the beacon's visits (Dec 16 playbook, move 7: 799 of 843 visits Dec 8 to 14 were desktop, no referrer,
+# one page each). Grouped by device and referrer together; the split itself is done in Python (split_visits()).
+SPLIT = """query($a: String!, $since: Time!, $until: Time!, $host: String!) { viewer { accounts(filter: {accountTag: $a}) {
+  g: rumPageloadEventsAdaptiveGroups(limit: 500, filter: {datetime_geq: $since, datetime_lt: $until, requestHost_like: $host}, orderBy: [sum_visits_DESC]) {
+    count sum { visits } dimensions { deviceType refererHost } }
+} } }"""
+
+# Who the suspect visits are, to tell a bot from a real reader. Separate query: if Cloudflare refuses a dimension, only this table is lost.
+SUSPECT = """query($a: String!, $since: Time!, $until: Time!, $host: String!) { viewer { accounts(filter: {accountTag: $a}) {
+  g: rumPageloadEventsAdaptiveGroups(limit: 500, filter: {datetime_geq: $since, datetime_lt: $until, requestHost_like: $host, deviceType: "desktop"}, orderBy: [sum_visits_DESC]) {
+    count sum { visits } dimensions { refererHost userAgentBrowser userAgentOS countryName } }
+} } }"""
+
 UAQ = """query($z: String!, $since: Time!, $until: Time!) { viewer { zones(filter: {zoneTag: $z}) {
   httpRequestsAdaptiveGroups(limit: 1000, filter: {datetime_geq: $since, datetime_lt: $until}, orderBy: [count_DESC]) {
     count dimensions { userAgent } }
@@ -87,6 +101,41 @@ def label(day):
     return dt.date.fromisoformat(day).strftime('%a %b %-d')
 
 
+def suspect(d):
+    """Desktop with no referrer: how the bot-like traffic shows up in the beacon."""
+    return (d.get('deviceType') or '').lower() == 'desktop' and not d.get('refererHost')
+
+
+def split_visits(token, acct, start, end, host):
+    """(suspect visits, suspect page views, other visits, other page views)."""
+    rows = gql(token, SPLIT, {'a': acct, 'since': iso(start), 'until': iso(end), 'host': host})['viewer']['accounts'][0]['g']
+    sus = [r for r in rows if suspect(r['dimensions'])]
+    rest = [r for r in rows if not suspect(r['dimensions'])]
+    return visits(sus) + visits(rest)
+
+
+def human_section(token, acct, start, end, host):
+    sv, spv, hv, hpv = split_visits(token, acct, start, end, host)
+    sv0, _spv0, hv0, _hpv0 = split_visits(token, acct, start - dt.timedelta(days=7), start, host)
+    out = ['', '**People vs. likely automated**', '',
+           'Desktop visits with no referrer are counted apart: in December most of them were one page each, the pattern of a '
+           'script rather than a reader. The rest (phones and tablets, and desktop visits that came from a link) is the best count of people.', '',
+           '| | Visits | Was | Page views | Page views a visit |', '|---|---:|---:|---:|---:|',
+           f'| People (best count) | **{hv:,}** | {hv0:,} ({change(hv, hv0)}) | {hpv:,} | {hpv / hv:.1f} |' if hv else f'| People (best count) | **0** | {hv0:,} | {hpv:,} | – |',
+           f'| Desktop, no referrer | {sv:,} | {sv0:,} | {spv:,} | {spv / sv:.1f} |' if sv else f'| Desktop, no referrer | 0 | {sv0:,} | {spv:,} | – |']
+    try:
+        rows = gql(token, SUSPECT, {'a': acct, 'since': iso(start), 'until': iso(end), 'host': host})['viewer']['accounts'][0]['g']
+        rows = [r for r in rows if not r['dimensions'].get('refererHost')][:8]
+        if rows:
+            out += ['', 'Desktop, no referrer, by browser, system and country (top 8):', '',
+                    '| Browser | System | Country | Visits | Page views |', '|---|---|---|---:|---:|']
+            out += [f"| {r['dimensions'].get('userAgentBrowser') or '–'} | {r['dimensions'].get('userAgentOS') or '–'} | "
+                    f"{r['dimensions'].get('countryName') or '–'} | {r['sum']['visits']:,} | {r['count']:,} |" for r in rows]
+    except Exception as e:
+        out += ['', f'Cloudflare did not answer the browser and country query: `{e}`']
+    return out, {'humans': hv, 'suspect': sv}
+
+
 def rum_section(token, acct, start, end):
     host = '%' + ZONE
     week = gql(token, RUM, {'a': acct, 'since': iso(start), 'until': iso(end), 'host': host})['viewer']['accounts'][0]
@@ -105,7 +154,14 @@ def rum_section(token, acct, start, end):
     out += table('Top pages, by visits', 'Page', 'requestPath', week['pages'], '–')
     out += table('Referrers, by visits', 'Referrer', 'refererHost', week['refs'], '(none: typed, app or bookmark)')
     out += table('Device type', 'Device', 'deviceType', week['devices'], '–')
-    return out, {'visits': v, 'pageviews': pv}
+    summary = {'visits': v, 'pageviews': pv}
+    try:
+        part, s = human_section(token, acct, start, end, host)
+        out = out[:2] + part + [''] + out[2:]   # right under the headline count, so the audit reads people first
+        summary.update(s)
+    except Exception as e:
+        out += ['', f'Cloudflare did not answer the people vs. automated query: `{e}`']
+    return out, summary
 
 
 def bot_name(agent):
