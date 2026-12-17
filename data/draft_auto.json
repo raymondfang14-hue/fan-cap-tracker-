@@ -1,0 +1,730 @@
+{
+ "declared": {
+  "checked": "2026-12-17",
+  "keys": [
+   "asimmons",
+   "dstone",
+   "gjohnson",
+   "hampton",
+   "heldt",
+   "mestemaker",
+   "rcw",
+   "rojas",
+   "stewart",
+   "swain",
+   "tgreen"
+  ],
+  "names": 25
+ },
+ "stats": {
+  "checked": "2026-12-17",
+  "pages": 70,
+  "players": {
+   "acollins": {
+    "g": 11,
+    "pbu": 11,
+    "ra": 1,
+    "rec": 1,
+    "rey": -8,
+    "ry": 11,
+    "tfl": 0.5,
+    "tk": 27
+   },
+   "asimmons": {
+    "g": 12,
+    "pa": 357,
+    "pc": 228,
+    "pint": 6,
+    "ptd": 28,
+    "py": 3078,
+    "ra": 29,
+    "ry": 15
+   },
+   "balexander": {
+    "ff": 1,
+    "g": 12,
+    "qbh": 2,
+    "sk": 3.5,
+    "tfl": 4.5,
+    "tk": 51
+   },
+   "baugh": {
+    "g": 12,
+    "ra": 216,
+    "rec": 13,
+    "rey": 92,
+    "rtd": 17,
+    "ry": 1057
+   },
+   "becker": {
+    "g": 13,
+    "ra": 2,
+    "rec": 67,
+    "retd": 14,
+    "rey": 1293,
+    "rtd": 1,
+    "ry": 27
+   },
+   "beers": {
+    "g": 12,
+    "rec": 57,
+    "retd": 5,
+    "rey": 749,
+    "tk": 2
+   },
+   "benefield": {
+    "ff": 1,
+    "g": 12,
+    "int": 3,
+    "pbu": 5,
+    "qbh": 3,
+    "sk": 5,
+    "tfl": 6,
+    "tk": 67
+   },
+   "berry": {
+    "g": 11,
+    "int": 1,
+    "pbu": 4,
+    "tfl": 1,
+    "tk": 47
+   },
+   "bolden": {
+    "g": 12,
+    "int": 3,
+    "pbu": 3,
+    "sk": 0.5,
+    "tfl": 4,
+    "tk": 48
+   },
+   "brahmer": {
+    "g": 12,
+    "rec": 37,
+    "retd": 6,
+    "rey": 400
+   },
+   "carr": {
+    "g": 12,
+    "pa": 342,
+    "pc": 231,
+    "pint": 4,
+    "ptd": 27,
+    "py": 2966,
+    "ra": 35,
+    "rec": 1,
+    "rey": -5,
+    "rtd": 4,
+    "ry": 100,
+    "tk": 1
+   },
+   "ccole": {
+    "ff": 1,
+    "g": 13,
+    "pbu": 3,
+    "qbh": 5,
+    "sk": 6,
+    "tfl": 15,
+    "tk": 78
+   },
+   "ccoleman": {
+    "g": 12,
+    "rec": 30,
+    "retd": 8,
+    "rey": 478,
+    "tk": 1
+   },
+   "chambliss": {
+    "g": 12,
+    "pa": 413,
+    "pc": 263,
+    "pint": 9,
+    "ptd": 26,
+    "py": 3090,
+    "ra": 77,
+    "rtd": 8,
+    "ry": 289
+   },
+   "craver": {
+    "g": 11,
+    "ra": 3,
+    "rec": 49,
+    "retd": 3,
+    "rey": 476,
+    "ry": 16,
+    "tk": 1
+   },
+   "daley": {
+    "ff": 2,
+    "g": 11,
+    "pbu": 1,
+    "qbh": 1,
+    "sk": 8,
+    "tfl": 12,
+    "tk": 39
+   },
+   "dmoore": {
+    "g": 4,
+    "pa": 99,
+    "pc": 69,
+    "ptd": 9,
+    "py": 926,
+    "ra": 10,
+    "ry": -7
+   },
+   "drobinson": {
+    "g": 8,
+    "rec": 24,
+    "retd": 4,
+    "rey": 438,
+    "ry": -12
+   },
+   "dstone": {
+    "g": 12,
+    "pbu": 1,
+    "sk": 5.5,
+    "tfl": 8,
+    "tk": 46
+   },
+   "duff": {
+    "g": 8,
+    "rec": 45,
+    "retd": 9,
+    "rey": 774
+   },
+   "dwilson": {
+    "g": 12,
+    "pbu": 3,
+    "qbh": 3,
+    "sk": 5,
+    "tfl": 6.5,
+    "tk": 15
+   },
+   "echoles": {
+    "g": 11,
+    "pbu": 3,
+    "qbh": 3,
+    "ra": 1,
+    "rtd": 1,
+    "ry": 1,
+    "sk": 3.5,
+    "tfl": 7.5,
+    "tk": 29
+   },
+   "erobinson": {
+    "ff": 1,
+    "g": 13,
+    "int": 2,
+    "pbu": 9,
+    "tk": 25
+   },
+   "fjohnson": {
+    "g": 12,
+    "pbu": 2,
+    "qbh": 3,
+    "sk": 3.5,
+    "tfl": 7,
+    "tk": 102
+   },
+   "gilliam": {
+    "ff": 2,
+    "g": 12,
+    "pbu": 3,
+    "qbh": 11,
+    "sk": 7,
+    "tfl": 12.5,
+    "tk": 28
+   },
+   "hampton": {
+    "g": 12,
+    "int": 2,
+    "pbu": 14,
+    "sk": 1,
+    "tfl": 4,
+    "tk": 48
+   },
+   "heldt": {
+    "g": 12,
+    "pbu": 3,
+    "qbh": 4,
+    "sk": 7,
+    "tfl": 15.5,
+    "tk": 45
+   },
+   "holmes": {
+    "ff": 1,
+    "g": 13,
+    "qbh": 8,
+    "sk": 12,
+    "tfl": 14,
+    "tk": 46
+   },
+   "hubbard": {
+    "ff": 2,
+    "g": 12,
+    "int": 2,
+    "pbu": 2,
+    "qbh": 1,
+    "sk": 1,
+    "tfl": 1.5,
+    "tk": 68
+   },
+   "jamjohnson": {
+    "g": 10,
+    "pa": 1,
+    "pc": 1,
+    "ptd": 1,
+    "py": 10,
+    "ra": 1,
+    "rec": 39,
+    "retd": 4,
+    "rey": 458,
+    "rtd": 1,
+    "ry": 2
+   },
+   "jefferson": {
+    "ff": 1,
+    "g": 12,
+    "pbu": 10,
+    "tfl": 1,
+    "tk": 61
+   },
+   "jharris": {
+    "g": 12,
+    "pa": 1,
+    "pc": 1,
+    "ptd": 1,
+    "py": 41,
+    "rec": 61,
+    "retd": 9,
+    "rey": 925
+   },
+   "jscott": {
+    "g": 13,
+    "sk": 0.5,
+    "tfl": 3,
+    "tk": 36
+   },
+   "jsmith": {
+    "g": 12,
+    "ra": 2,
+    "rec": 94,
+    "retd": 20,
+    "rey": 1572,
+    "ry": 7,
+    "tk": 1
+   },
+   "kjackson": {
+    "ff": 1,
+    "g": 12,
+    "qbh": 4,
+    "sk": 5,
+    "tfl": 8.5,
+    "tk": 39
+   },
+   "kjones": {
+    "g": 12,
+    "pbu": 7,
+    "qbh": 1,
+    "tfl": 2.5,
+    "tk": 45
+   },
+   "lacy": {
+    "g": 6,
+    "ra": 78,
+    "rec": 10,
+    "rey": 33,
+    "rtd": 5,
+    "ry": 388,
+    "tk": 1
+   },
+   "leavitt": {
+    "g": 12,
+    "pa": 413,
+    "pc": 292,
+    "pint": 12,
+    "ptd": 21,
+    "py": 3250,
+    "ra": 119,
+    "rtd": 8,
+    "ry": 369,
+    "tk": 2
+   },
+   "lmoore": {
+    "ff": 1,
+    "g": 10,
+    "int": 1,
+    "pbu": 7,
+    "tfl": 1,
+    "tk": 20
+   },
+   "lubin": {
+    "ff": 2,
+    "g": 12,
+    "qbh": 8,
+    "sk": 10,
+    "tfl": 11.5,
+    "tk": 58
+   },
+   "maiava": {
+    "g": 12,
+    "pa": 395,
+    "pc": 261,
+    "pint": 9,
+    "ptd": 25,
+    "py": 3251,
+    "ra": 28,
+    "retd": 1,
+    "rtd": 2,
+    "ry": -52,
+    "tk": 2
+   },
+   "manning": {
+    "g": 13,
+    "pa": 384,
+    "pc": 246,
+    "pint": 12,
+    "ptd": 23,
+    "py": 2822,
+    "ra": 109,
+    "rtd": 5,
+    "ry": 219
+   },
+   "marsh": {
+    "g": 13,
+    "rec": 49,
+    "retd": 10,
+    "rey": 858
+   },
+   "mascoe": {
+    "g": 13,
+    "pbu": 4,
+    "qbh": 1,
+    "sk": 1,
+    "tfl": 2,
+    "tk": 43
+   },
+   "mcdonald": {
+    "g": 13,
+    "int": 5,
+    "pbu": 4,
+    "qbh": 1,
+    "tfl": 4,
+    "tk": 95
+   },
+   "mensah": {
+    "g": 13,
+    "pa": 426,
+    "pc": 324,
+    "pint": 4,
+    "ptd": 36,
+    "py": 3970,
+    "ra": 55,
+    "rtd": 2,
+    "ry": 192
+   },
+   "mestemaker": {
+    "g": 12,
+    "pa": 435,
+    "pc": 286,
+    "pint": 11,
+    "ptd": 34,
+    "py": 3926,
+    "ra": 50,
+    "rec": 1,
+    "retd": 1,
+    "rey": 5,
+    "rtd": 5,
+    "ry": 181,
+    "tk": 1
+   },
+   "moten": {
+    "ff": 1,
+    "g": 12,
+    "pbu": 1,
+    "qbh": 2,
+    "sk": 1.5,
+    "tfl": 5,
+    "tk": 19
+   },
+   "oyebadejo": {
+    "ff": 1,
+    "g": 11,
+    "pbu": 3,
+    "qbh": 9,
+    "sk": 6,
+    "tfl": 9.5,
+    "tk": 25
+   },
+   "pierre": {
+    "ff": 1,
+    "g": 12,
+    "int": 1,
+    "pbu": 4,
+    "qbh": 13,
+    "sk": 6.5,
+    "tfl": 9.5,
+    "tk": 40
+   },
+   "rawls": {
+    "g": 10,
+    "int": 1,
+    "pbu": 4,
+    "sk": 1,
+    "tfl": 2.5,
+    "tk": 39
+   },
+   "rcw": {
+    "g": 10,
+    "ra": 5,
+    "rec": 38,
+    "retd": 5,
+    "rey": 564,
+    "rtd": 1,
+    "ry": 22
+   },
+   "reynolds": {
+    "g": 12,
+    "pa": 2,
+    "pc": 2,
+    "py": 18,
+    "ra": 2,
+    "rec": 75,
+    "retd": 7,
+    "rey": 718,
+    "ry": 1,
+    "tk": 1
+   },
+   "rharris": {
+    "g": 12,
+    "ra": 1,
+    "rec": 82,
+    "retd": 13,
+    "rey": 1332,
+    "ry": 9
+   },
+   "rojas": {
+    "ff": 1,
+    "g": 12,
+    "int": 2,
+    "pbu": 5,
+    "qbh": 7,
+    "sk": 6.5,
+    "tfl": 16.5,
+    "tk": 93
+   },
+   "sayin": {
+    "g": 7,
+    "pa": 192,
+    "pc": 131,
+    "pint": 4,
+    "ptd": 19,
+    "py": 2007,
+    "ra": 37,
+    "rtd": 2,
+    "ry": -9
+   },
+   "sbrown": {
+    "g": 12,
+    "pbu": 2,
+    "qbh": 5,
+    "sk": 2,
+    "tfl": 5,
+    "tk": 90
+   },
+   "sellers": {
+    "g": 11,
+    "pa": 321,
+    "pc": 199,
+    "pint": 8,
+    "ptd": 18,
+    "py": 2312,
+    "ra": 132,
+    "rey": -5,
+    "rtd": 8,
+    "ry": 777
+   },
+   "simmons": {
+    "ff": 2,
+    "g": 9,
+    "qbh": 4,
+    "sk": 10.5,
+    "tfl": 16,
+    "tk": 35
+   },
+   "stewart": {
+    "ff": 3,
+    "g": 8,
+    "qbh": 7,
+    "sk": 2.5,
+    "tfl": 6.5,
+    "tk": 20
+   },
+   "swain": {
+    "g": 12,
+    "int": 1,
+    "pbu": 4,
+    "rec": 3,
+    "rey": 18,
+    "sk": 1,
+    "tfl": 1.5,
+    "tk": 35
+   },
+   "talich": {
+    "ff": 2,
+    "g": 10,
+    "int": 3,
+    "pbu": 4,
+    "sk": 2,
+    "tfl": 5.5,
+    "tk": 49
+   },
+   "tgreen": {
+    "g": 8,
+    "ra": 2,
+    "rec": 47,
+    "retd": 4,
+    "rey": 569,
+    "ry": 7
+   },
+   "thompkins": {
+    "ff": 1,
+    "g": 12,
+    "pbu": 1,
+    "qbh": 2,
+    "sk": 5,
+    "tfl": 6.5,
+    "tk": 34
+   },
+   "tjohnson": {
+    "g": 2,
+    "pbu": 1,
+    "tk": 5
+   },
+   "traore": {
+    "ff": 4,
+    "g": 12,
+    "int": 1,
+    "pbu": 4,
+    "qbh": 12,
+    "sk": 6,
+    "tfl": 12.5,
+    "tk": 44
+   },
+   "uiagalelei": {
+    "g": 12,
+    "int": 2,
+    "pbu": 1,
+    "qbh": 11,
+    "rec": 1,
+    "rey": 30,
+    "sk": 10.5,
+    "tfl": 11.5,
+    "tk": 47
+   },
+   "viliamu": {
+    "g": 8,
+    "int": 1,
+    "qbh": 5,
+    "sk": 1,
+    "tfl": 3.5,
+    "tk": 33
+   },
+   "washington": {
+    "g": 12,
+    "pbu": 7,
+    "qbh": 3,
+    "tfl": 3,
+    "tk": 36
+   },
+   "zbrown": {
+    "g": 11,
+    "int": 1,
+    "pbu": 4,
+    "tfl": 0.5,
+    "tk": 24
+   }
+  },
+  "thru": "2026-12-16"
+ },
+ "walter": {
+  "checked": "2026-12-17",
+  "ranks": {
+   "acollins": 32,
+   "asimmons": 21,
+   "balexander": 61,
+   "baugh": 12,
+   "becker": 5,
+   "beers": 71,
+   "benefield": 20,
+   "berry": 44,
+   "bolden": 23,
+   "brahmer": 58,
+   "carr": 9,
+   "ccoleman": 48,
+   "chambliss": 31,
+   "craver": 65,
+   "csmith": 45,
+   "daley": 68,
+   "dmoore": 27,
+   "drobinson": 60,
+   "dstone": 55,
+   "duff": 13,
+   "dwilson": 64,
+   "echoles": 38,
+   "erobinson": 6,
+   "fjohnson": 53,
+   "gilliam": 4,
+   "gjohnson": 19,
+   "goosby": 15,
+   "hampton": 24,
+   "heldt": 34,
+   "holmes": 29,
+   "hubbard": 77,
+   "jamjohnson": 35,
+   "jefferson": 56,
+   "jharris": 25,
+   "jsmith": 1,
+   "kjackson": 50,
+   "kjones": 14,
+   "lacy": 41,
+   "lauck": 51,
+   "leavitt": 79,
+   "lmoore": 2,
+   "maiava": 88,
+   "marsh": 26,
+   "mascoe": 59,
+   "mcdonald": 42,
+   "mensah": 10,
+   "mestemaker": 28,
+   "montgomery": 86,
+   "moten": 40,
+   "oyebadejo": 18,
+   "pieper": 74,
+   "pierre": 22,
+   "rawls": 54,
+   "rcw": 30,
+   "reynolds": 39,
+   "rharris": 17,
+   "rojas": 57,
+   "sbrown": 70,
+   "seaton": 8,
+   "sellers": 49,
+   "siereveld": 91,
+   "simmons": 3,
+   "stewart": 7,
+   "swain": 43,
+   "talich": 46,
+   "tgreen": 11,
+   "thompkins": 52,
+   "tjohnson": 16,
+   "traore": 37,
+   "uiagalelei": 63,
+   "viliamu": 36,
+   "washington": 47,
+   "zbrown": 76,
+   "zwilliams": 33
+  },
+  "rows": 100,
+  "updated": "2026-12-16"
+ }
+}

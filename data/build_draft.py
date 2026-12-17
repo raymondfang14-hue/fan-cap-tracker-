@@ -176,6 +176,25 @@ for line in (HERE / 'draft_espn.txt').read_text().splitlines():
     if line.strip():
         k, v = line.split()
         espn[k] = int(v)
+# Automatic values from tools/draft_refresh.py (run daily by tools/refresh.sh): WalterFootball ranks and update date,
+# NFL.com declarations and cfbstats season totals. They replace the hand-kept values above when present; the hand rows
+# stay the fallback, and still hold everything a script cannot read (Draft Buzz ranks, size, ids, RETURNING).
+AUTO_FILE = HERE / 'draft_auto.json'
+AUTO = json.loads(AUTO_FILE.read_text()) if AUTO_FILE.exists() else {}
+if AUTO.get('walter', {}).get('ranks'):
+    wr = AUTO['walter']['ranks']
+    P = [r[:7] + (wr.get(r[0]),) + r[8:] for r in P]
+    if AUTO['walter'].get('updated'):
+        BOARD_DATES['w'] = AUTO['walter']['updated']
+if AUTO.get('declared', {}).get('keys'):
+    DECLARED = DECLARED | set(AUTO['declared']['keys'])
+    DECLARED_ASOF = AUTO['declared'].get('checked', DECLARED_ASOF)
+for k, v in (AUTO.get('stats', {}).get('players') or {}).items():
+    stats[k] = {x: v[x] for x in KEYS if v.get(x)}
+if AUTO.get('stats', {}).get('thru'):
+    STATS_THRU = AUTO['stats']['thru']
+ASOF = max([ASOF] + [AUTO[s].get('checked', '') for s in ('walter', 'declared', 'stats') if s in AUTO])
+
 assert set(RETURNING) <= {r[0] for r in P} and DECLARED <= {r[0] for r in P}, 'RETURNING / DECLARED key not in P'
 out = []
 missing = []

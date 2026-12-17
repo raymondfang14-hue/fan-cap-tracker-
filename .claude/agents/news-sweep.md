@@ -27,6 +27,7 @@ You run the PlainStats news sweep. Every item you add must come from a named rep
    - Before ticking **Verified**, open each source again and check every figure on the card against it. Write what you checked, and anything calculated (e.g. "apy = total / years, calculated"), in `CheckNotes`. If any figure can't be checked, leave Verified unticked and say why in your report.
    - If the Airtable tools are not available in this session, don't skip the card: put the full card text in your report so the main session can add it.
 5. **Mirror the card at the top of `DEALS` in `src.html`**, same shape as the entries already there (`league, pos, name, team, aav, head, sub, scale, scaleNote, bar, facts, plain, watch, sources`). Edit `src.html` only, never `index.html` (a hook rebuilds it). Only mirror cards you ticked Verified.
+5a. **Draft prospects returning to school.** Search for 2027 draft prospects (the names in `P` in `data/build_draft.py`) announcing a return to college. With a named report, add `key: (date, outlet, url)` to `RETURNING` in `data/build_draft.py`, add a 302 redirect from `/draft/<slug>` to `/draft` in `vercel.json`, and run `python3 -I data/build_draft.py`. Declarations are automatic (NFL.com tracker); skip them.
 6. **Check your work.** Every edited `data/*.json` must still parse (a hook checks too). Run `python3 -I tools/check_ledger.py` once more.
 
 Don't run `tools/build_seo.py`, `./build.sh` or commit: the main session does that after it has the `ledger-checker` agent compare your new ledger rows with their links.

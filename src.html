@@ -12,7 +12,6 @@
 .mk-needs small{color:var(--muted);font-size:.78rem}
 .mk-meter{height:6px;border-radius:3px;background:var(--surface);overflow:hidden}
 .mk-meter i{display:block;height:100%;background:var(--brand);border-radius:3px}
-#dr-otable .mk-why small{display:block;min-width:14rem;max-width:22rem;color:var(--muted);font-size:.78rem;line-height:1.35;white-space:normal}
 #dr-rnd button:disabled{opacity:.45;cursor:default}
 @media (max-width:640px){
   #dr-kpis{grid-template-columns:1fr 1fr;gap:8px}
@@ -23,15 +22,13 @@
   #dr-order .tw:has(#dr-otable){overflow:visible;border:0;background:none}
   #dr-otable,#dr-otable tbody{display:block;width:100%}
   #dr-otable thead{display:none}
-  #dr-otable tbody tr{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;grid-template-areas:"pk tm tm" "pk pl pl" "pk nd nd" "pk why why" "pk rec deal";gap:4px 10px;padding:12px 4px;border-bottom:1px solid var(--line)}
+  #dr-otable tbody tr{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;grid-template-areas:"pk tm tm" "pk pl pl" "pk nd nd" "pk rec deal";gap:4px 10px;padding:12px 4px;border-bottom:1px solid var(--line)}
   #dr-otable tbody tr[hidden]{display:none}
   #dr-otable tbody td{display:block;padding:0;border:0;text-align:left}
   #dr-otable .mk-pk{grid-area:pk;font-size:1.15rem}
   #dr-otable .mk-tm{grid-area:tm;font-size:.82rem;color:var(--muted)}
   #dr-otable .mk-nd{grid-area:nd}
   #dr-otable .mk-pl{grid-area:pl}
-  #dr-otable .mk-why{grid-area:why}
-  #dr-otable .mk-why small{min-width:0;max-width:none}
   #dr-otable .mk-rec{grid-area:rec;font-size:.78rem;color:var(--muted)}
   #dr-otable .mk-cap{display:none}
   #dr-otable .mk-deal{grid-area:deal;font-size:.78rem;color:var(--muted);text-align:right}
@@ -2264,7 +2261,7 @@ tr[data-p]:focus-visible,tr[data-team]:focus-visible,td[data-team]:focus-visible
   </div>
 
   <div id="dr-order" hidden style="display:grid;gap:16px;min-width:0">
-    <p data-sp="mock" class="lede" id="dr-order-lede">If the season ended today, these are the first two rounds. Picks follow the current standings, with traded first-round picks moved to their new owners. The model pick is PlainStats's best guess at who fits: the best player left on the board, weighed against each team's biggest needs, with a line on why. Pick a team to see all its picks and needs.</p>
+    <p data-sp="mock" class="lede" id="dr-order-lede">If the season ended today, these are the first two rounds. Picks follow the current standings, with traded first-round picks moved to their new owners. The model pick is PlainStats's best guess at who fits: the best player left on the board, weighed against each team's biggest needs, Pick a team to see all its picks and needs.</p>
     <div data-sp="picks" class="grid2">
       <div class="panel">
         <div><span class="eyebrow">Picks in the projected first round</span><h2 class="sec">Who holds the picks</h2></div>
@@ -6029,7 +6026,7 @@ function draftMock() {
   const need = {}; Object.entries(DR_NEED).forEach(([id, o]) => { need[id] = {}; DR_GROUPS.forEach(G => (need[id][G] = o[G].need)); });
   const pool = [...DP].sort((a, b) => a.crank - b.crank), took = {};
   [...DR_ORDER, ...DR_ORDER2].forEach(o => {
-    o.p = null; o.why = '';
+    o.p = null;
     const nd = need[o.own] || {}, cands = pool.slice(0, 12);
     // a team that badly needs a quarterback looks further down the board for one
     if ((nd.QB || 0) >= .5) pool.slice(12, 24).filter(p => p.grp === 'QB').forEach(p => cands.push(p));
@@ -6045,12 +6042,7 @@ function draftMock() {
     // a clear top prospect (top 5 on the board, well ahead of the next player on both boards' blend) goes first, whatever the needs
     if (cands[0] && cands[1] && cands[0].crank <= 5 && cands[1].cscore - cands[0].cscore >= 1.5 && cands[1].cscore / cands[0].cscore >= 1.8) best = cands[0];
     if (!best) return;
-    const top = cands[0], n = nd[best.grp] || 0, ranked = DR_GROUPS.map(G => [G, nd[G] || 0]).sort((a, b) => b[1] - a[1]);
-    const nr = ranked.findIndex(x => x[0] === best.grp) + 1;
-    o.why = best === top ? (nr <= 3 ? `Best player left and a top-3 need (${DR_NAME[best.grp].toLowerCase()})` : 'Best player left on the board')
-      : nr === 1 ? `Fills the biggest need (${DR_NAME[best.grp].toLowerCase()}) over ${top.name}, board #${top.crank}`
-      : nr <= 3 ? `A top-3 need (${DR_NAME[best.grp].toLowerCase()}); ${top.name} was the best player left`
-      : `${top.name} (board #${top.crank}) was higher, but the ${TB[o.own] ? TB[o.own].name : o.own} are set at ${DR_WORD[top.grp]}`;
+    const n = nd[best.grp] || 0;
     o.p = best; best.mock = o; pool.splice(pool.indexOf(best), 1); (took[o.own] = took[o.own] || []).push(best.grp);
     if (need[o.own]) need[o.own][best.grp] = best.grp === 'QB' ? 0 : n * .25;
   });
@@ -6149,8 +6141,8 @@ function renderDraftMockTable() {
     tc.innerHTML = `<div class="mk-team">${crest(T, 40)}<div><b>${esc(TB[T].city)} ${esc(TB[T].name)}</b><span class="note">${picks.length ? `Picks ${picks.map(n => 'No. ' + n).join(', ')}` : 'No pick in the first two rounds'}${sp != null ? ` · ${mon(sp)} of 2027 cap room` : ''} · <a href="${pathOf('team-' + T)}">Team page</a></span></div></div>
       <ol class="mk-needs">${topNeeds(T, 5).map(([G, n]) => `<li><span class="role sm">${esc(G)}</span><span><b>${esc(DR_NAME[G])}</b><small>${esc(needWhy(T, G).replace(/^./, c => c.toUpperCase()))}</small></span><span class="mk-meter" role="img" aria-label="Need ${Math.round(n * 100)} of 100"><i style="width:${Math.round(n * 100)}%"></i></span></li>`).join('')}</ol>`;
   } else { tc.hidden = true; tc.innerHTML = ''; }
-  $('#dr-otable').innerHTML = `<thead><tr><th class="r"><span>Pick</span></th><th><span>Team</span></th><th><span>Model pick</span></th><th><span>Why</span></th><th><span>Biggest needs</span></th><th><span>Record</span></th><th class="r"><span>2027 cap room</span></th><th class="r"><span>Rookie deal</span></th></tr></thead><tbody>${list.map(o => { const t = TB[o.own], r = o.rec, p = o.p, sp = ty && ty[o.own] ? ty[o.own].space : null;
-    return `<tr tabindex="0" data-team="${o.own}" data-s="${esc(teamHay(t) + ' ' + (p ? p.key : ''))}"><td class="r mk-pk"><b>${o.pick}</b></td><td class="mk-tm"><span class="pn">${crest(o.own, 22)}<span>${esc(t.name)}${o.via ? `<small class="note" style="display:block;font-weight:500">via ${esc(TB[o.via].name)}</small>` : ''}</span></span></td><td class="mk-pl">${p ? `<button type="button" class="row-btn pn" data-dp="${p.i}">${pAv(p, 26)}<span>${esc(p.name)}<small class="note" style="display:block;font-weight:500">${esc(p.grp)} · ${esc(SCH(p.sch)[0])} · board #${p.crank}</small></span></button>` : '—'}</td><td class="mk-why"><small>${esc(o.why || '')}</small></td><td class="mk-nd">${topNeeds(o.own).map(([G]) => `<span class="role sm" title="${esc(needWhy(o.own, G))}">${G}</span>`).join(' ')}</td><td class="num mk-rec">${r.w}-${r.l}${r.t ? '-' + r.t : ''}</td><td class="r mk-cap ${sp < 0 ? 'up' : ''}">${mon(sp)}</td><td class="r mk-deal">${mon(slotVal(o.pick))}</td></tr>`; }).join('')}</tbody>`;
+  $('#dr-otable').innerHTML = `<thead><tr><th class="r"><span>Pick</span></th><th><span>Team</span></th><th><span>Model pick</span></th><th><span>Biggest needs</span></th><th><span>Record</span></th><th class="r"><span>2027 cap room</span></th><th class="r"><span>Rookie deal</span></th></tr></thead><tbody>${list.map(o => { const t = TB[o.own], r = o.rec, p = o.p, sp = ty && ty[o.own] ? ty[o.own].space : null;
+    return `<tr tabindex="0" data-team="${o.own}" data-s="${esc(teamHay(t) + ' ' + (p ? p.key : ''))}"><td class="r mk-pk"><b>${o.pick}</b></td><td class="mk-tm"><span class="pn">${crest(o.own, 22)}<span>${esc(t.name)}${o.via ? `<small class="note" style="display:block;font-weight:500">via ${esc(TB[o.via].name)}</small>` : ''}</span></span></td><td class="mk-pl">${p ? `<button type="button" class="row-btn pn" data-dp="${p.i}">${pAv(p, 26)}<span>${esc(p.name)}<small class="note" style="display:block;font-weight:500">${esc(p.grp)} · ${esc(SCH(p.sch)[0])} · board #${p.crank}</small></span></button>` : '—'}</td><td class="mk-nd">${topNeeds(o.own).map(([G]) => `<span class="role sm" title="${esc(needWhy(o.own, G))}">${G}</span>`).join(' ')}</td><td class="num mk-rec">${r.w}-${r.l}${r.t ? '-' + r.t : ''}</td><td class="r mk-cap ${sp < 0 ? 'up' : ''}">${mon(sp)}</td><td class="r mk-deal">${mon(slotVal(o.pick))}</td></tr>`; }).join('')}</tbody>`;
   applyTF($('#dr-otable'));
 }
 function vetTop(G, n = 10) { const a = PL.filter(p => DR_NFL[G].includes(p.sg) && p.apy > 0).map(p => p.apy).sort((x, y) => y - x).slice(0, n); return a.length ? a.reduce((s, v) => s + v, 0) / a.length : null; }
@@ -6188,7 +6180,7 @@ function renderDraftHow() {
     ['Roles', 'One label for how his college team uses him, with the same names as NFL roles where they fit, so you can compare him with NFL players who do the same job. Each role is explained on his page.'],
     ['Trait badges', 'Skills he stands out in this season. He must clear a real bar first (for example, 0.6 sacks a game for a Sack artist), then the tier shows how he ranks among the prospects at his position: gold for the top 6%, silver for the top 16%, bronze otherwise.'],
     ['Draft order', 'If the season ended today: the 18 teams out of the playoffs pick 1 to 18 by record, and today\'s 14 playoff teams pick 19 to 32 (by record until they are knocked out). Ties go to the team with the easier strength of schedule, the combined record of its 17 opponents, as in the league\'s rules. Traded picks move to their new owners.'],
-    ['Model mock', 'Rounds 1 and 2. For each pick, the model looks at the 12 best players left and scores each by board rank (value falls off fast at the top, as on a draft value chart), how badly the team needs his position, and how much teams value that position. A clear top prospect, well ahead of the next player on the board, goes first whatever the needs. A team that has its quarterback does not take one, and once a team fills a position its need there drops, so a team with two picks spreads them out. Each pick says why. It does not predict trades or a team\'s own board.'],
+    ['Model mock', 'Rounds 1 and 2. For each pick, the model looks at the 12 best players left and scores each by board rank (value falls off fast at the top, as on a draft value chart), how badly the team needs his position, and how much teams value that position. A clear top prospect, well ahead of the next player on the board, goes first whatever the needs. A team that has its quarterback does not take one, and once a team fills a position its need there drops, so a team with two picks spreads them out. It does not predict trades or a team\'s own board.'],
     ['Team needs', 'The five biggest needs per team, built from each team\'s 2026 roster on PlainStats: how its starters at each position rate on the field (an injured starter still counts as the starter), whether the team has a starter paid in the top half of his position or a young starter on a rookie deal signed for 2028 or later (those spots are not needs, whatever one season says), how many starters\' deals end after this season, and an aging starter. A team without a quarterback it trusts puts quarterback first and will reach for one.'],
     ['Rookie pay', 'The 2026 rookie scale for first-round picks, grown with the projected 2027 salary cap. Later-round values are rough estimates.'],
     ['Sources', src]

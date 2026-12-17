@@ -2,14 +2,15 @@
 # nflverse refresh: downloads the nflverse-data release files and runs the build scripts, in the order README.md documents.
 # Run by .github/workflows/nflverse-refresh.yml; also works by hand:   tools/refresh.sh <daily|gameday|weekly> [download folder]
 #
-#   daily    contracts rebuild (roster, draft picks, snap counts, depth charts), older seasons, scores, this week's injury report
+#   daily    contracts rebuild (roster, draft picks, snap counts, depth charts), older seasons, scores, this week's injury report,
+#            the Draft page board (WalterFootball ranks, NFL.com declarations, cfbstats college stats)
 #   gameday  Sunday/Monday night: scores, season stats and usage risers through the week being played, standings, game model, injury-adjusted picks
 #   weekly   Tuesday: season stats and usage risers through the last finished week, splits and history, standings, game model, OL measures, team tiers
 #
 # Every mode then rebuilds the search pages (build_seo.py), index.html (build.sh) and runs the checks. A step that fails is
 # restored from git and reported; the rest still run. The exit code is 1 if any step failed, so the workflow shows it.
 #
-# This script only does the mechanical nflverse work. News, the contract ledger, the draft boards, cba.json and anything that needs
+# This script only does the mechanical nflverse work (plus the scriptable draft sources). News, the contract ledger, the Draft Buzz board, cba.json and anything that needs
 # judgment stay with the Claude scheduled tasks. Data rules (CLAUDE.md): nflverse only (CC BY 4.0); never the betting columns in games.csv.
 set -u
 MODE="${1:?usage: tools/refresh.sh <daily|gameday|weekly> [download folder]}"
@@ -99,6 +100,10 @@ line_and_tiers() {
   get pbp/play_by_play_$SEASON.csv.gz && py data/build_olwin.py "$DL/play_by_play_$SEASON.csv.gz" && py data/build_tiers.py "$DL/play_by_play_$SEASON.csv.gz"
 }
 
+# Draft page: WalterFootball ranks, NFL.com declarations and cfbstats totals (tools/draft_refresh.py; a source that fails
+# keeps its last good values), then data/draft.json. Draft Buzz ranks and returns to school stay with the Claude tasks.
+draft_board() { py tools/draft_refresh.py; local c=$?; py data/build_draft.py && [ $c = 0 ]; }
+
 plainscore_export() { sh build.sh && py tools/refresh_helpers.py plainscore; }
 weekly_export() { sh build.sh && py tools/refresh_helpers.py weekly; }
 
@@ -119,6 +124,7 @@ case "$MODE" in
     step "contracts rebuild" "data/nfl.json data/years_calc.json data/ol_pos.json data/market.json data/depth.json" -- contracts
     step "older seasons" "data/history_old.json data/hist" -- older_seasons
     step "scores and injury report" "data/schedule.json data/gameday.json data/injuries.json" -- scores_injuries
+    step "draft board" "data/draft_auto.json data/draft.json" -- draft_board
     ;;
   gameday|weekly)
     get schedules/games.csv || FAILED+=("download games.csv")
