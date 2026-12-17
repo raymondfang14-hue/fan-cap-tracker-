@@ -732,10 +732,10 @@ ul.doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160
 ul.doors a{display:block;height:100%;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--fg)}
 ul.doors b{display:block;color:var(--lk)}ul.doors span{display:block;color:var(--mu);font-size:.88rem;margin-top:2px}
 .signup{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:20px;margin:28px 0 8px}.signup h2{margin:0 0 .2em}.signup p{color:var(--mu);margin:0 0 12px}
-.signup form{display:flex;gap:10px;flex-wrap:wrap}.signup input[type=email]{flex:1 1 220px;min-width:0;font:inherit;padding:10px 16px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--fg)}
+.signup form{display:flex;gap:10px;flex-wrap:wrap}.signup input[type=email]{flex:1 1 220px;min-width:0;font:inherit;padding:10px 16px;border-radius:999px;border:1px solid var(--mu);background:var(--bg);color:var(--fg)}
 .signup button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 18px;background:var(--bt);color:#fff;cursor:pointer}.signup .cta{margin:0}
 .capline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:14px 0 6px;color:var(--mu)}.capline label{flex:1 1 100%}
-.capline input{flex:1 1 200px;min-width:0;font:inherit;padding:8px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--fg)}
+.capline input{flex:1 1 200px;min-width:0;font:inherit;padding:8px 14px;border-radius:999px;border:1px solid var(--mu);background:var(--sf);color:var(--fg)}
 .capline button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:8px 16px;background:var(--bt);color:#fff;cursor:pointer}
 .pss{box-shadow:inset 0 -3px 0 var(--c);padding:0 2px}.psh{display:flex;gap:14px;align-items:center;padding:10px 0}.psh p{margin:0}.psn{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:12px;font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums;background:var(--bs);box-shadow:inset 0 -5px 0 var(--c)}
 ul.pbars{list-style:none;padding:0 0 10px;margin:0;display:grid;gap:8px}ul.pbars li{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 2rem 6.5rem;gap:10px;align-items:center;font-size:.9rem}
