@@ -1,6 +1,7 @@
 {
   "_how": "Posts shown on plainstatsnfl.com/links (the /ig and /tt bio links land there), newest first. Add one line per carousel or video at the top of posts: date (YYYY-MM-DD), title (what the post is about), path (the page the post's end slide names, e.g. /team-tiers) and platform (instagram, tiktok or both).",
   "posts": [
+    {"date": "2026-12-17", "title": "The NFL's 2nd-best cornerback makes $1.4M a year: Nohl Williams, PlainScore 99", "path": "/players/nohl-williams", "platform": "both"},
     {"date": "2026-12-15", "title": "Week 15 playoff picture: the 11-2 Bears win the NFC North 45.2% of the time", "path": "/weekly/playoff-picture-week-14", "platform": "both"},
     {"date": "2026-12-09", "title": "Who to root for in Week 14: Seahawks, Bucs, Patriots, Giants, Browns", "path": "/weekly/playoff-picture-week-13", "platform": "both"},
     {"date": "2026-12-03", "title": "Super Bowl odds: Bills, 49ers, Bears", "path": "/weekly/super-bowl-odds-week-12", "platform": "both"},
