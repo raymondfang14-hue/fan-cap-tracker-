@@ -1793,12 +1793,12 @@ def team_draft_html(t):
     else:
         return None, ''
     needs = (mine[0] if mine else gone).get('needs') or []
-    nd = ', '.join(DO_NEED.get(g, g) for g in needs[:3])
+    nd = ', '.join(DO_NEED.get(g, g) for g in needs[:5])
     li = ''.join(f"<li>No. {x['pick']}" + (f", from the {esc(tname(x['orig']))} ({esc(x['note'])})" if x['orig'] != tid and x['note'] else '')
                  + (f": the model mock takes {do_mock(x)}" if x.get('mock') else '') + '</li>' for x in mine)
     html = (f'<h2>{esc(nick)} 2027 draft pick</h2><p>{esc(sent)}</p>' + (f'<ul class="list">{li}</ul>' if li else '')
             + (f'<p>Biggest needs on the PlainStats model: {esc(nd)}, from how their starters rate on the field and whose deals end after {SEASON_YEAR}.</p>' if nd and mine else '')
-            + f'<p class="note">Order by record, ties broken by point differential (the league uses strength of schedule). Playoff teams will pick 19 to 32 in the order they are knocked out. '
+            + f'<p class="note">Teams out of the playoffs pick 1 to 18 by record; today\'s playoff teams pick 19 to 32 (in April, in the order they are knocked out). Ties go to the easier strength of schedule. '
             f'<a href="{DO_PATH}">See the full 2027 draft order</a> or <a href="/mock-draft">open the mock draft in the app</a>.</p>')
     return sent, html
 
@@ -1865,8 +1865,8 @@ def build_draft_order():
             f"If the season ended today, the {t1['full']} would pick first: they are {do_rec(first)}, the worst record in the league {do_thru()}."),
            ('How is the NFL draft order decided?',
             'The 18 teams that miss the playoffs pick 1 to 18, worst record first. The 14 playoff teams pick 19 to 32 in the order they are knocked out, '
-            'and the Super Bowl winner picks last. Ties in record go to the team with the easier strength of schedule. Until the season ends, this page orders '
-            'every team by record and breaks ties by point differential.')]
+            'and the Super Bowl winner picks last. Ties in record go to the team with the easier strength of schedule. Until the season ends, this page puts today\'s '
+            'playoff field at 19 to 32 by record and breaks ties by strength of schedule, the combined record of all 17 opponents.')]
     if multi:
         faq.append(('Which teams have more than one first-round pick in 2027?',
                     ' '.join(f"The {tname(k)} have {len(v)}: No. {', No. '.join(str(n) for n in v)}." for k, v in multi)))

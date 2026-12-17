@@ -23,12 +23,12 @@
   #dr-order .tw:has(#dr-otable){overflow:visible;border:0;background:none}
   #dr-otable,#dr-otable tbody{display:block;width:100%}
   #dr-otable thead{display:none}
-  #dr-otable tbody tr{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;grid-template-areas:"pk tm nd" "pk pl pl" "pk why why" "pk rec deal";gap:4px 10px;padding:12px 4px;border-bottom:1px solid var(--line)}
+  #dr-otable tbody tr{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;grid-template-areas:"pk tm tm" "pk pl pl" "pk nd nd" "pk why why" "pk rec deal";gap:4px 10px;padding:12px 4px;border-bottom:1px solid var(--line)}
   #dr-otable tbody tr[hidden]{display:none}
   #dr-otable tbody td{display:block;padding:0;border:0;text-align:left}
   #dr-otable .mk-pk{grid-area:pk;font-size:1.15rem}
   #dr-otable .mk-tm{grid-area:tm;font-size:.82rem;color:var(--muted)}
-  #dr-otable .mk-nd{grid-area:nd;text-align:right}
+  #dr-otable .mk-nd{grid-area:nd}
   #dr-otable .mk-pl{grid-area:pl}
   #dr-otable .mk-why{grid-area:why}
   #dr-otable .mk-why small{min-width:0;max-width:none}
@@ -2278,7 +2278,7 @@ tr[data-p]:focus-visible,tr[data-team]:focus-visible,td[data-team]:focus-visible
       <div id="dr-teamcard" hidden></div>
       <div id="dr-obox"></div>
       <div class="tw"><table class="t" id="dr-otable"></table></div>
-      <p class="note">Needs come from each team's 2026 roster on PlainStats: how its starters rate on the field, whether the team has a paid or young starter signed for the long term, and how many starters' deals end after this season. Ties in the standings are broken by point differential here; the league uses strength of schedule. Round 2 keeps every team's own pick, because traded second-round picks are not tracked yet.</p>
+      <p class="note">Needs come from each team's 2026 roster on PlainStats: how its starters rate on the field, whether the team has a paid or young starter signed for the long term, and how many starters' deals end after this season. Teams out of the playoffs pick first; today's 14 playoff teams pick 19 to 32 (by record here; in April, by when they are knocked out). Ties go to the easier strength of schedule, as in the league's rules. Round 2 keeps every team's own pick, because traded second-round picks are not tracked yet.</p>
     </div>
   </div>
 
@@ -5543,7 +5543,7 @@ async function weeklyExport() {
   // page and the team pages (build_seo.py build_draft_order). data/draft.json loads on its own, so wait for it a little.
   for (let i = 0; i < 40 && !DR_ORDER.length; i++) await new Promise(r => setTimeout(r, 250));
   const draft = DR_ORDER.length ? { week: SEAS && SEAS.week, asOf: SEAS && SEAS.asOf, picks: DR_ORDER.map(o => ({ pick: o.pick, team: o.own, orig: o.orig,
-    w: o.rec.w, l: o.rec.l, t: o.rec.t, note: o.note || '', needs: topNeeds(o.own, 3).map(g => g[0]),
+    w: o.rec.w, l: o.rec.l, t: o.rec.t, note: o.note || '', needs: topNeeds(o.own, 5).map(g => g[0]),
     mock: o.p ? { id: o.p.id, n: o.p.name, grp: o.p.grp, sch: SCH(o.p.sch)[0], rank: o.p.crank } : null })) } : null;
   return { asOf: SEASON && SEASON.asOf, week: THRU, usageDone: u.done || 0, min: UR_MIN, power, usage, awards, draft };
 }
@@ -5724,7 +5724,7 @@ const drWords = G => G === 'S' ? 'safeties' : DR_WORD[G] + 's';
 const DR_SIDE = { QB: 'off', RB: 'off', WR: 'off', TE: 'off', OT: 'off', IOL: 'off', EDGE: 'def', DT: 'def', LB: 'def', CB: 'def', S: 'def' };
 const DR_NFL = { QB: ['QB'], RB: ['RB'], WR: ['WR'], TE: ['TE'], OT: ['LT', 'RT'], IOL: ['LG', 'C', 'RG'], EDGE: ['EDGE'], DT: ['DT'], LB: ['LB'], CB: ['CB'], S: ['S'] };
 const DR_STARTERS = { QB: 1, RB: 1, WR: 3, TE: 1, OT: 2, IOL: 3, EDGE: 2, DT: 2, LB: 2, CB: 3, S: 2 };
-const DR_PV = { QB: 1.15, OT: 1.08, EDGE: 1.08, WR: 1.03, CB: 1.03, DT: 1, TE: .95, S: .93, IOL: .93, LB: .9, RB: .9 };
+const DR_PV = { QB: 1.35, OT: 1.08, EDGE: 1.08, WR: 1.03, CB: 1.03, DT: 1, TE: .95, S: .93, IOL: .93, LB: .9, RB: .9 };
 const DCLS = { FR: 'Freshman', SO: 'Sophomore', JR: 'Junior', SR: 'Senior' };
 const dIn = h => { const m = /^(\d)-(\d+)$/.exec(h || ''); return m ? +m[1] * 12 + +m[2] : null; };
 const dPer = (a, b) => (b ? a / b : null);
@@ -5878,12 +5878,23 @@ function slotVal(n) {
 }
 const roundOf = n => n <= 32 ? 1 : n <= 64 ? 2 : n <= 100 ? 3 : n <= 140 ? 4 : n <= 180 ? 5 : n <= 220 ? 6 : 7;
 
+// Consensus rank: a weighted geometric mean of WalterFootball (35%), the Draft Buzz board (30%) and Draft Buzz's average
+// across outlets (35%). Ranks are averaged on a log scale, so one board's outlier (No. 4 here, off the board there) pulls
+// him down without burying him, and gaps near the top count more than gaps late in the class. A board that leaves him
+// off counts as just past its last rank; when Draft Buzz has no row, the outlet average is left out rather than guessed.
+function drConsensus(p) {
+  const maxOf = k => Math.max(0, ...DX.prospects.map(r => r[k] || 0));
+  const wMax = maxOf('w'), bMax = maxOf('b');
+  const parts = [[p.w || wMax + 8, .35], [p.b || bMax + 8, .3]];
+  if (p.a != null) parts.push([p.a, .35]);
+  const W = parts.reduce((t, [, w]) => t + w, 0);
+  return Math.exp(parts.reduce((t, [r, w]) => t + w * Math.log(Math.max(1, r)), 0) / W);
+}
 function prepDraft() {
   if (!DX) return;
   DP = DX.prospects.map((r, i) => Object.assign({ i }, r));
   DP.forEach(p => {
-    const w = p.w || 65, b = p.b || 55, a = p.a != null ? p.a : b;
-    p.cscore = .4 * w + .3 * b + .3 * a;
+    p.cscore = drConsensus(p);
     p.g = (p.st && p.st.g) || 0;
     p.key = (p.name + ' ' + p.grp + ' ' + DR_NAME[p.grp] + ' ' + SCH(p.sch)[0] + ' ' + p.sch).toLowerCase();
   });
@@ -5934,7 +5945,8 @@ function drStarterVal(p, G, payP) {
   let v = p.fq && p.playPct != null ? p.playPct : (payP != null ? .12 + .55 * payP : .12);
   const age = p.age || 27, end = p.end || 0;
   if (payP != null && payP >= .5 && end >= 2028 && age < DR_OLD[G]) v = Math.max(v, .4 + .55 * payP);   // paid long-term starter
-  if (end >= 2028 && (G === 'QB' ? age <= 27 && gsh >= .6 : age <= 25 && gsh >= .5)) v = Math.max(v, G === 'QB' ? .7 : .5);                       // young starter on a rookie deal
+  if (end >= 2028 && (G === 'QB' ? age <= 26 && gsh >= .6 : age <= 25 && gsh >= .5)) v = Math.max(v, G === 'QB' ? .7 : .5);
+  if (G === 'QB' && age <= 25 && end >= 2028 && (p.apy || 0) >= 3.5e6) v = Math.max(v, .65);   // a first-round QB still on his rookie deal: the team is developing him                       // young starter on a rookie deal
   return v;
 }
 function draftNeeds() {
@@ -5955,22 +5967,34 @@ function draftNeeds() {
       const q = .75 * room.reduce((s, r) => s + r.v, 0) / n + .25 * Math.min(...room.map(r => r.v));
       const exp = room.filter(r => r.p && r.p.end && r.p.end <= 2026).length;
       const old = room[0].p && (room[0].p.age || 0) >= DR_OLD[G];
-      const need = Math.max(0, Math.min(1, .78 * (1 - q) + .22 * exp / n + (old ? (G === 'QB' ? .3 : .1) : 0)));
+      let need = .78 * (1 - q) + .22 * exp / n + (old ? (G === 'QB' ? .3 : .1) : 0);
+      // no team wins without a quarterback: one whose starter is not a trusted, signed starter puts QB first
+      if (G === 'QB' && q < .55) need = need * 1.25 + .15;
+      need = Math.max(0, Math.min(1, need));
       DR_NEED[t.id][G] = { need, q, exp, n, old, starters: room.filter(r => r.p).map(r => r.p) };
       (qual[G] = qual[G] || []).push([t.id, q]);
     });
   });
   Object.entries(qual).forEach(([G, arr]) => arr.sort((a, b) => b[1] - a[1]).forEach(([id], k) => (DR_NEED[id][G].qrk = k + 1)));
 }
-const topNeeds = (id, n = 3) => DR_GROUPS.map(G => [G, DR_NEED[id] ? DR_NEED[id][G].need : 0]).sort((a, b) => b[1] - a[1]).slice(0, n);
+const topNeeds = (id, n = 5) => DR_GROUPS.map(G => [G, DR_NEED[id] ? DR_NEED[id][G].need : 0]).sort((a, b) => b[1] - a[1]).slice(0, n);
 const needWhy = (id, G) => { const x = DR_NEED[id] && DR_NEED[id][G]; if (!x) return ''; const bits = [`${DR_NAME[G].toLowerCase()} starters rate ${ord(x.qrk)} of 32 on the field`]; if (x.exp) bits.push(`${x.exp} of ${x.n} starter${x.n > 1 ? 's' : ''}' deals end after 2026`); if (x.old) bits.push(`the starter is ${DR_OLD[G]} or older`); return bits.join('; '); };
 
+// The league's order: the 18 teams out of the playoffs pick 1 to 18 by record; the 14 playoff teams pick 19 to 32
+// (by when they are knocked out; until then, by record). Ties go to the team with the easier strength of schedule:
+// the combined record of all 17 opponents. Today's playoff field is the current seeding from data/projections.json.
+function drSOS() {
+  const sos = {}; if (!GSCHED || !SEAS) return sos;
+  TEAMS.forEach(t => { let w = 0, g = 0; GSCHED.games.forEach(x => { const o = x[4] === t.id ? x[5] : x[5] === t.id ? x[4] : null; const r = o && SEAS.teams[o]; if (r) { w += r.w + r.t / 2; g += r.w + r.l + r.t; } }); sos[t.id] = g ? w / g : .5; });
+  return sos;
+}
 function draftOrder() {
   DR_ORDER = []; DR_ORDER2 = [];
   if (!SEAS || !SEAS.teams) return;
-  const rows = Object.entries(SEAS.teams).map(([id, r]) => { const gp = r.w + r.l + r.t; return { id, r, wp: gp ? (r.w + r.t / 2) / gp : .5, pd: r.pf - r.pa }; });
-  rows.sort((a, b) => a.wp - b.wp || a.pd - b.pd || a.id.localeCompare(b.id));
-  rows.forEach((x, k) => DR_ORDER.push({ pick: k + 1, orig: x.id, own: x.id, rec: x.r, via: null }));
+  const seeds = GPROJ && GPROJ.seedsNow ? new Set([...(GPROJ.seedsNow.AFC || []), ...(GPROJ.seedsNow.NFC || [])]) : new Set(), sos = drSOS();
+  const rows = Object.entries(SEAS.teams).map(([id, r]) => { const gp = r.w + r.l + r.t; return { id, r, wp: gp ? (r.w + r.t / 2) / gp : .5, pd: r.pf - r.pa, po: seeds.has(id) ? 1 : 0, sos: sos[id] != null ? sos[id] : .5 }; });
+  rows.sort((a, b) => a.po - b.po || a.wp - b.wp || a.sos - b.sos || a.pd - b.pd || a.id.localeCompare(b.id));
+  rows.forEach((x, k) => DR_ORDER.push({ pick: k + 1, orig: x.id, own: x.id, rec: x.r, via: null, po: !!x.po, sos: x.sos }));
   const tr = (DX && DX.traded) || [];
   const slot = id => DR_ORDER.find(o => o.orig === id);
   tr.filter(t => !t.swap).forEach(t => { const o = slot(t.orig); if (o) { o.own = t.own; o.via = t.orig; o.note = t.note; } });
@@ -5987,19 +6011,23 @@ function draftMock() {
   DP.forEach(p => { p.mock = null; });
   if (!DR_ORDER.length) return;
   const need = {}; Object.entries(DR_NEED).forEach(([id, o]) => { need[id] = {}; DR_GROUPS.forEach(G => (need[id][G] = o[G].need)); });
-  const pool = [...DP].sort((a, b) => a.crank - b.crank);
+  const pool = [...DP].sort((a, b) => a.crank - b.crank), took = {};
   [...DR_ORDER, ...DR_ORDER2].forEach(o => {
     o.p = null; o.why = '';
     const nd = need[o.own] || {}, cands = pool.slice(0, 12);
+    // a team that badly needs a quarterback looks further down the board for one
+    if ((nd.QB || 0) >= .5) pool.slice(12, 24).filter(p => p.grp === 'QB').forEach(p => cands.push(p));
     let best = null, bs = -1;
     cands.forEach(p => {
       const n = nd[p.grp] || 0;
       let s = Math.exp(-(p.crank - 1) / 12) * (.55 + .85 * n) * Math.sqrt(DR_PV[p.grp] || 1);
-      if (p.grp === 'QB' && n < .3) s *= o.pick <= 32 ? .2 : .45;
+      if (p.grp === 'QB' && n >= .5) s *= 1 + (n - .5);
+      if ((took[o.own] || []).includes(p.grp)) s *= .5;   // a second player at a position he just filled is rare
+      if (p.grp === 'QB' && n < .3) s *= .15;
       if (s > bs) { bs = s; best = p; }
     });
     // a clear top prospect (top 5 on the board, well ahead of the next player on both boards' blend) goes first, whatever the needs
-    if (cands[0] && cands[1] && cands[0].crank <= 5 && cands[1].cscore - cands[0].cscore >= 1.5) best = cands[0];
+    if (cands[0] && cands[1] && cands[0].crank <= 5 && cands[1].cscore - cands[0].cscore >= 1.5 && cands[1].cscore / cands[0].cscore >= 1.8) best = cands[0];
     if (!best) return;
     const top = cands[0], n = nd[best.grp] || 0, ranked = DR_GROUPS.map(G => [G, nd[G] || 0]).sort((a, b) => b[1] - a[1]);
     const nr = ranked.findIndex(x => x[0] === best.grp) + 1;
@@ -6007,8 +6035,8 @@ function draftMock() {
       : nr === 1 ? `Fills the biggest need (${DR_NAME[best.grp].toLowerCase()}) over ${top.name}, board #${top.crank}`
       : nr <= 3 ? `A top-3 need (${DR_NAME[best.grp].toLowerCase()}); ${top.name} was the best player left`
       : `${top.name} (board #${top.crank}) was higher, but the ${TB[o.own] ? TB[o.own].name : o.own} are set at ${DR_WORD[top.grp]}`;
-    o.p = best; best.mock = o; pool.splice(pool.indexOf(best), 1);
-    if (need[o.own]) need[o.own][best.grp] = n * .25;
+    o.p = best; best.mock = o; pool.splice(pool.indexOf(best), 1); (took[o.own] = took[o.own] || []).push(best.grp);
+    if (need[o.own]) need[o.own][best.grp] = best.grp === 'QB' ? 0 : n * .25;
   });
 }
 const projPick = p => p.mock ? p.mock.pick : Math.max(65, Math.round(p.crank + 4));
@@ -6097,7 +6125,7 @@ function renderDraftMockTable() {
     const picks = [...DR_ORDER, ...DR_ORDER2].filter(o => o.own === T).map(o => o.pick), sp = ty && ty[T] ? ty[T].space : null;
     tc.hidden = false;
     tc.innerHTML = `<div class="mk-team">${crest(T, 40)}<div><b>${esc(TB[T].city)} ${esc(TB[T].name)}</b><span class="note">${picks.length ? `Picks ${picks.map(n => 'No. ' + n).join(', ')}` : 'No pick in the first two rounds'}${sp != null ? ` · ${mon(sp)} of 2027 cap room` : ''} · <a href="${pathOf('team-' + T)}">Team page</a></span></div></div>
-      <ol class="mk-needs">${topNeeds(T, 3).map(([G, n]) => `<li><span class="role sm">${esc(G)}</span><span><b>${esc(DR_NAME[G])}</b><small>${esc(needWhy(T, G).replace(/^./, c => c.toUpperCase()))}</small></span><span class="mk-meter" role="img" aria-label="Need ${Math.round(n * 100)} of 100"><i style="width:${Math.round(n * 100)}%"></i></span></li>`).join('')}</ol>`;
+      <ol class="mk-needs">${topNeeds(T, 5).map(([G, n]) => `<li><span class="role sm">${esc(G)}</span><span><b>${esc(DR_NAME[G])}</b><small>${esc(needWhy(T, G).replace(/^./, c => c.toUpperCase()))}</small></span><span class="mk-meter" role="img" aria-label="Need ${Math.round(n * 100)} of 100"><i style="width:${Math.round(n * 100)}%"></i></span></li>`).join('')}</ol>`;
   } else { tc.hidden = true; tc.innerHTML = ''; }
   $('#dr-otable').innerHTML = `<thead><tr><th class="r"><span>Pick</span></th><th><span>Team</span></th><th><span>Model pick</span></th><th><span>Why</span></th><th><span>Biggest needs</span></th><th><span>Record</span></th><th class="r"><span>2027 cap room</span></th><th class="r"><span>Rookie deal</span></th></tr></thead><tbody>${list.map(o => { const t = TB[o.own], r = o.rec, p = o.p, sp = ty && ty[o.own] ? ty[o.own].space : null;
     return `<tr tabindex="0" data-team="${o.own}" data-s="${esc(teamHay(t) + ' ' + (p ? p.key : ''))}"><td class="r mk-pk"><b>${o.pick}</b></td><td class="mk-tm"><span class="pn">${crest(o.own, 22)}<span>${esc(t.name)}${o.via ? `<small class="note" style="display:block;font-weight:500">via ${esc(TB[o.via].name)}</small>` : ''}</span></span></td><td class="mk-pl">${p ? `<button type="button" class="row-btn pn" data-dp="${p.i}">${pAv(p, 26)}<span>${esc(p.name)}<small class="note" style="display:block;font-weight:500">${esc(p.grp)} · ${esc(SCH(p.sch)[0])} · board #${p.crank}</small></span></button>` : '—'}</td><td class="mk-why"><small>${esc(o.why || '')}</small></td><td class="mk-nd">${topNeeds(o.own).map(([G]) => `<span class="role sm" title="${esc(needWhy(o.own, G))}">${G}</span>`).join(' ')}</td><td class="num mk-rec">${r.w}-${r.l}${r.t ? '-' + r.t : ''}</td><td class="r mk-cap ${sp < 0 ? 'up' : ''}">${mon(sp)}</td><td class="r mk-deal">${mon(slotVal(o.pick))}</td></tr>`; }).join('')}</tbody>`;
@@ -6136,9 +6164,10 @@ function renderDraftHow() {
     ['2026 production', 'Per-game college stats through ' + new Date(DX.statsThru + 'T12:00:00').toLocaleDateString([], { month: 'long', day: 'numeric' }) + ', from cfbstats. A prospect needs three games, and a minimum workload at skill positions, before his production counts. Competition level differs by conference, so treat it as one input.'],
     ['Roles', 'One label for how his college team uses him, with the same names as NFL roles where they fit, so you can compare him with NFL players who do the same job. Each role is explained on his page.'],
     ['Trait badges', 'Skills he stands out in this season. He must clear a real bar first (for example, 0.6 sacks a game for a Sack artist), then the tier shows how he ranks among the prospects at his position: gold for the top 6%, silver for the top 16%, bronze otherwise.'],
-    ['Draft order', 'If the season ended today, using current records. Traded picks move to their new owners. Real tiebreakers use strength of schedule; PlainStats uses point differential.'],
-    ['Model mock', 'Rounds 1 and 2. For each pick, the model looks at the 12 best players left and scores each by board rank (value falls off fast at the top, as on a draft value chart), how badly the team needs his position, and how much teams value that position. A clear top prospect, well ahead of the next player on the board, goes first whatever the needs. A team that has its quarterback does not take one in round 1, and once a team fills a position its need there drops, so a team with two picks spreads them out. Each pick says why. It does not predict trades or a team\'s own board.'],
-    ['Team needs', 'Built from each team\'s 2026 roster on PlainStats: how its starters at each position rate on the field (an injured starter still counts as the starter), whether the team has a starter paid in the top half of his position or a young starter on a rookie deal signed for 2028 or later (those spots are not needs, whatever one season says), how many starters\' deals end after this season, and an aging starter.'],
+    ['Draft order', 'If the season ended today: the 18 teams out of the playoffs pick 1 to 18 by record, and today\'s 14 playoff teams pick 19 to 32 (by record until they are knocked out). Ties go to the team with the easier strength of schedule, the combined record of its 17 opponents, as in the league\'s rules. Traded picks move to their new owners.'],
+    ['Board rank', 'A consensus of WalterFootball, the NFL Draft Buzz board and Draft Buzz\'s average across outlets, averaged on a log scale so one board\'s outlier does not bury a player. A board that leaves a player off counts as just past its last rank.'],
+    ['Model mock', 'Rounds 1 and 2. For each pick, the model looks at the 12 best players left and scores each by board rank (value falls off fast at the top, as on a draft value chart), how badly the team needs his position, and how much teams value that position. A clear top prospect, well ahead of the next player on the board, goes first whatever the needs. A team that has its quarterback does not take one, and once a team fills a position its need there drops, so a team with two picks spreads them out. Each pick says why. It does not predict trades or a team\'s own board.'],
+    ['Team needs', 'The five biggest needs per team, built from each team\'s 2026 roster on PlainStats: how its starters at each position rate on the field (an injured starter still counts as the starter), whether the team has a starter paid in the top half of his position or a young starter on a rookie deal signed for 2028 or later (those spots are not needs, whatever one season says), how many starters\' deals end after this season, and an aging starter. A team without a quarterback it trusts puts quarterback first and will reach for one.'],
     ['Rookie pay', 'The 2026 rookie scale for first-round picks, grown with the projected 2027 salary cap. Later-round values are rough estimates.'],
     ['Sources', src]
   ]);
@@ -6266,7 +6295,8 @@ function wireDraft() {
   document.addEventListener('click', e => { const b = e.target.closest('[data-dp]'); if (b && DX) { e.stopPropagation(); openProspect(+b.dataset.dp); } }, true);
 }
 function loadDraft() {
-  getJSON('data/draft.json').then(dx => { DX = dx; prepDraft(); wireDraft(); renderDraft(); renderHomeDraft(); openPending(); })
+  // the order needs today's playoff field and every schedule (strength of schedule), so wait for the games files too
+  Promise.all([getJSON('data/draft.json'), loadGames().catch(() => null)]).then(([dx]) => { DX = dx; prepDraft(); wireDraft(); renderDraft(); renderHomeDraft(); openPending(); })
     .catch(() => { const k = $('#dr-kpis'); if (k) k.innerHTML = '<p class="empty" style="background:var(--surface)">The draft data did not load. Reload the page to try again.</p>'; });
 }
 function renderHomeDraft() {
