@@ -49,6 +49,21 @@
       "permanent": false
     },
     {
+      "source": "/draft/dante-moore",
+      "destination": "/draft",
+      "permanent": false
+    },
+    {
+      "source": "/draft/julian-sayin",
+      "destination": "/draft",
+      "permanent": false
+    },
+    {
+      "source": "/draft/lanorris-sellers",
+      "destination": "/draft",
+      "permanent": false
+    },
+    {
       "source": "/tt",
       "destination": "/links/tiktok?utm_source=tiktok&utm_medium=social&utm_campaign=bio",
       "permanent": false

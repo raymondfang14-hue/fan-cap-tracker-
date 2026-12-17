@@ -20,8 +20,18 @@ Inputs, all edited by hand or by the daily refresh task:
            dates (YYYY-MM-DD): today, the "through" date printed on cfbstats pages, and the
            update date of each board.
 
+  RETURNING
+           players who announced they will play college football in 2027 instead of entering this draft,
+           with the date and a named report. They are taken off the board even while a board still ranks
+           them (boards lag), and the page lists them under "Staying in school". Rumors, "expected to
+           return" and "leaning" do not count: only the player's own announcement or a named report of it.
+  DECLARED
+           players on the NFL.com 2027 underclassmen tracker (they have said they will enter the draft).
+           https://www.nfl.com/news/2027-nfl-draft-underclassmen-tracker-which-college-football-players-intend-to-enter
+           Seniors out of eligibility need no declaration, so a missing tag means nothing for them.
+
 Rules: never invent a rank or a stat. A prospect stays on the list while at least one board ranks
-him. School codes must be keys of SCHOOLS (add the school with its colors if a new one appears).
+him, unless RETURNING has him. School codes must be keys of SCHOOLS (add the school with its colors if a new one appears).
 Group (grp) is one of QB RB WR TE OT IOL EDGE DT LB CB S. Run: python3 -I data/build_draft.py
 The page computes the consensus order, grades, roles, traits, the mock and rookie pay itself.
 Boards: WalterFootball 2027 big board and NFL Draft Buzz big board. College stats: cfbstats.com.
@@ -133,6 +143,16 @@ SCHOOLS = {
  'UTAH': ['Utah', '#CC0000', '#FFFFFF', 254], 'TAMU': ['Texas A&M', '#500000', '#FFFFFF', 245], 'PSU': ['Penn State', '#041E42', '#FFFFFF', 213], 'USC': ['USC', '#990000', '#FFC72C', 30],
 }
 
+# announced returns to school for 2027 (checked 2026-12-17): key -> (date, outlet, url)
+RETURNING = {
+ 'dmoore': ('2026-12-15', 'ESPN', 'https://www.espn.com/college-football/story/_/id/47611257/qb-dante-moore-opts-nfl-draft-returning-oregon'),
+ 'sayin': ('2026-12-13', 'Cleveland 19 News, citing ESPN', 'https://www.cleveland19.com/2026/12/13/report-julian-sayin-staying-ohio-state/'),
+ 'sellers': ('2026-12-14', 'WRDW', 'https://www.wrdw.com/2026/12/15/lanorris-sellers-returning-south-carolina-final-season/'),
+}
+# on the NFL.com 2027 underclassmen tracker as of 2026-12-17
+DECLARED = {'rcw', 'hampton', 'heldt', 'tgreen', 'gjohnson', 'asimmons', 'dstone', 'mestemaker', 'rojas', 'stewart', 'swain'}
+DECLARED_ASOF = '2026-12-17'
+
 KEYS = ['g', 'pc', 'pa', 'py', 'ptd', 'pint', 'ra', 'ry', 'rtd', 'rec', 'rey', 'retd', 'tk', 'tfl', 'sk', 'int', 'pbu', 'qbh', 'ff']
 stats = {}
 for line in (HERE / 'draft_stats.txt').read_text().splitlines():
@@ -156,9 +176,15 @@ for line in (HERE / 'draft_espn.txt').read_text().splitlines():
     if line.strip():
         k, v = line.split()
         espn[k] = int(v)
+assert set(RETURNING) <= {r[0] for r in P} and DECLARED <= {r[0] for r in P}, 'RETURNING / DECLARED key not in P'
 out = []
 missing = []
+returning = []
 for (k, n, grp, sch, cls, ht, wt, w, b, a, tid, pid) in P:
+    if k in RETURNING:
+        d, outlet, url = RETURNING[k]
+        returning.append({'id': k, 'name': n, 'grp': grp, 'sch': sch, 'date': d, 'src': outlet, 'url': url})
+        continue
     st = stats.get(k)
     if pid and not st:
         missing.append(k)
@@ -169,6 +195,8 @@ for (k, n, grp, sch, cls, ht, wt, w, b, a, tid, pid) in P:
         r['espn'] = espn[k]
     if pid:
         r['src'] = f'https://cfbstats.com/2026/player/{tid}/{pid}/index.html'
+    if k in DECLARED:
+        r['dec'] = 1
     out.append(r)
 
 doc = {
@@ -195,8 +223,11 @@ doc = {
    ['cfbstats: 2026 college stats', 'https://cfbstats.com/2026/team/index.html'],
    ['PlainStats rookie scale, built from 2026 signings reported by NFL.com and team news', 'https://www.nfl.com/news/2026-nfl-draft-first-round-pick-signing-tracker'],
    ['Wikipedia: 2027 NFL draft traded picks', 'https://en.wikipedia.org/wiki/2027_NFL_draft'],
+   ['NFL.com 2027 underclassmen tracker (declared players)', 'https://www.nfl.com/news/2027-nfl-draft-underclassmen-tracker-which-college-football-players-intend-to-enter'],
  ],
+ 'declaredAsOf': DECLARED_ASOF,
+ 'returning': sorted(returning, key=lambda r: r['date'], reverse=True),
  'prospects': out,
 }
 OUT.write_text(json.dumps(doc, separators=(',', ':')))
-print(len(out), 'prospects;', 'missing stats:', missing, 'missing espn:', [r['id'] for r in out if 'espn' not in r], '->', OUT, OUT.stat().st_size, 'bytes')
+print(len(out), 'prospects;', len(returning), 'returning to school;', 'missing stats:', missing, 'missing espn:', [r['id'] for r in out if 'espn' not in r], '->', OUT, OUT.stat().st_size, 'bytes')

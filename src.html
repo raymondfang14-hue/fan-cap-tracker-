@@ -2251,6 +2251,11 @@ tr[data-p]:focus-visible,tr[data-team]:focus-visible,td[data-team]:focus-visible
         <div class="dumbs" id="dr-split"></div>
       </div>
     </div>
+    <div data-sp="full" class="panel" id="dr-stay" hidden>
+      <div><span class="eyebrow">Off the board</span><h2 class="sec">Staying in school</h2></div>
+      <p class="note">These players announced they will play college football in 2027, so they are not in this draft. Each links to the report.</p>
+      <div class="rows" id="dr-stay-list"></div>
+    </div>
     <div data-sp="full" class="panel">
       <div class="sechead"><div><span class="eyebrow" id="dr-tcount"></span><h2 class="sec">Full big board</h2></div></div>
       <div id="dr-tbox"></div>
@@ -5890,6 +5895,9 @@ function drConsensus(p) {
   const W = parts.reduce((t, [, w]) => t + w, 0);
   return Math.exp(parts.reduce((t, [r, w]) => t + w * Math.log(Math.max(1, r)), 0) / W);
 }
+// What a grade means, in draft terms
+const DR_BANDS = [[90, 'Top-10 talent'], [83, 'First-round grade'], [79, 'Late first or early second'], [73, 'Day 2 pick'], [0, 'Day 3 pick']];
+const drBand = g => DR_BANDS.find(([min]) => g >= min)[1];
 function prepDraft() {
   if (!DX) return;
   DP = DX.prospects.map((r, i) => Object.assign({ i }, r));
@@ -5917,8 +5925,16 @@ function prepDraft() {
   });
   DP.forEach(p => {
     p.br = N > 1 ? 1 - (p.crank - 1) / (N - 1) : 1;
-    const mix = p.prod != null ? .7 * p.br + .3 * p.prod : .85 * p.br + .15 * .5;
-    p.gradePct = mix; p.grade = Math.round(40 + 59 * mix);
+    // Grade: what the consensus board says he is worth, on a log scale like a draft value chart (consensus rank 1 is
+    // 99, about 10 is 86, 32 is 79, 64 is 75), then up to 4 points either way for 2026 production against the other
+    // prospects at his position, scaled by games played (a full nudge at 8 games). Linemen, and anyone short of the
+    // minimum workload, get no nudge: no public blocking stats, and a few games say little.
+    const gb = Math.min(99, 100 - 6 * Math.log(Math.max(1, p.cscore)));
+    const adj = p.prod != null ? (p.prod - .5) * 8 * Math.min(1, (p.g || 0) / 8) : 0;
+    p.gradeAdj = Math.round(adj * 10) / 10;
+    p.grade = Math.max(55, Math.min(99, Math.round(gb + adj)));
+    p.gradePct = Math.max(0, Math.min(1, (p.grade - 70) / 25));
+    p.band = drBand(p.grade);
     p.role = prole(p);
     Object.entries(PTRAITS).forEach(([k, [, , groups, met, lines, profile]]) => {
       if (groups !== 'ALL' && !groups.includes(p.grp)) return;
@@ -6093,11 +6109,17 @@ function renderDraftBoard() {
     `<ul class="legend" style="margin-top:6px"><li><i class="swatch" style="background:var(--brand);border-radius:50%"></i><span>WalterFootball rank</span></li><li><i class="swatch" style="background:var(--c-def);border-radius:50%"></i><span>NFL Draft Buzz rank</span></li></ul>`;
   renderDraftTable();
 }
+function renderDraftStay() {
+  const r = (DX && DX.returning) || [], box = $('#dr-stay'); if (!box) return;
+  box.hidden = !r.length;
+  $('#dr-stay-list').innerHTML = r.map(x => `<div><span>${schCrest(x.sch, 20)} <b style="font-family:var(--body)">${esc(x.name)}</b> <span class="note">${esc(x.grp)} · ${esc(SCH(x.sch)[0])}</span></span><span class="note">${new Date(x.date + 'T12:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' })} · <a href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.src)}</a></span></div>`).join('');
+}
 function renderDraftTable() {
+  renderDraftStay();
   const list = drSorted(DP);
   $('#dr-tcount').textContent = `${DP.length} prospects · boards as of ${new Date(DX.asOf + 'T12:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' })} · college stats through ${new Date(DX.statsThru + 'T12:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' })}`;
   const key = p => { const t = DCFG[p.grp].tiles; if (!p.st || !t.length) return '—'; return t.slice(0, 2).map(k => `${DT_TILE[k][1](p.st, p.g)} ${DT_TILE[k][0].toLowerCase()}`).join(', '); };
-  $('#dr-table').innerHTML = `<thead><tr><th class="r"><span>#</span></th><th><span>Prospect</span></th><th><span>Pos</span></th><th><span>School</span></th><th><span>Class</span></th><th><span>Size</span></th><th class="r"><span>Grade</span></th><th><span>Role</span></th><th><span>2026 so far</span></th><th class="r"><span>Walter</span></th><th class="r"><span>Buzz</span></th><th><span>Model pick</span></th></tr></thead><tbody>${list.map(p => `<tr data-dp="${p.i}" data-s="${esc(p.key + ' ' + p.role + ' ' + p.cls)}"><td class="r">${p.crank}</td><td><span class="pn">${pAv(p, 28)}${esc(p.name)}</span></td><td><span class="pos">${esc(p.grp)}</span></td><td>${esc(SCH(p.sch)[0])}</td><td>${esc(p.cls)}</td><td class="num">${esc(p.ht)}, ${p.wt}</td><td class="r"><span class="pscore" style="--pc:${pColor(p.gradePct)}">${p.grade}</span></td><td><span class="role sm">${esc(p.role)}</span></td><td>${esc(key(p))}</td><td class="r">${p.w || '—'}</td><td class="r">${p.b || '—'}</td><td>${p.mock ? `<span class="pn" style="font-weight:500">${crest(p.mock.own, 18)}No. ${p.mock.pick}</span>` : `<span class="note">Round ${roundOf(projPick(p))}</span>`}</td></tr>`).join('')}</tbody>`;
+  $('#dr-table').innerHTML = `<thead><tr><th class="r"><span>#</span></th><th><span>Prospect</span></th><th><span>Pos</span></th><th><span>School</span></th><th><span>Class</span></th><th><span>Size</span></th><th class="r"><span>Grade</span></th><th><span>Role</span></th><th><span>2026 so far</span></th><th class="r"><span>Walter</span></th><th class="r"><span>Buzz</span></th><th><span>Model pick</span></th></tr></thead><tbody>${list.map(p => `<tr data-dp="${p.i}" data-s="${esc(p.key + ' ' + p.role + ' ' + p.cls)}"><td class="r">${p.crank}</td><td><span class="pn">${pAv(p, 28)}${esc(p.name)}</span></td><td><span class="pos">${esc(p.grp)}</span></td><td>${esc(SCH(p.sch)[0])}</td><td>${esc(p.cls)}${p.dec ? ' <span class="role sm" title="On NFL.com\'s underclassmen tracker">Declared</span>' : ''}</td><td class="num">${esc(p.ht)}, ${p.wt}</td><td class="r"><span class="pscore" style="--pc:${pColor(p.gradePct)}">${p.grade}</span></td><td><span class="role sm">${esc(p.role)}</span></td><td>${esc(key(p))}</td><td class="r">${p.w || '—'}</td><td class="r">${p.b || '—'}</td><td>${p.mock ? `<span class="pn" style="font-weight:500">${crest(p.mock.own, 18)}No. ${p.mock.pick}</span>` : `<span class="note">Round ${roundOf(projPick(p))}</span>`}</td></tr>`).join('')}</tbody>`;
   applyTF($('#dr-table'));
 }
 function renderDraftOrder() {
@@ -6159,13 +6181,13 @@ function renderDraftHow() {
   if ($('#dr-faq').childElementCount) return;
   const src = (DX.sources || []).map(([t, u]) => `${t} (${u})`).join('; ');
   faq($('#dr-faq'), [
-    ['Board rank', 'PlainStats blends two public big boards: WalterFootball (40%) and NFL Draft Buzz, both its own rank (30%) and its average across many outlets (30%). A player missing from a board is counted just past the end of it. The result is one consensus order, 1 to ' + DP.length + '.'],
-    ['Prospect grade', 'A 40 to 99 score like the play rating on NFL player pages. 70% comes from board rank, because scouts see things box scores miss. 30% comes from his 2026 college production, as percentiles against the other prospects at his position. Linemen have no public blocking stats, and some players have too few games, so for them production counts as average.'],
+    ['Board rank', 'PlainStats blends two public big boards: WalterFootball (35%) and NFL Draft Buzz, both its own rank (30%) and its average across many outlets (35%). Ranks are averaged on a log scale, so one board\'s outlier does not bury a player, and a board that leaves him off counts as just past its last rank. Players who have announced they will stay in school are taken off. The result is one consensus order, 1 to ' + DP.length + '.'],
+    ['Prospect grade', 'A 55 to 99 score built like a draft value chart: the consensus board sets it, on a log scale, so the gap between No. 1 and No. 10 is bigger than the gap between No. 40 and No. 50 (No. 1 is 99, about No. 10 is 86, No. 32 is 79). His 2026 college production then moves it up to 4 points either way, against the other prospects at his position and scaled by games played. Linemen have no public blocking stats, so they get no production nudge. Bands: ' + DR_BANDS.map(([m, l]) => m ? `${m}+ ${l.toLowerCase()}` : `below 73 ${l.toLowerCase()}`).join(', ') + '.'],
+    ['Declared and staying', 'Underclassmen must declare by mid-January. A prospect marked declared is on NFL.com\'s underclassmen tracker (as of ' + new Date((DX.declaredAsOf || DX.asOf) + 'T12:00:00').toLocaleDateString([], { month: 'long', day: 'numeric' }) + '). Seniors out of eligibility need no declaration. A player who announces he will play college football in 2027 comes off the board, with the report listed under Staying in school.'],
     ['2026 production', 'Per-game college stats through ' + new Date(DX.statsThru + 'T12:00:00').toLocaleDateString([], { month: 'long', day: 'numeric' }) + ', from cfbstats. A prospect needs three games, and a minimum workload at skill positions, before his production counts. Competition level differs by conference, so treat it as one input.'],
     ['Roles', 'One label for how his college team uses him, with the same names as NFL roles where they fit, so you can compare him with NFL players who do the same job. Each role is explained on his page.'],
     ['Trait badges', 'Skills he stands out in this season. He must clear a real bar first (for example, 0.6 sacks a game for a Sack artist), then the tier shows how he ranks among the prospects at his position: gold for the top 6%, silver for the top 16%, bronze otherwise.'],
     ['Draft order', 'If the season ended today: the 18 teams out of the playoffs pick 1 to 18 by record, and today\'s 14 playoff teams pick 19 to 32 (by record until they are knocked out). Ties go to the team with the easier strength of schedule, the combined record of its 17 opponents, as in the league\'s rules. Traded picks move to their new owners.'],
-    ['Board rank', 'A consensus of WalterFootball, the NFL Draft Buzz board and Draft Buzz\'s average across outlets, averaged on a log scale so one board\'s outlier does not bury a player. A board that leaves a player off counts as just past its last rank.'],
     ['Model mock', 'Rounds 1 and 2. For each pick, the model looks at the 12 best players left and scores each by board rank (value falls off fast at the top, as on a draft value chart), how badly the team needs his position, and how much teams value that position. A clear top prospect, well ahead of the next player on the board, goes first whatever the needs. A team that has its quarterback does not take one, and once a team fills a position its need there drops, so a team with two picks spreads them out. Each pick says why. It does not predict trades or a team\'s own board.'],
     ['Team needs', 'The five biggest needs per team, built from each team\'s 2026 roster on PlainStats: how its starters at each position rate on the field (an injured starter still counts as the starter), whether the team has a starter paid in the top half of his position or a young starter on a rookie deal signed for 2028 or later (those spots are not needs, whatever one season says), how many starters\' deals end after this season, and an aging starter. A team without a quarterback it trusts puts quarterback first and will reach for one.'],
     ['Rookie pay', 'The 2026 rookie scale for first-round picks, grown with the projected 2027 salary cap. Later-round values are rough estimates.'],
@@ -6230,7 +6252,8 @@ function pScout(p) {
       <div class="bigplay" style="--pc:${pColor(p.gradePct)}"><b>${p.grade}</b><small>Grade</small></div>
       <div style="display:grid;gap:6px;min-width:0">
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${pRole(p)}<span class="rkpill">${esc(p.grp)} #${p.grk} of ${p.gn}</span><span class="rkpill" style="background:var(--brand);color:var(--brand-ink)">Board #${p.crank}</span></div>
-        <span class="note">${esc(DCLS[p.cls] || p.cls)} · ${esc(p.ht)}, ${p.wt} lb · ${p.g ? `${p.g} game${p.g === 1 ? '' : 's'} in 2026` : 'no 2026 stats yet'}</span>
+        <span class="note"><b>${esc(p.band)}</b>${p.gradeAdj ? ` · 2026 production ${p.gradeAdj > 0 ? 'adds' : 'takes off'} ${Math.abs(p.gradeAdj).toFixed(1)}` : ''}</span>
+        <span class="note">${esc(DCLS[p.cls] || p.cls)}${p.dec ? ' · declared for the draft' : ''} · ${esc(p.ht)}, ${p.wt} lb · ${p.g ? `${p.g} game${p.g === 1 ? '' : 's'} in 2026` : 'no 2026 stats yet'}</span>
         ${p.role ? `<span class="note">${esc(PROLE_DESC[p.role] || '')}</span>` : ''}
       </div>
     </div>
