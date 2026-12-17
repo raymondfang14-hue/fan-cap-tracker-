@@ -5997,6 +5997,8 @@ function draftMock() {
       if (p.grp === 'QB' && n < .3) s *= o.pick <= 32 ? .2 : .45;
       if (s > bs) { bs = s; best = p; }
     });
+    // a clear top prospect (top 5 on the board, well ahead of the next player on both boards' blend) goes first, whatever the needs
+    if (cands[0] && cands[1] && cands[0].crank <= 5 && cands[1].cscore - cands[0].cscore >= 1.5) best = cands[0];
     if (!best) return;
     const top = cands[0], n = nd[best.grp] || 0, ranked = DR_GROUPS.map(G => [G, nd[G] || 0]).sort((a, b) => b[1] - a[1]);
     const nr = ranked.findIndex(x => x[0] === best.grp) + 1;
@@ -6134,7 +6136,7 @@ function renderDraftHow() {
     ['Roles', 'One label for how his college team uses him, with the same names as NFL roles where they fit, so you can compare him with NFL players who do the same job. Each role is explained on his page.'],
     ['Trait badges', 'Skills he stands out in this season. He must clear a real bar first (for example, 0.6 sacks a game for a Sack artist), then the tier shows how he ranks among the prospects at his position: gold for the top 6%, silver for the top 16%, bronze otherwise.'],
     ['Draft order', 'If the season ended today, using current records. Traded picks move to their new owners. Real tiebreakers use strength of schedule; PlainStats uses point differential.'],
-    ['Model mock', 'Rounds 1 and 2. For each pick, the model looks at the 12 best players left and scores each by board rank (value falls off fast at the top, as on a draft value chart), how badly the team needs his position, and how much teams value that position. A team that has its quarterback does not take one in round 1, and once a team fills a position its need there drops, so a team with two picks spreads them out. Each pick says why. It does not predict trades or a team\'s own board.'],
+    ['Model mock', 'Rounds 1 and 2. For each pick, the model looks at the 12 best players left and scores each by board rank (value falls off fast at the top, as on a draft value chart), how badly the team needs his position, and how much teams value that position. A clear top prospect, well ahead of the next player on the board, goes first whatever the needs. A team that has its quarterback does not take one in round 1, and once a team fills a position its need there drops, so a team with two picks spreads them out. Each pick says why. It does not predict trades or a team\'s own board.'],
     ['Team needs', 'Built from each team\'s 2026 roster on PlainStats: how its starters at each position rate on the field (an injured starter still counts as the starter), whether the team has a starter paid in the top half of his position or a young starter on a rookie deal signed for 2028 or later (those spots are not needs, whatever one season says), how many starters\' deals end after this season, and an aging starter.'],
     ['Rookie pay', 'The 2026 rookie scale for first-round picks, grown with the projected 2027 salary cap. Later-round values are rough estimates.'],
     ['Sources', src]
