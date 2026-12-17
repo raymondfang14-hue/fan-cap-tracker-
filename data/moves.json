@@ -1,6 +1,380 @@
 {
- "asOf": "2026-12-16",
+ "asOf": "2026-12-17",
  "moves": [
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Coaching",
+   "teams": [
+    "ARI"
+   ],
+   "players": [
+    "Kedon Slovis",
+    "Carson Beck"
+   ],
+   "head": "Cardinals will start QB Kedon Slovis against the Jets, with Carson Beck as his backup",
+   "plain": "Coach Mike LaFleur made the call, per ESPN's Josh Weinfuss. Beck is back at practice after missing three games with back spasms, and LaFleur says the team is taking the quarterback spot week to week, so Beck could still win it back. Slovis led a 39-38 comeback win over the Eagles in his first NFL start.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/cardinals-to-start-qb-kedon-slovis-in-week-15-carson-beck-to-serve-as-backup",
+   "gids": [
+    "00-0039577",
+    "00-0041561"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Signing",
+   "teams": [
+    "KC"
+   ],
+   "players": [
+    "Justin Tucker",
+    "Melvin Smith Jr.",
+    "Harrison Butker"
+   ],
+   "head": "Chiefs sign K Justin Tucker to the active roster from the practice squad",
+   "plain": "Tucker, 37, took over from Harrison Butker as the Chiefs' main kicker about a month ago and had used up most of his game-day call-ups. Kansas City now carries two kickers on its 53-man roster, which is rare. To make room, CB Melvin Smith Jr. went on injured reserve with a broken hand. The report does not give Tucker's contract terms.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/chiefs-sign-k-justin-tucker-from-practice-squad",
+   "gids": [
+    "00-0029597",
+    "00-0040093",
+    "00-0033303"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Signing",
+   "teams": [
+    "DET"
+   ],
+   "players": [
+    "Kelvin Beachum",
+    "Chris Hubbard",
+    "Thomas Harper"
+   ],
+   "head": "Lions move veteran OTs Kelvin Beachum and Chris Hubbard up from the practice squad",
+   "plain": "Beachum, 37, and Hubbard, 35, joined Detroit's practice squad a week ago and are now on the 53-man roster as the Lions deal with injuries at tackle. Detroit also opened S Thomas Harper's return window from injured reserve, giving him 21 days to get back on the active roster.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/lions-add-veteran-tackle-depth",
+   "gids": [
+    "00-0029316",
+    "00-0029963",
+    "00-0039660"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "League",
+   "teams": [
+    "DET"
+   ],
+   "players": [
+    "Chuck Clark"
+   ],
+   "head": "Lions S Chuck Clark loses his appeal and will serve his one-game suspension",
+   "plain": "Hearing officer Ron Rivera upheld the ban for Clark's fight with Titans OT JC Latham. Clark misses Sunday's game at Minnesota.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/lions-s-chuck-clark-issued-one-game-suspension",
+   "gids": [
+    "00-0033294"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Injury",
+   "teams": [
+    "GB",
+    "NE"
+   ],
+   "players": [
+    "Tucker Kraft",
+    "Tanner Arkin",
+    "Warren Brinson"
+   ],
+   "head": "Packers put TE Tucker Kraft on injured reserve and sign TE Tanner Arkin off the Patriots' practice squad",
+   "plain": "Kraft's torn MCL is expected to end his season, and Arkin adds a body at tight end. Green Bay also opened DT Warren Brinson's 21-day return window from injured reserve.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-16-26",
+   "gids": [
+    "00-0038996",
+    "00-0041314",
+    "00-0040016"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Injury",
+   "teams": [
+    "TEN"
+   ],
+   "players": [
+    "Peter Skoronski",
+    "Tommy Townsend",
+    "James Williams"
+   ],
+   "head": "Titans open return windows for LG Peter Skoronski, P Tommy Townsend and LB James Williams",
+   "plain": "Skoronski has missed five games with a hamstring injury and could be back Sunday against the Colts; Chandler Zavala has filled in. Townsend has been out about two months with knee and Achilles injuries, and Williams has been out with a groin injury since Nov. 9. The 2-11 Titans have 21 days to bring each back.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/titans-designate-lg-peter-skoronski-for-return",
+   "gids": [
+    "00-0039034",
+    "00-0035889",
+    "00-0039430"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Injury",
+   "teams": [
+    "ATL"
+   ],
+   "players": [
+    "Brian Robinson Jr."
+   ],
+   "head": "Falcons open RB Brian Robinson Jr.'s return window from injured reserve",
+   "plain": "Robinson has missed seven straight games and went on IR before the Week 9 game in Madrid. Atlanta has 21 days to put him back on the active roster or his season is over. He ran for 194 yards and four touchdowns on 44 carries in the first four weeks.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/falcons-designate-brian-robinson-to-return-from-ir",
+   "gids": [
+    "00-0037746"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Injury",
+   "teams": [
+    "CHI"
+   ],
+   "players": [
+    "Coby Bryant"
+   ],
+   "head": "Bears open S Coby Bryant's return window from injured reserve",
+   "plain": "Bryant has not played this season after a knee injury (a hyperextension, a small fracture and a bone bruise) and surgery. He signed a three-year, $40 million deal in March with $25.75 million fully guaranteed, and the Bears have 21 days to activate him.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/bears-s-coby-bryant-nearing-return",
+   "gids": [
+    "00-0038136"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Injury",
+   "teams": [
+    "CIN"
+   ],
+   "players": [
+    "Oren Burks"
+   ],
+   "head": "Bengals open LB Oren Burks' return window from injured reserve",
+   "plain": "Burks can now practice, and Cincinnati has 21 days to put him back on the active roster or keep him on IR for the rest of the season.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-16-26",
+   "gids": [
+    "00-0034754"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Injury",
+   "teams": [
+    "PIT"
+   ],
+   "players": [
+    "Travis Homer"
+   ],
+   "head": "Steelers put RB Travis Homer on injured reserve",
+   "plain": "Homer, signed to a one-year deal this offseason, has been a key special teams player and the personal protector on the punt team. The team did not say what the injury is.",
+   "source": "Steelers.com",
+   "url": "https://www.steelers.com/news/steelers-place-homer-on-reserve-injured-list",
+   "gids": [
+    "00-0035594"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Injury",
+   "teams": [
+    "NYJ"
+   ],
+   "players": [
+    "Max Mitchell",
+    "Tyler Baron"
+   ],
+   "head": "Jets open OL Max Mitchell's practice window and get EDGE Tyler Baron back at practice",
+   "plain": "Mitchell hurt his head in practice before Week 7 and went on injured reserve Nov. 3. Baron hurt his knee late last season and had been on the physically unable to perform list. The team did not say when either might play.",
+   "source": "NewYorkJets.com",
+   "url": "https://www.newyorkjets.com/news/jets-open-practice-window-max-mitchell-tyler-baron-practice-return-12-16-2026",
+   "gids": [
+    "00-0038114",
+    "00-0040196"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Injury",
+   "teams": [
+    "SF"
+   ],
+   "players": [
+    "Deommodore Lenoir",
+    "Mike Evans"
+   ],
+   "head": "49ers rule out CB Deommodore Lenoir for Thursday night at the Chargers",
+   "plain": "Kyle Shanahan said Lenoir sprained his knee and he is hopeful it is not a long-term injury. WR Mike Evans (Achilles), WR Deebo Samuel, LB Dre Greenlaw and G Dominick Puni are questionable.",
+   "source": "49ers.com",
+   "url": "https://www.49ers.com/news/lenoir-ruled-out-four-questionable-vs-chargers-practice-report-sfvslac",
+   "gids": [
+    "00-0036563",
+    "00-0031408"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Injury",
+   "teams": [
+    "WAS"
+   ],
+   "players": [
+    "Jayden Daniels"
+   ],
+   "head": "Commanders QB Jayden Daniels practices fully with a left elbow injury",
+   "plain": "Daniels was a full participant Wednesday ahead of Sunday's game against the Falcons, a good sign for Washington's starter.",
+   "source": "Commanders.com",
+   "url": "https://www.commanders.com/news/commanders-vs-falcons-week-15-injury-report-2026",
+   "gids": [
+    "00-0039910"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Coaching",
+   "teams": [
+    "NYG"
+   ],
+   "players": [
+    "Ben Sauls",
+    "Dominic Zvada"
+   ],
+   "head": "Giants give the kicking job back to Ben Sauls over Dominic Zvada",
+   "plain": "John Harbaugh made the change, per SNY's Connor Hughes. Zvada, an undrafted rookie, has nine misses, which the report says leads the NFL, including 11 of 16 on field goals over the last seven games. Sauls rejoined the practice squad on Tuesday.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/giants-to-start-ben-sauls-at-kicker",
+   "gids": [
+    "00-0040530",
+    "00-0041145"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Coaching",
+   "teams": [
+    "PHI"
+   ],
+   "players": [
+    "Nick Sirianni",
+    "Vic Fangio",
+    "Sean Mannion"
+   ],
+   "head": "Eagles coach Nick Sirianni is expected back in 2027, and DC Vic Fangio says he plans to coach next year",
+   "plain": "ESPN's Dan Graziano and Jeremy Fowler suggest Sirianni will return despite a 4-9 record and a seven-game losing streak. Rookie offensive coordinator Sean Mannion looks at risk of losing his job. Fangio, 68, said he still stands by his spring comment that he had at least two years left.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/latest-on-eagles-hc-nick-sirianni-dc-vic-fangio-plans-to-coach-in-2027",
+   "gids": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Coaching",
+   "teams": [
+    "DAL",
+    "HOU",
+    "TB"
+   ],
+   "players": [
+    "Bill Belichick"
+   ],
+   "head": "The Buccaneers and Texans join the Cowboys as possible NFL landing spots for Bill Belichick",
+   "plain": "Belichick coaches North Carolina, which plays Duke in the Mayo Bowl on Dec. 26. The Athletic's Jonathan Jones says Tampa Bay could be a fit, Fox Sports calls the Bucs a long shot and mentions Houston, and ESPN's Adam Schefter expects significant interview interest. None of these teams has an opening yet.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/latest-on-bill-belichicks-nfl-path-buccaneers-texans-join-cowboys-on-radar",
+   "gids": [
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "League",
+   "teams": [
+    "CLE"
+   ],
+   "players": [
+    "Shedeur Sanders"
+   ],
+   "head": "Browns are weighing Shedeur Sanders as their long-term starter while still scouting 2027 quarterbacks",
+   "plain": "NFL Network's Ian Rapoport says the new staff is much more open to Sanders as the future starter than the last one. He completed 44 of 54 passes for 444 yards and three touchdowns in wins over the Bengals and Falcons. Cleveland.com's Mary Kay Cabot says the team is still studying the 2027 draft class.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/browns-evaluating-shedeur-sanders-2027-class-for-future-qb",
+   "gids": [
+    "00-0040668"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "League",
+   "teams": [
+    "IND"
+   ],
+   "players": [
+    "Anthony Richardson"
+   ],
+   "head": "Colts QB Anthony Richardson says he would prefer to re-sign with Indianapolis",
+   "plain": "Richardson, a pending free agent, told the Indianapolis Star he would rather stay with the team that drafted him. The Colts declined his fifth-year option, and he asked for a trade in March after they re-signed Daniel Jones.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/anthony-richardson-wants-to-stay-with-colts",
+   "gids": [
+    "00-0039164"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "League",
+   "teams": [
+    "JAX",
+    "DEN"
+   ],
+   "players": [
+    "J.K. Dobbins"
+   ],
+   "head": "Report: J.K. Dobbins' Week 12 suspension in Denver was for refusing to go into a game",
+   "plain": "The Denver Post points to former Broncos CB Aqib Talib, who said on a podcast that Dobbins refused to enter while rookie Jonah Coleman was running well. The Broncos had only called it conduct detrimental to the team. Dobbins, now with the Jaguars, disputes how he has been portrayed.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/rb-j-k-dobbins-refusal-to-enter-game-led-to-week-12-suspension",
+   "gids": [
+    "00-0036158"
+   ]
+  },
   {
    "iso": "2026-12-16",
    "date": "Dec 16",
@@ -18,6 +392,96 @@
    "gids": [
     "00-0039361"
    ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Coaching",
+   "teams": [
+    "PHI"
+   ],
+   "players": [
+    "Joe Milton III",
+    "Jalen Hurts"
+   ],
+   "head": "Nick Sirianni says Joe Milton III will start for the Eagles against Seattle",
+   "plain": "Sirianni said he pulled Milton from the 27-0 loss to the Colts only because of the score, not as a benching. With Jalen Hurts out for the rest of the season, it will be Milton's sixth start this year.",
+   "source": "Bleacher Report",
+   "url": "https://bleacherreport.com/articles/25545637-joe-miltons-qb1-status-clarified-eagles-nick-sirianni-after-being-pulled-loss-colts",
+   "gids": [
+    "00-0039398",
+    "00-0036389"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Injury",
+   "teams": [
+    "CAR"
+   ],
+   "players": [
+    "Devin Lloyd"
+   ],
+   "head": "Panthers LB Devin Lloyd is expected to miss about two weeks with an adductor strain",
+   "plain": "NFL Network's Ian Rapoport says it is a grade 2 strain and Lloyd should be back before the regular season ends. That matters for 7-6 Carolina, which is chasing a playoff spot.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-tuesday-dec-15",
+   "gids": [
+    "00-0037244"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Injury",
+   "teams": [
+    "LAC"
+   ],
+   "players": [
+    "Rashawn Slater"
+   ],
+   "head": "Jim Harbaugh says Chargers OT Rashawn Slater has a good chance to return this season",
+   "plain": "Slater is on injured reserve after surgery on a high ankle sprain, and Harbaugh says he is progressing well.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-tuesday-dec-15",
+   "gids": [
+    "00-0037009"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Injury",
+   "teams": [
+    "SEA"
+   ],
+   "players": [
+    "Ty Okada",
+    "Abraham Lucas"
+   ],
+   "head": "Seahawks S Ty Okada avoids a serious knee injury but will miss Saturday's game at Philadelphia",
+   "plain": "Mike Macdonald called Okada week to week and said he will not go on injured reserve. RT Abraham Lucas, who has missed three games with an ankle injury, is touch-and-go; Josh Jones starts if he can't play.",
+   "source": "Seahawks.com",
+   "url": "https://www.seahawks.com/news/the-plan-for-quenton-nelson-s-week-more-good-news-on-ty-okada-other-updates-from-mike-macdonald",
+   "gids": [
+    "00-0038765",
+    "00-0037812"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "League",
+   "teams": [
+    "CHI"
+   ],
+   "players": [],
+   "head": "Gov. J.B. Pritzker signs the Bears-backed stadium bill",
+   "plain": "The law lets Cook County towns of at least 70,000 people form stadium authorities. The Bears would pay most of the building costs and the state pays nothing for construction. Chicago and Arlington Heights can now negotiate directly with the team.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/illinois-legislature-passes-bears-endorsed-stadium-bill",
+   "gids": []
   },
   {
    "iso": "2026-12-15",
@@ -269,6 +733,26 @@
    "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/blake-cashman-frustrated-by-lack-of-contract-extension",
    "gids": [
     "00-0035276"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "date": "Dec 14",
+   "kind": "Injury",
+   "teams": [
+    "TEN"
+   ],
+   "players": [
+    "J.C. Latham",
+    "Tony Adams"
+   ],
+   "head": "Titans OT JC Latham is being checked for a shoulder injury, and S Tony Adams broke his hand",
+   "plain": "Robert Saleh gave no timeline for Latham after the 31-24 loss to Detroit. Adams broke his hand in the same game.",
+   "source": "Titans.com",
+   "url": "https://www.tennesseetitans.com/news/hot-topics-from-titans-hc-robert-saleh-s-zoom-call-on-monday-x6437",
+   "gids": [
+    "00-0039731",
+    "00-0037155"
    ]
   },
   {
