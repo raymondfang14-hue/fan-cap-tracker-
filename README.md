@@ -89,6 +89,7 @@ Google Analytics 4 (`ANALYTICS.ga4` in src.html, `GA` in build_seo.py) loads onl
 | `draft_mock_round` | Round 1 / Round 2 switch on /mock-draft | `round` |
 | `draft_mock_team` | Team picker on /mock-draft (one team's picks and needs) | `team` |
 | `table_filter` | A table filter box (once the visitor pauses) | `table`, `search_term` |
+| `deals_more` | "Show more" under Recent deals, broken down on /contracts (the filter box there sends `table_filter` with `table: deals`) | `shown` |
 | `usage_week` | The week picker on /usage-risers | `week` |
 | `vs_page_open` | "Read the full ... comparison" under the app's Compare tool | `link_url`, `from_page` |
 | `explainer_open` | A column-header "?" link to /learn/... | `term`, `from_page` |

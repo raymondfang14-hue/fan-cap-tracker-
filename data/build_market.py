@@ -3,8 +3,9 @@ The price ladder (APY at selected ranks of each position) is computed from Plain
 so no outside ranking is copied. Age curves: RB, WR and TE shapes follow 4for4's published production-by-age study; the
 other positions are PlainStats judgment. Cap growth: the 2026 cap is $301.2M (NFL.com); later years use the site's
 projection in data/freeagency.json.
-Slots = how many starter-level jobs the league has at the position; a player's play-rating percentile among
-qualified players is mapped onto ranks 1..slots of the ladder.
+Slots = how many starter-level jobs the league has at the position: the least number of ranks a player is placed among.
+Since Dec 17, 2026 the page ranks a player among every rated player at his position (or the slots, if more), so the Nth best
+is priced at the Nth biggest deal; stretching the rated pool's percentile onto the shorter slot list overpriced mid-pack players.
 Usage: python3 data/build_market.py"""
 import json
 
@@ -34,8 +35,9 @@ AGE = {
  'WR':  [[0,1],[29,.95],[30,.9],[31,.85],[32,.78],[33,.7],[34,.6]],
  'TE':  [[0,1],[31,.92],[32,.85],[33,.78],[34,.7]],
  'OL':  [[0,1],[33,.92],[34,.85],[35,.75]],
- 'EDGE':[[0,1],[32,.93],[33,.85],[34,.75]],
- 'DT':  [[0,1],[32,.93],[33,.85],[34,.75]],
+ # Dec 17, 2026: steeper than before (32 was .93). Pass rushers and interior linemen past 31 rarely get more than a short deal.
+ 'EDGE':[[0,1],[31,.92],[32,.82],[33,.72],[34,.62]],
+ 'DT':  [[0,1],[31,.92],[32,.82],[33,.72],[34,.62]],
  'LB':  [[0,1],[30,.93],[31,.86],[32,.78],[33,.68]],
  'CB':  [[0,1],[29,.94],[30,.88],[31,.8],[32,.72],[33,.62]],
  'S':   [[0,1],[30,.94],[31,.88],[32,.8],[33,.7]],

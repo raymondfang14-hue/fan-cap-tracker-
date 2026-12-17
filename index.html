@@ -1525,6 +1525,41 @@ tr[data-p]:focus-visible,tr[data-team]:focus-visible,td[data-team]:focus-visible
 .gb>:first-child{min-width:0;overflow-wrap:anywhere}
 .gb .diff{white-space:normal}
 .cmprow .l,.cmprow .rgt{min-width:0}.cmprow .l>b,.cmprow .rgt>b{white-space:normal;overflow-wrap:anywhere;min-width:0}
+/* Recent deals, broken down (Dec 17, 2026): one glance per card (who, total, per year, guarantee, through), the long read folded away. */
+.deals{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.deal.dl{position:relative;overflow:hidden;gap:14px;padding:20px 18px 16px;border:0;border-radius:var(--r-lg)}
+.deal.dl::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--tc,var(--line))}
+.dl-hd{display:flex;gap:12px;align-items:center;min-width:0}
+.dl-hd .av,.dl-hd .crest{flex:none}
+.dl-who{display:grid;gap:2px;min-width:0;flex:1}
+.dl-who h3{font:650 1.15rem/1.2 var(--display);letter-spacing:-.015em;margin:0;overflow-wrap:anywhere}
+.dl-who span{font-size:.84rem;color:var(--muted)}
+.dl-when{display:grid;justify-items:end;gap:2px;font-size:.78rem;color:var(--muted);text-align:right;white-space:nowrap;align-self:start}
+.dl-when b{font-weight:600;color:var(--fg)}
+.dl-amt{display:grid;gap:4px}
+.dl-amt b{font:700 2.3rem/1 var(--display);letter-spacing:-.03em}
+.dl-amt span{font-size:.86rem;color:var(--muted);line-height:1.35}
+.dl-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;margin:0}
+.dl-tiles div{background:var(--bg);border-radius:var(--r);padding:9px 10px;display:grid;gap:3px;align-content:start;min-width:0}
+.dl-tiles dt{font-size:.74rem;color:var(--muted)}
+.dl-tiles dd{margin:0;font-weight:650;font-size:1rem;line-height:1.2;overflow-wrap:anywhere}
+.dl-tiles dd.nr{color:var(--muted);font-weight:500;font-size:.9rem}
+.dl-tiles dd small{display:block;font-weight:400;font-size:.72rem;color:var(--muted)}
+.dl-bar{display:grid;gap:8px}
+.dl-bar .dbar{height:10px;border-radius:999px}
+.dl-key{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.dl-key li{display:flex;align-items:center;gap:6px;min-width:0}
+.dl-key b{color:var(--fg);font-weight:600}
+.dl-pct{font-size:.8rem;font-weight:600;color:var(--gtd)}
+.dl-plain{font-size:.92rem;line-height:1.5;margin:0}
+.dl-more{border-top:1px solid var(--line);padding-top:10px}
+.dl-more summary{cursor:pointer;font-size:.86rem;font-weight:600;color:var(--link);list-style-position:inside}
+.dl-more summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+.dl-more[open]{display:grid;gap:12px}
+.dl-more[open] summary{margin-bottom:2px}
+.dl-more .watch{background:var(--bg);border-radius:var(--r)}
+#deals-more{margin:14px auto 0;display:flex}
+#deals-more[hidden]{display:none}
 </style>
 
 <header class="gn" id="gn">
@@ -1841,7 +1876,9 @@ tr[data-p]:focus-visible,tr[data-team]:focus-visible,td[data-team]:focus-visible
 
   <div data-sp="deals">
     <div class="sechead" style="margin-bottom:12px"><div><span class="eyebrow">Read for you</span><h2 class="sec">Recent deals, broken down</h2></div></div>
+    <div id="deals-tf"></div>
     <div class="deals" id="deals"></div>
+    <button type="button" class="btn ghost more" id="deals-more" hidden>Show more deals</button>
     <p class="note" id="deals-src" style="margin-top:10px"></p>
   </div>
 
@@ -2185,7 +2222,7 @@ tr[data-p]:focus-visible,tr[data-team]:focus-visible,td[data-team]:focus-visible
       <div id="fa-tbox"></div>
       <div class="tw"><table class="t" id="fa-table"></table></div>
       <button class="btn ghost more" id="fa-more" type="button">Show more</button>
-      <p class="note">Next-deal estimates rank each player by play rating among his position, read that rank's price off what teams pay today in PlainStats' contract table, adjust for his age when the deal starts, then grow it with the salary cap to the year he signs. They are PlainStats estimates, not reports.</p>
+      <p class="note">Next-deal estimates blend this season's play rating (at most 70% of the weight, less after a short season) with his pay so far, rank him among every rated player at his position, read that rank's price off what teams pay today in PlainStats' contract table, adjust for his age when the deal starts, then grow it with the salary cap to the year he signs. They are PlainStats estimates, not reports.</p>
     </div>
   </div>
 
@@ -4597,25 +4634,52 @@ function dealDate(c) {
   const f = (c.facts || []).find(x => x[0] === 'Signed'), m = f && String(f[1]).match(/^(?:([A-Za-z]{3})[a-z]*\.?\s+)?(?:(\d{1,2}),?\s+)?(20\d\d)/);
   return m ? +m[3] * 10000 + (DEAL_MON[(m[1] || '').toLowerCase()] || 0) * 100 + (+m[2] || 0) : 0;
 }
+// Newest first, 8 at a time behind "Show more", with a filter box (player, team, position). Dec 17, 2026: the section
+// used to print all ~130 breakdowns in full, a 30,000px wall on desktop and three times that on a phone.
+st.deals = { q: '', n: 8 };
+const DEAL_STEP = 8, dealHay = c => (c.name + ' ' + c.team + ' ' + c.pos + ' ' + (GROUP_NAME[POSGROUP[c.pos]] || '') + ' ' + (c.head || '') + ' ' + ((c.facts || []).find(f => f[0] === 'Type') || ['', ''])[1]).toLowerCase();
 function renderDeals() {
-  const list = DEALS.map((c, i) => [c, dealDate(c), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]);
-  $('#deals').innerHTML = dealCards(list.filter(c => c.league !== 'NBA' && (c.sources || []).some(x => safeUrl(x[1]))));
-  $$('#deals table').forEach(applyTF);
+  const all = DEALS.map((c, i) => [c, dealDate(c), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0])
+    .filter(c => c.league !== 'NBA' && (c.sources || []).some(x => safeUrl(x[1])));
+  if (!$('#deals-tf').firstChild) $('#deals-tf').innerHTML = tfBox('deals', 'Filter by player, team or position', 'margin-bottom:12px');
+  const toks = st.deals.q.toLowerCase().split(/\s+/).filter(Boolean), list = toks.length ? all.filter(c => { const h = dealHay(c); return toks.every(t => h.includes(t)); }) : all;
+  $('#deals').innerHTML = dealCards(list.slice(0, st.deals.n)) || '<p class="empty">No deals match. Clear the filter to see every breakdown.</p>';
+  const n = $('#deals-tf .tf-n'); if (n) n.textContent = toks.length ? `${list.length} of ${all.length}` : `${all.length} deals`;
+  const more = $('#deals-more'), left = list.length - st.deals.n;
+  more.hidden = left <= 0; more.textContent = `Show ${Math.min(DEAL_STEP, left)} more of ${left} deal${left === 1 ? '' : 's'}`;
 }
+document.addEventListener('input', e => { const i = e.target; if (i && i.dataset && i.dataset.tf === 'deals' && !i.closest('.ps-cap')) { st.deals.q = i.value; st.deals.n = DEAL_STEP; renderDeals(); } });
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#deals-more')) { st.deals.n += DEAL_STEP; renderDeals(); psTrack('deals_more', { shown: st.deals.n }); } });
+const teamIdOf = name => { const t = TEAMS.find(t => t.city + ' ' + t.name === name || t.name === name); return t ? t.id : ''; };
+// "$19M (calculated)" -> ['$19M', 'calculated']
+const dealSplit = v => { const m = String(v).match(/^(.*?)\s*\(([^()]+)\)$/); return m ? [m[1], m[2]] : [String(v), '']; };
+const DEAL_TILES = [['Average a year', 'Per year'], ['Guaranteed', 'Guaranteed'], ['Fully guaranteed', 'Guaranteed'], ['Total guarantees', 'Guaranteed'], ['Guaranteed at signing', 'Guaranteed'], ['Runs through', 'Through']];
 function dealCards(list) {
+  const col = { locked: 'var(--gtd)', vest: 'var(--gtd2)', open: 'var(--surface-2)' };
   return list.map(c => {
-    const scale = +c.scale || 1;
-    const col = { locked: 'var(--gtd)', vest: 'var(--gtd2)', open: 'var(--surface-2)' };
-    const pl = c.league === 'NBA' ? null : PL.find(p => p.name === c.name);
-    return `<article class="deal">
-      <div class="top"><div><span class="pos">${esc(c.pos)}</span><h3 style="margin-top:6px">${esc(c.name)}</h3><span class="note">${esc(c.team)}</span></div>
-      <div class="amt num">${esc(c.head)}<small>${esc(c.sub)}</small></div></div>
-      <div class="dbar" role="img" aria-label="${esc(c.bar.map(b => b[2] + ' ' + b[3]).join(', '))}">${c.bar.map(b => `<i class="${b[0] === 'open' ? 'hatch' : ''}" style="width:${(b[1] / scale * 100).toFixed(1)}%;${b[0] !== 'open' ? 'background:' + col[b[0]] : ''}" data-tip="seg|${esc(b[2])}|${b[1] * 1e6}|${scale * 1e6}"></i>`).join('')}</div>
-      <ul class="legend" style="grid-template-columns:1fr">${c.bar.map(b => `<li><i class="swatch ${b[0] === 'open' ? 'hatch' : ''}" style="${b[0] !== 'open' ? 'background:' + col[b[0]] : ''}"></i><span style="flex:1">${esc(b[2])}</span><b>${esc(b[3])}</b></li>`).join('')}</ul>
-      <dl class="facts">${c.facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
-      <p style="font-size:.92rem">${esc(c.plain)}</p>
-      <div class="watch"><b>Watch for</b>${esc(c.watch)}</div>
-      ${(c.sources || []).some(x => safeUrl(x[1])) ? `<p class="note deal-src">Source${c.sources.length > 1 ? 's' : ''}: ${c.sources.filter(x => safeUrl(x[1])).map(([n, u]) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}. Anything not stated in a report is worked out from the reported figures with the CBA's bonus rules.</p>` : ''}
+    const scale = +c.scale || 1, bar = c.bar || [], facts = c.facts || [];
+    const pl = c.league === 'NBA' ? null : PL.find(p => p.name === c.name), tid = (pl && pl.team) || teamIdOf(c.team);
+    const signed = (facts.find(f => f[0] === 'Signed') || [])[1], type = (facts.find(f => f[0] === 'Type') || [])[1];
+    // up to three headline tiles (per year, guarantee, last season), one per label, the rest stay in the details
+    const used = new Set(), tiles = [];
+    DEAL_TILES.forEach(([k, lab]) => { const f = facts.find(x => x[0] === k); if (f && !tiles.some(t => t[0] === lab)) { tiles.push([lab, ...dealSplit(f[1])]); used.add(k); } });
+    const rest = facts.filter(f => !used.has(f[0]) && f[0] !== 'Signed');
+    const gtd = bar.filter(b => b[0] !== 'open').reduce((s, b) => s + b[1], 0), gPct = Math.round(gtd / scale * 100);
+    const art = pl ? avatar(pl, 46) : tid ? crest(tid, 40) : '';
+    return `<article class="deal dl" style="--tc:${(tid && COLORS[tid]) || 'var(--line)'}">
+      <div class="dl-hd">${art}<div class="dl-who"><h3>${esc(c.name)}</h3><span>${esc(posTag(c.pos))} · ${esc(c.team)}</span></div>
+        ${signed || type ? `<span class="dl-when">${type ? `<b>${esc(type)}</b>` : ''}${signed ? esc(signed) : ''}</span>` : ''}</div>
+      <div class="dl-amt"><b class="num">${esc(c.head)}</b><span>${esc(c.sub)}</span></div>
+      ${tiles.length ? `<dl class="dl-tiles">${tiles.map(([l, v, sub]) => `<div><dt>${esc(l)}</dt><dd class="num${/not reported/i.test(v) ? ' nr' : ''}">${esc(v)}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}
+      ${bar.length ? `<div class="dl-bar"><div class="dbar" role="img" aria-label="${esc(bar.map(b => b[2] + ' ' + b[3]).join(', '))}">${bar.map(b => `<i class="${b[0] === 'open' ? 'hatch' : ''}" style="width:${(b[1] / scale * 100).toFixed(1)}%;${b[0] !== 'open' ? 'background:' + col[b[0]] : ''}" data-tip="seg|${esc(b[2])}|${b[1] * 1e6}|${scale * 1e6}"></i>`).join('')}</div>
+        <ul class="dl-key">${bar.map(b => `<li><i class="swatch ${b[0] === 'open' ? 'hatch' : ''}" style="${b[0] !== 'open' ? 'background:' + col[b[0]] : ''}"></i><span>${esc(b[2])}</span> <b class="num">${esc(b[3])}</b></li>`).join('')}</ul>
+        ${gtd > 0 && gPct < 100 ? `<span class="dl-pct">${gPct}% guaranteed</span>` : ''}</div>` : ''}
+      <p class="dl-plain">${esc(c.plain)}</p>
+      <details class="dl-more"><summary>What to watch, details and sources</summary>
+        ${c.watch ? `<div class="watch"><b>Watch for</b>${esc(c.watch)}</div>` : ''}
+        ${rest.length ? `<dl class="facts">${rest.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>` : ''}
+        ${(c.sources || []).some(x => safeUrl(x[1])) ? `<p class="note deal-src">Source${c.sources.length > 1 ? 's' : ''}: ${c.sources.filter(x => safeUrl(x[1])).map(([n, u]) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}. Anything not stated in a report is worked out from the reported figures with the CBA's bonus rules.</p>` : ''}
+      </details>
       ${pl ? `<button type="button" class="btn ghost" data-p="${pl.i}" aria-label="Open full contract: ${esc(c.name)}">Open full contract</button>` : ''}
     </article>`;
   }).join('');
@@ -5576,7 +5640,7 @@ const qtile = (arr, q) => { if (!arr.length) return 0; const x = Math.max(0, Mat
 
 /* Est. next deal: rank the player among his position by play rating, read that rank's price off today's league-wide pay list
    (PlainStats contract table, data/market.json), adjust for his age when the new deal starts, then grow it to the cap of the year he signs. */
-let MKT = null, MKTPAY = null;
+let MKT = null, MKTPAY = null, MKTN = null;
 const mktKey = p => p.group === 'ST' ? (p.pos === 'P' ? 'P' : 'K') : (p.group === 'LG' || p.group === 'RG') ? 'G' : p.group;
 function mktPrice(k, rank) {
   const L = MKT.ladder[k]; if (!L) return null;
@@ -5595,15 +5659,22 @@ function estNext(p) {
   if (!MKT) return p._en != null ? p._en : (p._en = estNextOld(p));
   if (p._eb == null) {
     const k = mktKey(p), S = MKT.slots[k] || 32, Y = p.end || 2027, yrs = Math.max(0, Y - 2026), ag = mktAge(k, (p.age || 27) + yrs);
-    // Six games say little about a player's market, so this season's play rating is blended with where his current pay ranks
-    // at his position (the market's view of him so far). For a rated starter pay only ever helps: a cheap young star is not marked down for being cheap.
     if (!MKTPAY) { MKTPAY = {}; PL.forEach(q => { if (q.apy > 0) (MKTPAY[mktKey(q)] = MKTPAY[mktKey(q)] || []).push(q.apy); }); Object.values(MKTPAY).forEach(L => L.sort((x, y) => y - x)); }
-    const PA = MKTPAY[k] || [], payRank = 1 + PA.filter(x => x > (p.apy || 0)).length, uPay = Math.max(0, Math.min(1, 1 - (payRank - 1) / (S - 1)));
-    const rated = p.play != null && p.playPct != null, g = (p.st && p.st.g) || 0;
-    const ws = rated ? 0.45 + 0.4 * Math.min(1, g / 12) : 0, prior = rated ? Math.max(0.5, uPay) : uPay;
+    // Rank him among everyone rated at his position (the whole qualified pool, not only the starter slots), so the Nth best
+    // player is priced at the Nth biggest deal. Mapping the pool's percentile onto the shorter slot list priced mid-pack
+    // players like top-15 earners (Dec 17, 2026: 79 rated linebackers were squeezed onto 40 slots).
+    if (!MKTN) { MKTN = {}; PL.forEach(q => { if (q.pn) MKTN[q.group] = q.pn; }); }
+    const N = Math.max(S, k === 'G' ? (MKTN.LG || 0) + (MKTN.RG || 0) : MKTN[p.group] || 0);
+    const PA = MKTPAY[k] || [], payRank = 1 + PA.filter(x => x > (p.apy || 0)).length, uPay = Math.max(0, Math.min(1, 1 - (payRank - 1) / (N - 1)));
+    // One season is a noisy read, so it carries at most 70% of the weight. The rest is the market's view of him: where his
+    // pay ranks for a veteran deal (pay only ever helps a rated starter), or the middle of the pool for a rookie-scale or
+    // minimum deal, whose pay says nothing about his level. Teams pay second contracts on more than one breakout year.
+    // An unrated player (backup, injured all year) has only his pay to go on.
+    const rated = p.play != null && p.playPct != null, g = (p.st && p.st.g) || 0, cheap = ['f', 'm', 'p'].includes(p.prov);
+    const ws = rated ? 0.3 + 0.4 * Math.min(1, g / 10) : 0, prior = !rated ? uPay : cheap ? 0.5 : Math.max(0.5, uPay);
     let u = ws * (p.playPct || 0) + (1 - ws) * prior;
     const sh = Math.max(MKT.shrinkFloor, 1 - MKT.shrinkPerYear * yrs); u = 0.5 + sh * (u - 0.5);
-    const rank = 1 + (1 - u) * (S - 1), v = (mktPrice(k, rank) || 1) * 1e6 * ag;
+    const rank = 1 + (1 - u) * (N - 1), v = (mktPrice(k, rank) || 1) * 1e6 * ag;
     p._eb = v;
   }
   const g = capOfYear(p.end || 2027) / CAP;
