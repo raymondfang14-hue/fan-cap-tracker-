@@ -1,5 +1,45 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PlainStats: NFL analytics, player stats and contracts</title><meta name="description" content="NFL analytics in plain English: player ratings, team rankings, stats and contracts. Who’s good, who’s paid and whether it’s worth it."><link rel="canonical" href="https://www.plainstatsnfl.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="PlainStats"><meta property="og:title" content="PlainStats: NFL analytics, player stats and contracts"><meta property="og:description" content="NFL analytics in plain English: player ratings, team rankings, stats and contracts. Who’s good, who’s paid and whether it’s worth it."><meta property="og:url" content="https://www.plainstatsnfl.com/"><meta property="og:image" content="https://www.plainstatsnfl.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="PlainStats: NFL analytics, stats and contracts, explained in plain English"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="PlainStats: NFL analytics, player stats and contracts"><meta name="twitter:description" content="NFL analytics in plain English: player ratings, team rankings, stats and contracts. Who’s good, who’s paid and whether it’s worth it."><meta name="twitter:image" content="https://www.plainstatsnfl.com/og-image.png"><meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PlainStats"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="preconnect" href="https://a.espncdn.com"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PlainStats","url":"https://www.plainstatsnfl.com/","description":"NFL analytics in plain English: player ratings, team rankings, stats and contracts. Who’s good, who’s paid and whether it’s worth it."}</script><link rel="apple-touch-icon" href="icon-180.png"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style></head><body>
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* draft room: mock controls, team card, pick cards on phones, compact KPIs */
+.mk-ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mk-ctl label{font:500 .84rem/1 var(--body);color:var(--muted)}
+.mk-ctl select{max-width:100%}
+.mk-team{display:flex;gap:12px;align-items:center}
+.mk-team>div{display:grid;gap:2px;min-width:0}
+#dr-teamcard{display:grid;gap:12px;padding:16px;border-radius:var(--r);background:var(--surface-2)}
+#dr-teamcard[hidden]{display:none}
+.mk-needs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mk-needs li{display:grid;grid-template-columns:auto minmax(0,1fr) 72px;gap:10px;align-items:center}
+.mk-needs li>span:nth-child(2){display:grid;gap:2px;min-width:0}
+.mk-needs small{color:var(--muted);font-size:.78rem}
+.mk-meter{height:6px;border-radius:3px;background:var(--surface);overflow:hidden}
+.mk-meter i{display:block;height:100%;background:var(--brand);border-radius:3px}
+#dr-otable .mk-why small{display:block;min-width:14rem;max-width:22rem;color:var(--muted);font-size:.78rem;line-height:1.35;white-space:normal}
+#dr-rnd button:disabled{opacity:.45;cursor:default}
+@media (max-width:640px){
+  #dr-kpis{grid-template-columns:1fr 1fr;gap:8px}
+  #dr-kpis .kpi{padding:12px 14px;gap:2px}
+  #dr-kpis .kpi .v{font-size:1.2rem}
+  #dr-kpis .kpi .s{font-size:.72rem;line-height:1.3}
+  #dr-kpis .kpi:last-child:nth-child(odd){grid-column:1/-1}
+  #dr-order .tw:has(#dr-otable){overflow:visible;border:0;background:none}
+  #dr-otable,#dr-otable tbody{display:block;width:100%}
+  #dr-otable thead{display:none}
+  #dr-otable tbody tr{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;grid-template-areas:"pk tm nd" "pk pl pl" "pk why why" "pk rec deal";gap:4px 10px;padding:12px 4px;border-bottom:1px solid var(--line)}
+  #dr-otable tbody tr[hidden]{display:none}
+  #dr-otable tbody td{display:block;padding:0;border:0;text-align:left}
+  #dr-otable .mk-pk{grid-area:pk;font-size:1.15rem}
+  #dr-otable .mk-tm{grid-area:tm;font-size:.82rem;color:var(--muted)}
+  #dr-otable .mk-nd{grid-area:nd;text-align:right}
+  #dr-otable .mk-pl{grid-area:pl}
+  #dr-otable .mk-why{grid-area:why}
+  #dr-otable .mk-why small{min-width:0;max-width:none}
+  #dr-otable .mk-rec{grid-area:rec;font-size:.78rem;color:var(--muted)}
+  #dr-otable .mk-cap{display:none}
+  #dr-otable .mk-deal{grid-area:deal;font-size:.78rem;color:var(--muted);text-align:right}
+  #dr-otable .mk-deal::before{content:"Rookie deal "}
+  #dr-otable .tf-empty{display:block}
+}
+</style></head><body>
 <meta charset="utf-8">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
@@ -2218,7 +2258,7 @@ tr[data-p]:focus-visible,tr[data-team]:focus-visible,td[data-team]:focus-visible
   </div>
 
   <div id="dr-order" hidden style="display:grid;gap:16px;min-width:0">
-    <p data-sp="mock" class="lede" id="dr-order-lede">If the season ended today, this is the first round. Picks follow the current standings, with traded picks moved to their new owners. The model pick is PlainStats's best guess at who fits: the best player left on the board, nudged toward each team's biggest needs.</p>
+    <p data-sp="mock" class="lede" id="dr-order-lede">If the season ended today, these are the first two rounds. Picks follow the current standings, with traded first-round picks moved to their new owners. The model pick is PlainStats's best guess at who fits: the best player left on the board, weighed against each team's biggest needs, with a line on why. Pick a team to see all its picks and needs.</p>
     <div data-sp="picks" class="grid2">
       <div class="panel">
         <div><span class="eyebrow">Picks in the projected first round</span><h2 class="sec">Who holds the picks</h2></div>
@@ -2230,10 +2270,14 @@ tr[data-p]:focus-visible,tr[data-team]:focus-visible,td[data-team]:focus-visible
       </div>
     </div>
     <div data-sp="mock" class="panel">
-      <div class="sechead"><div><span class="eyebrow" id="dr-ord-eb">Projected 2027 first round</span><h2 class="sec">Draft order and model mock</h2></div></div>
+      <div class="sechead"><div><span class="eyebrow" id="dr-ord-eb">Projected 2027 first round</span><h2 class="sec">Draft order and model mock</h2></div>
+        <div class="seg" id="dr-rnd" role="group" aria-label="Round"><button type="button" data-rnd="1" aria-pressed="true">Round 1</button><button type="button" data-rnd="2" aria-pressed="false">Round 2</button></div>
+      </div>
+      <div class="mk-ctl"><label for="dr-team">Team</label><select id="dr-team"><option value="">All 32 teams</option></select></div>
+      <div id="dr-teamcard" hidden></div>
       <div id="dr-obox"></div>
       <div class="tw"><table class="t" id="dr-otable"></table></div>
-      <p class="note">Needs come from each team's 2026 roster on PlainStats: how its starters rate on the field, and how many of their contracts end after this season. Ties in the standings are broken by point differential here; the league uses strength of schedule.</p>
+      <p class="note">Needs come from each team's 2026 roster on PlainStats: how its starters rate on the field, whether the team has a paid or young starter signed for the long term, and how many starters' deals end after this season. Ties in the standings are broken by point differential here; the league uses strength of schedule. Round 2 keeps every team's own pick, because traded second-round picks are not tracked yet.</p>
     </div>
   </div>
 
@@ -5670,8 +5714,8 @@ function wireFA() {
 }
 
 /* ===== draft: 2027 big board, prospect pages, order, mock and rookie pay ===== */
-let DX = null, DP = [], SEAS = null, DR_ORDER = [], DR_NEED = {};
-const dr = { tab: store.get('drTab', 'board'), pos: 'all', sort: 'rank', limit: 12, sheet: 'scout', vp: 10, q: '' };
+let DX = null, DP = [], SEAS = null, DR_ORDER = [], DR_ORDER2 = [], DR_NEED = {};
+const dr = { tab: store.get('drTab', 'board'), rnd: 1, team: '', pos: 'all', sort: 'rank', limit: 12, sheet: 'scout', vp: 10, q: '' };
 const DR_GROUPS = ['QB', 'RB', 'WR', 'TE', 'OT', 'IOL', 'EDGE', 'DT', 'LB', 'CB', 'S'];
 const DR_NAME = { QB: 'Quarterback', RB: 'Running back', WR: 'Wide receiver', TE: 'Tight end', OT: 'Offensive tackle', IOL: 'Guard/center', EDGE: 'Edge rusher', DT: 'Def. tackle', LB: 'Linebacker', CB: 'Cornerback', S: 'Safety' };
 const DR_WORD = { QB: 'quarterback', RB: 'running back', WR: 'receiver', TE: 'tight end', OT: 'tackle', IOL: 'interior lineman', EDGE: 'edge rusher', DT: 'defensive tackle', LB: 'linebacker', CB: 'cornerback', S: 'safety' };
@@ -5878,20 +5922,39 @@ function prepDraft() {
   draftNeeds(); draftOrder(); draftMock();
 }
 
-/* team needs from the 2026 roster: starter quality on the field plus contracts that end after 2026 */
+/* team needs from the 2026 roster. Each player at a position gets a starter value: his play rank when he has
+   played enough snaps, otherwise his pay rank at the position (an injured, well-paid starter is still the starter;
+   an unpaid backup is not). A team that has committed to a starter (paid in the top half of his position, signed
+   through 2028 or later, not old) or is developing a young starter it just drafted does not need that spot, whatever
+   one season says. Then need = how weak the starters are, plus deals ending after 2026, plus an old starter. */
+const DR_OLD = { QB: 35, RB: 29, WR: 31, TE: 32, OT: 33, IOL: 33, EDGE: 32, DT: 32, LB: 31, CB: 31, S: 31 };
+function drStarterVal(p, G, payP) {
+  const gsh = p.st && p.st.tg ? (p.st.gs || 0) / p.st.tg : 0;
+  let v = p.fq && p.playPct != null ? p.playPct : (payP != null ? .12 + .55 * payP : .12);
+  const age = p.age || 27, end = p.end || 0;
+  if (payP != null && payP >= .5 && end >= 2028 && age < DR_OLD[G]) v = Math.max(v, .4 + .55 * payP);   // paid long-term starter
+  if (end >= 2028 && (G === 'QB' ? age <= 27 && gsh >= .6 : age <= 25 && gsh >= .5)) v = Math.max(v, G === 'QB' ? .7 : .5);                       // young starter on a rookie deal
+  return v;
+}
 function draftNeeds() {
   DR_NEED = {};
-  const qual = {};
+  const qual = {}, payP = {};
+  DR_GROUPS.forEach(G => {
+    const pays = PL.filter(p => DR_NFL[G].includes(p.sg) && p.apy > 0).map(p => p.apy).sort((a, b) => b - a);
+    const top = pays.slice(0, 32 * DR_STARTERS[G]);   // rank pay among the league's starter-level deals
+    PL.forEach(p => { if (DR_NFL[G].includes(p.sg) && p.apy > 0) payP[p.i] = pctRank(top, p.apy); });
+  });
   TEAMS.forEach(t => {
     DR_NEED[t.id] = {};
     DR_GROUPS.forEach(G => {
       const n = DR_STARTERS[G];
-      const room = PL.filter(p => p.team === t.id && DR_NFL[G].includes(p.sg)).map(p => ({ p, v: p.fq && p.playPct != null ? p.playPct : .25 })).sort((a, b) => b.v - a.v).slice(0, n);
-      while (room.length < n) room.push({ p: null, v: .1 });
-      const q = room.reduce((s, r) => s + r.v, 0) / n;
+      const room = PL.filter(p => p.team === t.id && DR_NFL[G].includes(p.sg)).map(p => ({ p, v: drStarterVal(p, G, payP[p.i]) })).sort((a, b) => b.v - a.v).slice(0, n);
+      while (room.length < n) room.push({ p: null, v: .05 });
+      // the weakest starter counts a little extra: one hole hurts more than an even spread
+      const q = .75 * room.reduce((s, r) => s + r.v, 0) / n + .25 * Math.min(...room.map(r => r.v));
       const exp = room.filter(r => r.p && r.p.end && r.p.end <= 2026).length;
-      const old = G === 'QB' && room[0].p && (room[0].p.age || 0) >= 35;
-      const need = Math.max(0, Math.min(1, .72 * (1 - q) + .28 * exp / n + (old ? .2 : 0)));
+      const old = room[0].p && (room[0].p.age || 0) >= DR_OLD[G];
+      const need = Math.max(0, Math.min(1, .78 * (1 - q) + .22 * exp / n + (old ? (G === 'QB' ? .3 : .1) : 0)));
       DR_NEED[t.id][G] = { need, q, exp, n, old, starters: room.filter(r => r.p).map(r => r.p) };
       (qual[G] = qual[G] || []).push([t.id, q]);
     });
@@ -5899,10 +5962,10 @@ function draftNeeds() {
   Object.entries(qual).forEach(([G, arr]) => arr.sort((a, b) => b[1] - a[1]).forEach(([id], k) => (DR_NEED[id][G].qrk = k + 1)));
 }
 const topNeeds = (id, n = 3) => DR_GROUPS.map(G => [G, DR_NEED[id] ? DR_NEED[id][G].need : 0]).sort((a, b) => b[1] - a[1]).slice(0, n);
-const needWhy = (id, G) => { const x = DR_NEED[id] && DR_NEED[id][G]; if (!x) return ''; const bits = [`${DR_NAME[G].toLowerCase()} starters rate ${ord(x.qrk)} of 32 on the field`]; if (x.exp) bits.push(`${x.exp} of ${x.n} starter${x.n > 1 ? 's' : ''}' deals end after 2026`); if (x.old) bits.push('the starter is 35 or older'); return bits.join('; '); };
+const needWhy = (id, G) => { const x = DR_NEED[id] && DR_NEED[id][G]; if (!x) return ''; const bits = [`${DR_NAME[G].toLowerCase()} starters rate ${ord(x.qrk)} of 32 on the field`]; if (x.exp) bits.push(`${x.exp} of ${x.n} starter${x.n > 1 ? 's' : ''}' deals end after 2026`); if (x.old) bits.push(`the starter is ${DR_OLD[G]} or older`); return bits.join('; '); };
 
 function draftOrder() {
-  DR_ORDER = [];
+  DR_ORDER = []; DR_ORDER2 = [];
   if (!SEAS || !SEAS.teams) return;
   const rows = Object.entries(SEAS.teams).map(([id, r]) => { const gp = r.w + r.l + r.t; return { id, r, wp: gp ? (r.w + r.t / 2) / gp : .5, pd: r.pf - r.pa }; });
   rows.sort((a, b) => a.wp - b.wp || a.pd - b.pd || a.id.localeCompare(b.id));
@@ -5912,22 +5975,40 @@ function draftOrder() {
   tr.filter(t => !t.swap).forEach(t => { const o = slot(t.orig); if (o) { o.own = t.own; o.via = t.orig; o.note = t.note; } });
   const d = slot('DAL'), g = slot('GB');
   if (d && g) { const [early, late] = d.pick < g.pick ? [d, g] : [g, d]; early.own = 'NYJ'; early.via = early.orig; early.note = 'Jets get the earlier of the Cowboys\' and Packers\' picks (Quinnen Williams trade)'; late.own = 'DAL'; late.via = late.orig === 'DAL' ? null : late.orig; late.note = late.orig === 'GB' ? 'From Green Bay in the Micah Parsons trade' : 'Dallas keeps the later of its own and the Packers\' picks'; }
+  // round 2 in the same order; traded second-round picks are not tracked, so every team keeps its own here
+  DR_ORDER.forEach(o => DR_ORDER2.push({ pick: o.pick + 32, orig: o.orig, own: o.orig, rec: o.rec, via: null, r2: true }));
 }
+/* Model mock. For each pick, the 12 best players left on the board are scored by board value (falls off fast at the
+   top, like a draft value chart), times the team's need at his position, times how much teams pay for the position.
+   Once a team fills a position its need there drops, so a team with two picks spreads them out. A team that has its
+   quarterback does not take one in round 1. Rounds 1 and 2; prospects left after that project to round 3 or later. */
 function draftMock() {
   DP.forEach(p => { p.mock = null; });
   if (!DR_ORDER.length) return;
   const need = {}; Object.entries(DR_NEED).forEach(([id, o]) => { need[id] = {}; DR_GROUPS.forEach(G => (need[id][G] = o[G].need)); });
   const pool = [...DP].sort((a, b) => a.crank - b.crank);
-  DR_ORDER.forEach(o => {
-    const cands = pool.slice(0, 14);
+  [...DR_ORDER, ...DR_ORDER2].forEach(o => {
+    o.p = null; o.why = '';
+    const nd = need[o.own] || {}, cands = pool.slice(0, 12);
     let best = null, bs = -1;
-    cands.forEach(p => { const s = Math.exp(-(p.crank - 1) / 16) * (.55 + .9 * ((need[o.own] || {})[p.grp] || 0)) * Math.sqrt(DR_PV[p.grp] || 1); if (s > bs) { bs = s; best = p; } });
+    cands.forEach(p => {
+      const n = nd[p.grp] || 0;
+      let s = Math.exp(-(p.crank - 1) / 12) * (.55 + .85 * n) * Math.sqrt(DR_PV[p.grp] || 1);
+      if (p.grp === 'QB' && n < .3) s *= o.pick <= 32 ? .2 : .45;
+      if (s > bs) { bs = s; best = p; }
+    });
     if (!best) return;
+    const top = cands[0], n = nd[best.grp] || 0, ranked = DR_GROUPS.map(G => [G, nd[G] || 0]).sort((a, b) => b[1] - a[1]);
+    const nr = ranked.findIndex(x => x[0] === best.grp) + 1;
+    o.why = best === top ? (nr <= 3 ? `Best player left and a top-3 need (${DR_NAME[best.grp].toLowerCase()})` : 'Best player left on the board')
+      : nr === 1 ? `Fills the biggest need (${DR_NAME[best.grp].toLowerCase()}) over ${top.name}, board #${top.crank}`
+      : nr <= 3 ? `A top-3 need (${DR_NAME[best.grp].toLowerCase()}); ${top.name} was the best player left`
+      : `${top.name} (board #${top.crank}) was higher, but the ${TB[o.own] ? TB[o.own].name : o.own} are set at ${DR_WORD[top.grp]}`;
     o.p = best; best.mock = o; pool.splice(pool.indexOf(best), 1);
-    if (need[o.own]) need[o.own][best.grp] *= .3;
+    if (need[o.own]) need[o.own][best.grp] = n * .25;
   });
 }
-const projPick = p => p.mock ? p.mock.pick : Math.max(33, Math.round(p.crank + 4));
+const projPick = p => p.mock ? p.mock.pick : Math.max(65, Math.round(p.crank + 4));
 
 /* ===== draft rendering ===== */
 function pCard(p) {
@@ -5997,9 +6078,26 @@ function renderDraftOrder() {
   $('#dr-owners').innerHTML = multi.map(([id, v]) => `<a class="gb" href="${pathOf('team-' + id)}" style="text-decoration:none;color:inherit"><span class="pn">${crest(id, 20)}${esc(TB[id].name)}</span><span class="track"><i class="fill" style="width:${(v.length / 3 * 100).toFixed(0)}%;background:var(--brand)"></i></span><span class="val">${v.length}<span class="diff" style="color:var(--muted)">picks ${v.join(', ')}</span></span></a>`).join('') +
     (none.length ? `<p class="note">Every other team holds one first-round pick. The ${none.map(id => TB[id].name).join(', ').replace(/, ([^,]*)$/, ' and $1')} traded theirs away.</p>` : '');
   $('#dr-trades').innerHTML = DR_ORDER.filter(o => o.via || o.own !== o.orig || o.note).map(o => `<div><span>${esc(TB[o.orig].name)} pick (now No. ${o.pick}) → <b style="font-family:var(--body)">${esc(TB[o.own].name)}</b></span><b>${esc(o.note || '')}</b></div>`).join('');
-  const ty = TY && TY.years && TY.years['2027'] && TY.years['2027'].teams;
-  $('#dr-otable').innerHTML = `<thead><tr><th class="r"><span>Pick</span></th><th><span>Team</span></th><th><span>Record</span></th><th class="r"><span>2027 cap room</span></th><th><span>Biggest needs</span></th><th><span>Model pick</span></th><th class="r"><span>Rookie deal</span></th></tr></thead><tbody>${DR_ORDER.map(o => { const t = TB[o.own], r = o.rec, p = o.p, sp = ty && ty[o.own] ? ty[o.own].space : null;
-    return `<tr tabindex="0" data-team="${o.own}" data-s="${esc(teamHay(t) + ' ' + (p ? p.key : ''))}"><td class="r"><b>${o.pick}</b></td><td><span class="pn">${crest(o.own, 22)}<span>${esc(t.name)}${o.via ? `<small class="note" style="display:block;font-weight:500">via ${esc(TB[o.via].name)}</small>` : ''}</span></span></td><td class="num">${r.w}-${r.l}${r.t ? '-' + r.t : ''}</td><td class="r ${sp < 0 ? 'up' : ''}">${mon(sp)}</td><td>${topNeeds(o.own).map(([G]) => `<span class="role sm" title="${esc(needWhy(o.own, G))}">${G}</span>`).join(' ')}</td><td>${p ? `<button type="button" class="row-btn pn" data-dp="${p.i}">${pAv(p, 26)}<span>${esc(p.name)}<small class="note" style="display:block;font-weight:500">${esc(p.grp)} · ${esc(SCH(p.sch)[0])} · board #${p.crank}</small></span></button>` : '—'}</td><td class="r">${mon(slotVal(o.pick))}</td></tr>`; }).join('')}</tbody>`;
+  renderDraftMockTable();
+}
+function renderDraftMockTable() {
+  const ty = TY && TY.years && TY.years['2027'] && TY.years['2027'].teams, T = dr.team;
+  const list = T ? [...DR_ORDER, ...DR_ORDER2].filter(o => o.own === T) : dr.rnd === 2 ? DR_ORDER2 : DR_ORDER;
+  $$('#dr-rnd button').forEach(b => { b.setAttribute('aria-pressed', String(!T && +b.dataset.rnd === dr.rnd)); b.disabled = !!T; });
+  const sd = SEAS && SEAS.week ? ` · standings through Week ${SEAS.week}` : '';
+  $('#dr-ord-eb').textContent = T ? `${TB[T].city} ${TB[T].name}: projected picks, rounds 1 and 2` : `Projected 2027 ${dr.rnd === 2 ? 'second' : 'first'} round${sd}`;
+  const sel = $('#dr-team');
+  if (sel.options.length < 2) sel.insertAdjacentHTML('beforeend', [...TEAMS].sort((a, b) => (a.city + a.name).localeCompare(b.city + b.name)).map(t => `<option value="${t.id}">${esc(t.city + ' ' + t.name)}</option>`).join(''));
+  sel.value = T;
+  const tc = $('#dr-teamcard');
+  if (T) {
+    const picks = [...DR_ORDER, ...DR_ORDER2].filter(o => o.own === T).map(o => o.pick), sp = ty && ty[T] ? ty[T].space : null;
+    tc.hidden = false;
+    tc.innerHTML = `<div class="mk-team">${crest(T, 40)}<div><b>${esc(TB[T].city)} ${esc(TB[T].name)}</b><span class="note">${picks.length ? `Picks ${picks.map(n => 'No. ' + n).join(', ')}` : 'No pick in the first two rounds'}${sp != null ? ` · ${mon(sp)} of 2027 cap room` : ''} · <a href="${pathOf('team-' + T)}">Team page</a></span></div></div>
+      <ol class="mk-needs">${topNeeds(T, 3).map(([G, n]) => `<li><span class="role sm">${esc(G)}</span><span><b>${esc(DR_NAME[G])}</b><small>${esc(needWhy(T, G).replace(/^./, c => c.toUpperCase()))}</small></span><span class="mk-meter" role="img" aria-label="Need ${Math.round(n * 100)} of 100"><i style="width:${Math.round(n * 100)}%"></i></span></li>`).join('')}</ol>`;
+  } else { tc.hidden = true; tc.innerHTML = ''; }
+  $('#dr-otable').innerHTML = `<thead><tr><th class="r"><span>Pick</span></th><th><span>Team</span></th><th><span>Model pick</span></th><th><span>Why</span></th><th><span>Biggest needs</span></th><th><span>Record</span></th><th class="r"><span>2027 cap room</span></th><th class="r"><span>Rookie deal</span></th></tr></thead><tbody>${list.map(o => { const t = TB[o.own], r = o.rec, p = o.p, sp = ty && ty[o.own] ? ty[o.own].space : null;
+    return `<tr tabindex="0" data-team="${o.own}" data-s="${esc(teamHay(t) + ' ' + (p ? p.key : ''))}"><td class="r mk-pk"><b>${o.pick}</b></td><td class="mk-tm"><span class="pn">${crest(o.own, 22)}<span>${esc(t.name)}${o.via ? `<small class="note" style="display:block;font-weight:500">via ${esc(TB[o.via].name)}</small>` : ''}</span></span></td><td class="mk-pl">${p ? `<button type="button" class="row-btn pn" data-dp="${p.i}">${pAv(p, 26)}<span>${esc(p.name)}<small class="note" style="display:block;font-weight:500">${esc(p.grp)} · ${esc(SCH(p.sch)[0])} · board #${p.crank}</small></span></button>` : '—'}</td><td class="mk-why"><small>${esc(o.why || '')}</small></td><td class="mk-nd">${topNeeds(o.own).map(([G]) => `<span class="role sm" title="${esc(needWhy(o.own, G))}">${G}</span>`).join(' ')}</td><td class="num mk-rec">${r.w}-${r.l}${r.t ? '-' + r.t : ''}</td><td class="r mk-cap ${sp < 0 ? 'up' : ''}">${mon(sp)}</td><td class="r mk-deal">${mon(slotVal(o.pick))}</td></tr>`; }).join('')}</tbody>`;
   applyTF($('#dr-otable'));
 }
 function vetTop(G, n = 10) { const a = PL.filter(p => DR_NFL[G].includes(p.sg) && p.apy > 0).map(p => p.apy).sort((x, y) => y - x).slice(0, n); return a.length ? a.reduce((s, v) => s + v, 0) / a.length : null; }
@@ -6036,8 +6134,8 @@ function renderDraftHow() {
     ['Roles', 'One label for how his college team uses him, with the same names as NFL roles where they fit, so you can compare him with NFL players who do the same job. Each role is explained on his page.'],
     ['Trait badges', 'Skills he stands out in this season. He must clear a real bar first (for example, 0.6 sacks a game for a Sack artist), then the tier shows how he ranks among the prospects at his position: gold for the top 6%, silver for the top 16%, bronze otherwise.'],
     ['Draft order', 'If the season ended today, using current records. Traded picks move to their new owners. Real tiebreakers use strength of schedule; PlainStats uses point differential.'],
-    ['Model mock', 'For each pick, the model looks at the 14 best players left and scores each by board rank, how badly the team needs his position, and how much teams value that position. It does not predict trades or a team\'s own board.'],
-    ['Team needs', 'Built from each team\'s 2026 roster on PlainStats: how its starters at each position rate on the field, how many of their contracts end after this season, and an older starting quarterback.'],
+    ['Model mock', 'Rounds 1 and 2. For each pick, the model looks at the 12 best players left and scores each by board rank (value falls off fast at the top, as on a draft value chart), how badly the team needs his position, and how much teams value that position. A team that has its quarterback does not take one in round 1, and once a team fills a position its need there drops, so a team with two picks spreads them out. Each pick says why. It does not predict trades or a team\'s own board.'],
+    ['Team needs', 'Built from each team\'s 2026 roster on PlainStats: how its starters at each position rate on the field (an injured starter still counts as the starter), whether the team has a starter paid in the top half of his position or a young starter on a rookie deal signed for 2028 or later (those spots are not needs, whatever one season says), how many starters\' deals end after this season, and an aging starter.'],
     ['Rookie pay', 'The 2026 rookie scale for first-round picks, grown with the projected 2027 salary cap. Later-round values are rough estimates.'],
     ['Sources', src]
   ]);
@@ -6078,8 +6176,8 @@ function pStory(p) {
 }
 function pFits(p) {
   const pk = projPick(p);
-  const cands = DR_ORDER.filter(o => Math.abs(o.pick - pk) <= 8).map(o => ({ o, n: DR_NEED[o.own] ? DR_NEED[o.own][p.grp] : null })).filter(x => x.n).sort((a, b) => b.n.need - a.n.need).slice(0, 5);
-  if (!cands.length) return `<p class="note">He projects outside the first round, where the order is not set yet. Teams with the biggest ${DR_WORD[p.grp]} needs: ${TEAMS.map(t => [t, DR_NEED[t.id][p.grp].need]).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([t]) => t.name).join(', ')}.</p>`;
+  const cands = [...DR_ORDER, ...DR_ORDER2].filter(o => Math.abs(o.pick - pk) <= 8).map(o => ({ o, n: DR_NEED[o.own] ? DR_NEED[o.own][p.grp] : null })).filter(x => x.n).sort((a, b) => b.n.need - a.n.need).slice(0, 5);
+  if (!cands.length) return `<p class="note">He projects past the second round, where the model mock stops. Teams with the biggest ${DR_WORD[p.grp]} needs: ${TEAMS.map(t => [t, DR_NEED[t.id][p.grp].need]).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([t]) => t.name).join(', ')}.</p>`;
   return `<p class="note">Teams picking within eight spots of his projected slot (No. ${pk}), ranked by how much they need a ${DR_WORD[p.grp]}.</p><div class="sims">${cands.map(({ o, n }) => `<a class="sim" href="${pathOf('team-' + o.own)}" style="text-decoration:none;color:inherit">${crest(o.own, 30)}<span><b>No. ${o.pick} · ${esc(TB[o.own].city)} ${esc(TB[o.own].name)}</b><small>${esc(needWhy(o.own, p.grp).replace(/^./, c => c.toUpperCase()))}</small></span><span class="pc">${Math.round(n.need * 100)}</span></a>`).join('')}</div><p class="note">The number is the team's need score at his position, 0 to 100.</p>`;
 }
 function pComps(p) {
@@ -6119,7 +6217,7 @@ function pPay(p) {
   const sal = sl - bonus;
   return `<div class="sh" style="padding:0">
     <div class="bigrow"><div><span class="k">Projected pick</span><div class="v">No. ${pk}</div></div><div><span class="k">4-year value</span><div class="v">${mon(sl)}</div></div><div><span class="k">Per year</span><div class="v">${mon(yr)}</div></div></div>
-    <p class="note">${p.mock ? `From PlainStats's model mock, where the ${esc(TB[p.mock.own].name)} take him.` : `He is not in the model's first round, so this uses his board rank plus a small cushion: round ${roundOf(pk)}.`} 2027 values are estimates from the 2026 rookie scale, grown with the cap.</p>
+    <p class="note">${p.mock ? `From PlainStats's model mock, where the ${esc(TB[p.mock.own].name)} take him.` : `He is not in the model's first two rounds, so this uses his board rank plus a small cushion: round ${roundOf(pk)}.`} 2027 values are estimates from the 2026 rookie scale, grown with the cap.</p>
     <div style="display:grid;gap:6px">
       <div style="display:flex;justify-content:space-between;font-size:.84rem"><span class="eyebrow">Signing bonus vs. salary</span><b class="num">about ${mon(bonus)} bonus</b></div>
       <div class="dbar" role="img" aria-label="Signing bonus about ${mon(bonus)}, salaries about ${mon(sl - bonus)}"><i style="width:${(bonus / sl * 100).toFixed(1)}%;background:var(--gtd)"></i><i style="width:${(100 - bonus / sl * 100).toFixed(1)}%;background:${r1 ? 'var(--gtd2)' : 'var(--c-space)'}"></i></div>
@@ -6156,6 +6254,8 @@ function wireDraft() {
   $('#dr-more').onclick = () => { dr.limit += 12; renderDraftBoard(); };
   $('#dr-tbox').outerHTML = tfBox('dr-table', 'Filter by name, school, position or role');
   $('#dr-obox').outerHTML = tfBox('dr-otable', 'Filter by team, prospect or position');
+  $('#dr-rnd').onclick = e => { const b = e.target.closest('[data-rnd]'); if (b && !b.disabled) { dr.rnd = +b.dataset.rnd; renderDraftMockTable(); psTrack('draft_mock_round', { round: dr.rnd }); } };
+  $('#dr-team').onchange = e => { dr.team = e.target.value; renderDraftMockTable(); if (dr.team) psTrack('draft_mock_team', { team: dr.team }); };
   $('#v-draft').addEventListener('click', e => {
     const pos = e.target.closest('[data-dpos]'); if (pos) { dr.pos = !pos.classList.contains('gb') && dr.pos === pos.dataset.dpos && pos.dataset.dpos !== 'all' ? 'all' : pos.dataset.dpos; dr.limit = 12; renderDraftBoard(); if (pos.classList.contains('gb')) go('bigboard'); return; }
     const t = e.target.closest('tr[data-team]'); if (t && !e.target.closest('[data-dp]')) { go('team-' + t.dataset.team); }

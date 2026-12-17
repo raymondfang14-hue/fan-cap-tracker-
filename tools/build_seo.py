@@ -1874,7 +1874,7 @@ def build_draft_order():
     body = (f'<h1>2027 NFL Draft order</h1><p class="lede">{esc(lead)}</p>{cap_line("The draft order as it moves")}'
             f'<div class="card scroll"><table><thead><tr><th class="r">Pick</th><th>Team</th><th class="r">Record</th><th>Biggest needs</th><th>Model pick</th></tr></thead><tbody>{tr}</tbody></table></div>'
             '<p class="note">Biggest needs come from each team\'s roster on PlainStats: how its starters rate on the field and how many of their contracts end after '
-            f'{SEASON_YEAR}. The model mock takes, for each pick, the best fit among the 14 best players left on the consensus board (WalterFootball and NFL Draft Buzz); '
+            f'{SEASON_YEAR}. The model mock takes, for each pick, the best fit among the 12 best players left on the consensus board (WalterFootball and NFL Draft Buzz); '
             'it does not predict trades. Records from nflverse game results.</p>'
             + (f'<h2>Traded first-round picks</h2><ul class="list">{tl}</ul>' if tl else '')
             + (f'<p>Teams with no first-round pick right now: {esc(", ".join(none))}.</p>' if none else '')

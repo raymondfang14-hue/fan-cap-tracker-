@@ -86,6 +86,8 @@ Google Analytics 4 (`ANALYTICS.ga4` in src.html, `GA` in build_seo.py) loads onl
 | `trade_check` | The trade checker has players in it (once the visitor pauses) | `teams`, `player_count`, `replay` |
 | `trade_replay` | "Replay in the trade checker" on /trade-deadline | `from_page` |
 | `deadline_team` | Team filter on /trade-deadline | `team` |
+| `draft_mock_round` | Round 1 / Round 2 switch on /mock-draft | `round` |
+| `draft_mock_team` | Team picker on /mock-draft (one team's picks and needs) | `team` |
 | `table_filter` | A table filter box (once the visitor pauses) | `table`, `search_term` |
 | `usage_week` | The week picker on /usage-risers | `week` |
 | `vs_page_open` | "Read the full ... comparison" under the app's Compare tool | `link_url`, `from_page` |
