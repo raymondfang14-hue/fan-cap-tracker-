@@ -1,12 +1,13 @@
 {
  "declared": {
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "keys": [
    "asimmons",
    "dstone",
    "gjohnson",
    "hampton",
    "heldt",
+   "kjones",
    "mestemaker",
    "rcw",
    "rojas",
@@ -14,10 +15,10 @@
    "swain",
    "tgreen"
   ],
-  "names": 25
+  "names": 26
  },
  "stats": {
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "pages": 70,
   "players": {
    "acollins": {
@@ -647,7 +648,7 @@
   "thru": "2026-12-16"
  },
  "walter": {
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "ranks": {
    "acollins": 32,
    "asimmons": 21,
