@@ -1,6 +1,366 @@
 {
- "asOf": "2026-12-17",
+ "asOf": "2026-12-18",
  "moves": [
+  {
+   "iso": "2026-12-18",
+   "date": "Dec 18",
+   "kind": "League",
+   "teams": [
+    "WAS"
+   ],
+   "players": [
+    "Brandon Aiyuk"
+   ],
+   "head": "Commanders GM Adam Peters does not expect WR Brandon Aiyuk to play against the Falcons",
+   "plain": "Peters told 106.7 The Fan he doesn't think Washington will call Aiyuk up from the practice squad for Sunday's game. He said the team will let Aiyuk decide when he is ready: \"When he's ready, he'll let us know.\" Aiyuk has not played in a game since the 2024 season.",
+   "source": "PFT/NBC Sports",
+   "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/brandon-aiyuk-is-not-expected-to-play-against-the-falcons",
+   "gids": [
+    "00-0036261"
+   ]
+  },
+  {
+   "iso": "2026-12-17",
+   "date": "Dec 17",
+   "kind": "Game",
+   "teams": [
+    "SF",
+    "LAC"
+   ],
+   "players": [
+    "Brock Purdy",
+    "Justin Herbert",
+    "Donte Jackson"
+   ],
+   "head": "49ers beat the Chargers 31-21 on Thursday night for their seventh straight win",
+   "plain": "Brock Purdy completed 24 of 33 passes for 327 yards and three touchdowns as San Francisco moved to 13-1. Justin Herbert threw for 291 yards and two touchdowns but was sacked four times. The Chargers scored their two touchdowns in the last two minutes, one on Donte Jackson's 54-yard return of a blocked field goal; they fall to 2-12 and are out of the playoff race.",
+   "source": "CBS Sports",
+   "url": "https://www.cbssports.com/nfl/gametracker/recap/NFL_20261217_SF@LAC/",
+   "gids": [
+    "00-0037834",
+    "00-0036355",
+    "00-0034356"
+   ]
+  },
+  {
+   "iso": "2026-12-17",
+   "date": "Dec 17",
+   "kind": "Injury",
+   "teams": [
+    "SF"
+   ],
+   "players": [
+    "Mike Evans",
+    "Deebo Samuel"
+   ],
+   "head": "49ers WR Mike Evans could miss a couple of weeks with a left Achilles injury",
+   "plain": "Evans left Thursday's win over the Chargers in the third quarter after five catches for 106 yards. This is his left Achilles; he has played through tendinitis in his right Achilles for much of the season. Prime Video's James Palmer reported he could miss a couple of weeks, though Evans said he felt good. WR Deebo Samuel also aggravated his shoulder injury late in the game.",
+   "source": "PFT/NBC Sports",
+   "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/mike-evans-could-miss-a-couple-weeks-with-another-achilles-injury",
+   "gids": [
+    "00-0031408",
+    "00-0035719"
+   ]
+  },
+  {
+   "iso": "2026-12-17",
+   "date": "Dec 17",
+   "kind": "Injury",
+   "teams": [
+    "LAC"
+   ],
+   "players": [
+    "Derwin James",
+    "Lander Barton",
+    "Luke Grimm"
+   ],
+   "head": "Chargers activate S Derwin James from injured reserve",
+   "plain": "James had been out since Week 3 with a hamstring injury, and a setback sent him to injured reserve in October. Elijah Molden had led the Chargers' safeties without him. The team also called up LB Lander Barton and WR Luke Grimm from the practice squad for Thursday's game.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/chargers-activate-s-derwin-james-from-ir",
+   "gids": [
+    "00-0034790",
+    "00-0041372",
+    "00-0040461"
+   ]
+  },
+  {
+   "iso": "2026-12-17",
+   "date": "Dec 17",
+   "kind": "Release",
+   "teams": [
+    "LAC"
+   ],
+   "players": [
+    "Jaleel McLaughlin"
+   ],
+   "head": "Chargers waive RB Jaleel McLaughlin",
+   "plain": "Los Angeles let McLaughlin go on the same day it brought S Derwin James back from injured reserve. If no team claims him off waivers, he becomes a free agent.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/chargers-activate-s-derwin-james-from-ir",
+   "gids": [
+    "00-0038794"
+   ]
+  },
+  {
+   "iso": "2026-12-17",
+   "date": "Dec 17",
+   "kind": "Injury",
+   "teams": [
+    "NYG"
+   ],
+   "players": [
+    "Bryan Hudson",
+    "Kendrick Green"
+   ],
+   "head": "Giants put C Bryan Hudson on injured reserve, ending his season",
+   "plain": "Hudson tore ligaments in his ankle (a high ankle sprain) and needs surgery that will end his season. To fill the spot, the Giants signed OL Kendrick Green to the active roster from the practice squad.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-thursday-dec-17",
+   "gids": [
+    "00-0039446",
+    "00-0036983"
+   ]
+  },
+  {
+   "iso": "2026-12-17",
+   "date": "Dec 17",
+   "kind": "Signing",
+   "teams": [
+    "PIT",
+    "TB"
+   ],
+   "players": [
+    "Jacoby Windmon",
+    "JJ Roberts"
+   ],
+   "head": "Steelers sign LB Jacoby Windmon and Buccaneers sign S JJ Roberts from their practice squads",
+   "plain": "Both players move up to their team's 53-man roster for the rest of the season. The report does not give contract terms.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-17-26",
+   "gids": [
+    "00-0039457",
+    "00-0040425"
+   ]
+  },
+  {
+   "iso": "2026-12-17",
+   "date": "Dec 17",
+   "kind": "League",
+   "teams": [
+    "TB"
+   ],
+   "players": [
+    "Bucky Irving"
+   ],
+   "head": "Buccaneers see RB Bucky Irving's absence as a mental-health matter, not a retirement",
+   "plain": "Irving said on Instagram Live that he is \"not a football player no more,\" but Tom Pelissero reports the Bucs view it as a mental-health situation rather than a true retirement. He was excused from Thursday's practice and is unlikely to play in Week 15. A move to a reserve list would not be a surprise; injured reserve would end his regular season.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/buccaneers-viewing-bucky-irving-absence-as-mental-health-situation-not-retirement",
+   "gids": [
+    "00-0039361"
+   ]
+  },
+  {
+   "iso": "2026-12-17",
+   "date": "Dec 17",
+   "kind": "Injury",
+   "teams": [
+    "BAL"
+   ],
+   "players": [
+    "Trey Hendrickson"
+   ],
+   "head": "Ravens could put OLB Trey Hendrickson on injured reserve with an elbow injury",
+   "plain": "Hendrickson hurt his elbow in Week 12 and sat out practice on Wednesday. Coach Jesse Minter said the team will \"figure out what the future holds there\" this week. At 4-9 with slim playoff hopes, an IR move would likely end his season.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/ravens-could-place-olb-trey-hendrickson-on-ir",
+   "gids": [
+    "00-0033935"
+   ]
+  },
+  {
+   "iso": "2026-12-17",
+   "date": "Dec 17",
+   "kind": "Coaching",
+   "teams": [
+    "DAL"
+   ],
+   "players": [
+    "Brian Schottenheimer",
+    "Jason Witten",
+    "Bill Belichick"
+   ],
+   "head": "Cowboys are expected to overhaul their coaching staff after the season",
+   "plain": "Jason La Canfora (Casino.org) reports the staff is \"getting blown up\" after the season; the defense has allowed 30 or more points in four straight games since consultant Mike Pettine took over the play calls. He expects former Cowboys TE Jason Witten, now Oklahoma's offensive coordinator, to be in Dallas in some role next season, and hears Bill Belichick is open to going there. The report does not say coach Brian Schottenheimer will be replaced.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/cowboys-eyeing-coaching-staff-changes-jason-witten-reunion",
+   "gids": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-17",
+   "date": "Dec 17",
+   "kind": "Injury",
+   "teams": [
+    "CIN",
+    "BUF",
+    "JAX"
+   ],
+   "players": [
+    "Joe Burrow",
+    "Gregory Rousseau",
+    "Keleki Latu",
+    "Trevor Lawrence"
+   ],
+   "head": "Bengals QB Joe Burrow is added to the injury report with a rib injury, and Jaguars QB Trevor Lawrence misses practice again",
+   "plain": "Burrow was limited on Thursday. Bills OLB Gregory Rousseau (knee) is questionable for Saturday against the Bears, and TE Keleki Latu (thumb) is out. Lawrence, in the concussion protocol, did not practice for a second straight day.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-thursday-dec-17",
+   "gids": [
+    "00-0036442",
+    "00-0036914",
+    "00-0040363",
+    "00-0036971"
+   ]
+  },
+  {
+   "iso": "2026-12-17",
+   "date": "Dec 17",
+   "kind": "League",
+   "teams": [
+    "ARI"
+   ],
+   "players": [
+    "Ryan Gold"
+   ],
+   "head": "Suspended Cardinals scouting director Ryan Gold is charged in Brooklyn federal court",
+   "plain": "The NFL suspended Gold in July after finding he shared inside information on Arizona's 2026 draft picks before they were announced and placed parlay bets on NFL and college games. Court filings don't list the charges, and he is scheduled to plead guilty on Jan. 19. The league says it will keep working with the authorities.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/suspended-cardinals-exec-ryan-gold-charged-in-brooklyn-federal-court",
+   "gids": [
+    ""
+   ]
+  },
+  {
+   "iso": "2026-12-17",
+   "date": "Dec 17",
+   "kind": "League",
+   "teams": [
+    "MIA"
+   ],
+   "players": [
+    "Joshua Uche"
+   ],
+   "head": "Dolphins are interested in re-signing EDGE Josh Uche",
+   "plain": "Uche signed a $1.4 million deal in March and has four sacks in 13 games, with a career-high 559 snaps. The Miami Herald's Barry Jackson reports Miami wants him back, but serious contract talks have not started. Uche says he wants to stay too.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/dolphins-interested-in-re-signing-edge-josh-uche",
+   "gids": [
+    "00-0036159"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Injury",
+   "teams": [
+    "IND"
+   ],
+   "players": [
+    "Sauce Gardner"
+   ],
+   "head": "Colts put CB Sauce Gardner on injured reserve with a fractured vertebra in his neck",
+   "plain": "Gardner broke the vertebra diving for a loose ball against the Eagles on Dec. 13. Coach Shane Steichen says he will not need surgery, and no long-term problems are expected, but he is out for the rest of 2026.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/colts-cb-sauce-gardner-out-for-season",
+   "gids": [
+    "00-0037190"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Injury",
+   "teams": [
+    "LAR"
+   ],
+   "players": [
+    "Warren McClendon",
+    "Damarion Williams"
+   ],
+   "head": "Rams put RT Warren McClendon Jr. on injured reserve and sign CB Damarion Williams from the practice squad",
+   "plain": "McClendon ruptured his triceps and is done for the season, so the Rams need a new right tackle for the stretch run. Williams, who also goes by Pepe, takes the open spot on the 53-man roster.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-16-26",
+   "gids": [
+    "00-0039077",
+    "00-0037984"
+   ]
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "Dec 16",
+   "kind": "Signing",
+   "teams": [
+    "MIN",
+    "IND"
+   ],
+   "players": [
+    "Devin Culp",
+    "Harrison Bryant"
+   ],
+   "head": "Vikings sign TE Devin Culp and Colts sign TE Harrison Bryant from their practice squads",
+   "plain": "Minnesota moved Culp up after putting TE Gavin Bartholomew on injured reserve. Indianapolis added Bryant to its 53-man roster the same day it put CB Sauce Gardner on IR. The report does not give contract terms.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-16-26",
+   "gids": [
+    "00-0039754",
+    "00-0036232"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Signing",
+   "teams": [
+    "BUF",
+    "CHI"
+   ],
+   "players": [
+    "Te'Cory Couch",
+    "Buddy Johnson"
+   ],
+   "head": "Bills sign CB Te'Cory Couch and Bears sign LB Buddy Johnson from their practice squads",
+   "plain": "Both moves fill spots opened by injuries: Buffalo put CB Dee Alford on injured reserve, and Chicago put LB Devin Bush and TE Stephen Carlson there after both tore ACLs.",
+   "source": "Pro Football Rumors",
+   "url": "https://www.profootballrumors.com/2026/12/minor-nfl-transactions-12-15-26",
+   "gids": [
+    "00-0039469",
+    "00-0036870"
+   ]
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "Dec 15",
+   "kind": "Injury",
+   "teams": [
+    "BAL"
+   ],
+   "players": [
+    "Lamar Jackson"
+   ],
+   "head": "Ravens coach Jesse Minter won't rule out QB Lamar Jackson returning this season",
+   "plain": "Jackson has been on injured reserve since hurting his right thumb in Week 8. \"I wouldn't say anything's ruled out,\" Minter said, adding that his rehab is going well. Baltimore has lost eight straight games, so there is little left to play for.",
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/ravens-coach-jesse-minter-not-ruling-out-return-for-lamar-jackson-in-2026",
+   "gids": [
+    "00-0034796"
+   ]
+  },
   {
    "iso": "2026-12-16",
    "date": "Dec 16",
